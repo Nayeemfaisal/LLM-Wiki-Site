@@ -30,7 +30,7 @@ Separated structural intake from scientific validation and specified reconstruct
 
 Deliverable: A review checklist connecting each DRT claim to the evidence it requires.
 
-- 2026-07-02: [Work-package split and short DRT validation report documented. Recommended layered EIS, reconstruction, residual, regularisation and uncertainty checks; VM/HPC work remained planned.](../../weekly/2026-07-02/)
+- 2026-07-02: [Work-package split and short DRT validation report documented. Recommended layered EIS, reconstruction, residual, regularisation and uncertainty checks; VM/HPC work remained planned.](../../okf/drt-validation-workflow.md) — The original 2 July page is absent from the public snapshot; the linked reference is the later 21 July methodology note.
 
 ## Week 4 · 07 Jul – 13 Jul
 
