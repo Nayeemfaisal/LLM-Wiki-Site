@@ -46,6 +46,10 @@
     "archived_synthetic_cycles": {
       "mode": "rul",
       "rows": 3093,
+      "input_quality": {
+        "negative_duration_rows": 637,
+        "warning": "Negative duration features present; use the audited subset or review these rows."
+      },
       "model_trees": 100,
       "predicted_rul_cycles": {
         "min": 16.98170765499981,
@@ -59,9 +63,33 @@
       },
       "scope": "Thesis-origin XGBoost prototype. Metrics compare this file only; bundled examples do not establish unseen battery performance. Synthetic target labels are not experimental ground truth."
     },
+    "nonnegative_duration_subset": {
+      "mode": "rul",
+      "rows": 2456,
+      "input_quality": {
+        "negative_duration_rows": 0,
+        "warning": "No negative duration features detected; this is not complete physical validation."
+      },
+      "model_trees": 100,
+      "predicted_rul_cycles": {
+        "min": 17.262438795999856,
+        "max": 1096.9358764120002,
+        "mean": 589.0055070269784
+      },
+      "provided_target_comparison": {
+        "rmse": 12.187205983923269,
+        "mae": 10.706890152511464,
+        "r2": 0.998564412923874
+      },
+      "scope": "Thesis-origin XGBoost prototype. Metrics compare this file only; bundled examples do not establish unseen battery performance. Synthetic target labels are not experimental ground truth."
+    },
     "real_source_80_row_example": {
       "mode": "rul",
       "rows": 80,
+      "input_quality": {
+        "negative_duration_rows": 0,
+        "warning": "No negative duration features detected; this is not complete physical validation."
+      },
       "model_trees": 100,
       "predicted_rul_cycles": {
         "min": 489.90098308118,

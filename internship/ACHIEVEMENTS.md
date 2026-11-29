@@ -12,7 +12,7 @@
 | Dataset organisation | CALB manifest: 264 records, 11 cells, 8 protocols | [Manifest CSV](../calb/data/manifest.csv) · [Protocol table](../calb/data/protocol_summary.csv) |
 | Scientific evaluation record, with shared-project attribution | Cambridge: 20,594 rows / 88 cells; RMSE 1.13903 → 1.12003; 1.67% improvement, below 5% threshold | [Original result JSON](../cross-dataset/data/cambridge_validation_results.json) · [KK summary](../cross-dataset/data/kramer_kronig_validation_summary.json) |
 | Related CSV/RUL application included in internship review | Runs 100 XGBoost trees on supplied cycle features | [Original/adapted source](csv-prototype/README.md) · [Model](csv-prototype/models/nayeem-rul-xgboost.json) · [One-click test](test-bench/) |
-| Synthetic data and generation source made reviewable | Full available processed CSV: 3,093 rows; notebook code preserved, outputs cleared | [CSV](synthetic-data/processed_synthetic_battery_data.csv) · [Notebook](synthetic-data/RUL_Estimation_and_data_generation.ipynb) · [Provenance](synthetic-data/PROVENANCE.json) |
+| Synthetic data and generation source made reviewable | 3,093 archived rows; audit found 637 negative-duration rows; 2,456-row subset provided; notebook source preserved | [CSV](synthetic-data/processed_synthetic_battery_data.csv) · [Notebook](synthetic-data/RUL_Estimation_and_data_generation.ipynb) · [Provenance](synthetic-data/PROVENANCE.json) |
 
 ## What to upload
 

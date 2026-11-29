@@ -1,0 +1,18 @@
+{
+  "audited_date": "2026-11-29",
+  "source_rows": 3093,
+  "source_sha256": "343ec99cb9248b9f6acce572d4a543da27f1ba1f52d73b0da850bb1060697ef2",
+  "negative_duration_rows": 637,
+  "negative_counts_by_column": {
+    "Discharge Time (s)": 0,
+    "Decrement 3.6-3.4V (s)": 0,
+    "Time at 4.15V (s)": 637,
+    "Time constant current (s)": 0,
+    "Charging time (s)": 0,
+    "Total time (s)": 0
+  },
+  "derived_subset_rows": 2456,
+  "derived_subset_sha256": "b11d79d6443d170592e062816699688b5f3b6a7dbee072821b75affde48452fd",
+  "filter": "Retain rows whose six duration features (columns ending in (s)) are all nonnegative. Original leading index and other fields unchanged.",
+  "scope": "Mechanical cleaning demonstration, not a new historical result or complete physical validation. Original archived CSV is preserved unchanged."
+}

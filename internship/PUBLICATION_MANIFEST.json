@@ -8,8 +8,8 @@
   "files": [
     {
       "path": "internship/ACHIEVEMENTS.md",
-      "bytes": 3369,
-      "sha256": "47fc281e5fb28959add0479c9a717cdd6cafad939a61925a790e78a49565c322"
+      "bytes": 3400,
+      "sha256": "9ac6a1ec9d06cd83e3a6791582dc34416098b3a9a1b757d918b8e04f0b5f46ad"
     },
     {
       "path": "internship/README.md",
@@ -138,8 +138,8 @@
     },
     {
       "path": "internship/downloads/THA_Professor_Review_Kit.zip",
-      "bytes": 1577387,
-      "sha256": "9dc68cc5c65f563721901a58eeba00defe5f60ad6753ecf2cd244658401db1b3"
+      "bytes": 1741697,
+      "sha256": "3102c5d637da97eeb12b20704fb74e6a12c45d899908d892a7b0252bcbb18a85"
     },
     {
       "path": "internship/index.html",
@@ -4462,9 +4462,14 @@
       "sha256": "30ce494cadf0109f191a1557b1ddcc96269c6391ca484724d33d16cef5b3bd0b"
     },
     {
+      "path": "internship/synthetic-data/QUALITY_AUDIT.json",
+      "bytes": 829,
+      "sha256": "0bdb21fbfadcc1306dcdd0bc32eb47099bb369fbcb53aaa0d58477266e53ad99"
+    },
+    {
       "path": "internship/synthetic-data/README.md",
-      "bytes": 2095,
-      "sha256": "0ed3ae2b91ddb88fd5269b0c9e0c17b5fc1e8b1fca89172f65aa2769a2a13499"
+      "bytes": 2650,
+      "sha256": "7f477270a2a122728818c06b697300813af0e52f9667c5be733d1885fc947a5f"
     },
     {
       "path": "internship/synthetic-data/RUL_Estimation_and_data_generation.ipynb",
@@ -4482,14 +4487,19 @@
       "sha256": "e6889d95f105c2ea7b33b5d8516ce6f37dde64bf31ac94c1bb3416cf10a867c3"
     },
     {
+      "path": "internship/synthetic-data/synthetic_cycles_nonnegative_times.csv",
+      "bytes": 333340,
+      "sha256": "b11d79d6443d170592e062816699688b5f3b6a7dbee072821b75affde48452fd"
+    },
+    {
       "path": "internship/test-bench/README.md",
       "bytes": 2250,
       "sha256": "da33f59558929991c470487dc46ad796c537e78a48009a137a79f0c8240efb6c"
     },
     {
       "path": "internship/test-bench/analysis.mjs",
-      "bytes": 4773,
-      "sha256": "d77ad703a5f7a37c03bdf7339ec2a8ac1a42da502b16e0ffa1b2f1330588d0db"
+      "bytes": 5149,
+      "sha256": "a8b5670fb32f7f617b81646fabe4abb1df624acea25b6bcfb322459015136933"
     },
     {
       "path": "internship/test-bench/app.mjs",
@@ -4513,18 +4523,18 @@
     },
     {
       "path": "internship/test-bench/expected-results.json",
-      "bytes": 2515,
-      "sha256": "a3dbf5595043e023689a257ddfadf957b7adc446227e951d0c6ef75fd61d761c"
+      "bytes": 3647,
+      "sha256": "59d680b9a6c0f90acff9ed5f96c780fbf49cbac966815238448a85e5b3a68624"
     },
     {
       "path": "internship/test-bench/index.html",
-      "bytes": 5469,
-      "sha256": "7e541abf82daedbfaaba4e53fdb745468974195506ddf56fa76740fa8bf5483f"
+      "bytes": 5805,
+      "sha256": "7b204cac500fdd80c44922709862f5583931c88a6617753d8fb95359c69c1235"
     },
     {
       "path": "internship/test-bench/test.mjs",
-      "bytes": 2404,
-      "sha256": "6d734cdab1c226b27c68322969e7adc2485164fefca78ea070955fe968ed3a83"
+      "bytes": 2715,
+      "sha256": "5931105d5c5d7350f40dffd9e972ffd707fa367fe22f834c4b720642c9219cfe"
     },
     {
       "path": "internship/wiki/Methods.html",
@@ -4538,8 +4548,8 @@
     },
     {
       "path": "internship/wiki/README.md",
-      "bytes": 3439,
-      "sha256": "9d7c7f77c0f376abf8bd072a966af8234c247077cbc4d249223dde0615940fc1"
+      "bytes": 3470,
+      "sha256": "9b4df50134e546d4ec9aea98f19e3f7943f0d1ff8827e8c4ab12d8ab2b199cbc"
     },
     {
       "path": "internship/wiki/Results.html",
@@ -4573,8 +4583,8 @@
     },
     {
       "path": "internship/wiki/index.html",
-      "bytes": 7128,
-      "sha256": "bd2080de8dfb9eb12023f18073ce0e71b39b14f85b97e63e8f58ce9d4e2f12ce"
+      "bytes": 7194,
+      "sha256": "2ddc166698264f577f8daeacec4df542a5dc1530ddbefaf7b8eebc6af18e644c"
     }
   ],
   "evidence_first_update": "2026-11-29"
