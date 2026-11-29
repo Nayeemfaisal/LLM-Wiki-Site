@@ -1,15 +1,12 @@
-# TH Augsburg internship — final grading submission
+# TH Augsburg internship — achievements and evidence
 
-**Nayeem Faisal · Battery time-series ETL, quality control and scientific analysis**
+**[Professor’s review page](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/wiki/)** · **[Run the delivered work](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/test-bench/)** · **[What was achieved](ACHIEVEMENTS.md)**
 
-[Open the public research wiki](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/wiki/) · [Read the wiki on GitHub](wiki/README.md) · [Try the CSV prototype](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/csv-prototype/)
+- [Download the 3,093-row synthetic CSV](synthetic-data/processed_synthetic_battery_data.csv) and [generation notebook](synthetic-data/RUL_Estimation_and_data_generation.ipynb).
+- [Download the compact review kit](downloads/THA_Professor_Review_Kit.zip): working examples, synthetic data, code, model, expected outputs, report and slides.
+- [Download all reviewed sources](downloads/Nayeem_Faisal_THA_Internship_Moodle_Submission.zip).
+- [Final report](submission/documents/THA_Final_Internship_Report.pdf) · [Scientific slides](submission/documents/THA_Internship_Scientific_Presentation.pdf) · [Evidence index](submission/EVIDENCE_INDEX.csv).
 
-This directory collects the final report, presentation, all available reviewed research sources and a related thesis-origin CSV-testing prototype for internship review. The report, source provenance and scientific limitations are preserved.
+[Input schemas and expected results](test-bench/README.md) · [Methods](wiki/Methods.md) · [Results](wiki/Results.md) · [Weekly evidence](wiki/Weekly-work.md) · [Prototype attribution](csv-prototype/PROVENANCE.json).
 
-- [Final report](submission/documents/THA_Final_Internship_Report.pdf), [editable report](submission/documents/THA_Final_Internship_Report.docx).
-- [Scientific presentation](submission/documents/THA_Internship_Scientific_Presentation.pdf), [editable slides](submission/documents/THA_Internship_Scientific_Presentation.pptx).
-- [Reviewed research source ZIP](downloads/Nayeem_Faisal_THA_Internship_Moodle_Submission.zip).
-- [CSV prototype source ZIP](downloads/THA_Internship_CSV_Prototype.zip) and [source directory](csv-prototype/README.md).
-- [All 824 indexed evidence files](submission/EVIDENCE_INDEX.csv), [827-file frozen research snapshot](submission/research_source/README.md), [methods](wiki/Methods.md), [results](wiki/Results.md), [24 weekly work packages](wiki/Weekly-work.md).
-
-The scheduled internship period is 16 June–30 November 2026. Publication: 29 November 2026. Signature and grading are pending; the report signature page is blank. The original report prepared 24 November remains unchanged. Available public source does not include private acquisitions or inaccessible research servers.
+Nayeem Faisal · Scheduled internship: 16 June–30 November 2026. New review tools published 29 November; report prepared 24 November. Public evidence includes shared project records and a thesis-origin application, with provenance preserved. Supervisor signature and grading remain pending.

@@ -7,9 +7,14 @@
   "prototype_original_commit": "7362843f9927629721c915ff3049da2daa6cf3f1",
   "files": [
     {
+      "path": "internship/ACHIEVEMENTS.md",
+      "bytes": 3369,
+      "sha256": "47fc281e5fb28959add0479c9a717cdd6cafad939a61925a790e78a49565c322"
+    },
+    {
       "path": "internship/README.md",
-      "bytes": 1735,
-      "sha256": "3005784634d009cbb5780eaefec86f951edcfbfc05e6995478f9ed3f7aaaad1b"
+      "bytes": 1459,
+      "sha256": "05fb912e5caf272ca17daa8c20a89665e4d55c0cf970be682d21651a61584ef2"
     },
     {
       "path": "internship/csv-prototype/.gitignore",
@@ -58,8 +63,8 @@
     },
     {
       "path": "internship/csv-prototype/index.html",
-      "bytes": 846,
-      "sha256": "f4e1d915a35740d8833f70a0d8f7fe89bc8875e10bd5b9c4c4db9f20d03c6a73"
+      "bytes": 943,
+      "sha256": "82c726b5141a20e159b6ed3cf18c83dde6d008afdedd7573ec86bddc53105a42"
     },
     {
       "path": "internship/csv-prototype/models/nayeem-rul-xgboost.json",
@@ -130,6 +135,11 @@
       "path": "internship/downloads/THA_Internship_CSV_Prototype.zip",
       "bytes": 489653,
       "sha256": "c8b27224fdf0cddd38e6049b9ff1243ad5dbfedc5b3a351d5db5482778f46f49"
+    },
+    {
+      "path": "internship/downloads/THA_Professor_Review_Kit.zip",
+      "bytes": 1577387,
+      "sha256": "9dc68cc5c65f563721901a58eeba00defe5f60ad6753ecf2cd244658401db1b3"
     },
     {
       "path": "internship/index.html",
@@ -4447,9 +4457,79 @@
       "sha256": "4c0df8f485eddfa847fdd97a29d4d2f6a411e185b6d30d7f57ef7d2c0bbde227"
     },
     {
+      "path": "internship/synthetic-data/PROVENANCE.json",
+      "bytes": 795,
+      "sha256": "30ce494cadf0109f191a1557b1ddcc96269c6391ca484724d33d16cef5b3bd0b"
+    },
+    {
+      "path": "internship/synthetic-data/README.md",
+      "bytes": 2095,
+      "sha256": "0ed3ae2b91ddb88fd5269b0c9e0c17b5fc1e8b1fca89172f65aa2769a2a13499"
+    },
+    {
+      "path": "internship/synthetic-data/RUL_Estimation_and_data_generation.ipynb",
+      "bytes": 23566,
+      "sha256": "17b2a80896237475af08d144cd5ffeb4e1b103d8c96a4150238b182b6b3047e3"
+    },
+    {
+      "path": "internship/synthetic-data/processed_synthetic_battery_data.csv",
+      "bytes": 412152,
+      "sha256": "343ec99cb9248b9f6acce572d4a543da27f1ba1f52d73b0da850bb1060697ef2"
+    },
+    {
+      "path": "internship/synthetic-data/requirements-original.txt",
+      "bytes": 82,
+      "sha256": "e6889d95f105c2ea7b33b5d8516ce6f37dde64bf31ac94c1bb3416cf10a867c3"
+    },
+    {
+      "path": "internship/test-bench/README.md",
+      "bytes": 2250,
+      "sha256": "da33f59558929991c470487dc46ad796c537e78a48009a137a79f0c8240efb6c"
+    },
+    {
+      "path": "internship/test-bench/analysis.mjs",
+      "bytes": 4773,
+      "sha256": "d77ad703a5f7a37c03bdf7339ec2a8ac1a42da502b16e0ffa1b2f1330588d0db"
+    },
+    {
+      "path": "internship/test-bench/app.mjs",
+      "bytes": 2963,
+      "sha256": "0d9820a80b25e61d85a914e7145a3db73afc01deabdf651934ff14ea53ba829f"
+    },
+    {
+      "path": "internship/test-bench/examples/eis_duplicate_frequency.csv",
+      "bytes": 146,
+      "sha256": "dfefd051e4d045504c9b693fe82d4e77dcede3f8e32e1fdc42365eec02340b32"
+    },
+    {
+      "path": "internship/test-bench/examples/synthetic_eis.csv",
+      "bytes": 120,
+      "sha256": "f5bde175f298ce0c2118a68fee8a596a70ba472ab164591cd455182ef9c0cf7c"
+    },
+    {
+      "path": "internship/test-bench/examples/synthetic_timeseries.csv",
+      "bytes": 147,
+      "sha256": "2721ea9ccc332421546d7e4e5463e2cd65623fec74b370c9575d462410c1216c"
+    },
+    {
+      "path": "internship/test-bench/expected-results.json",
+      "bytes": 2515,
+      "sha256": "a3dbf5595043e023689a257ddfadf957b7adc446227e951d0c6ef75fd61d761c"
+    },
+    {
+      "path": "internship/test-bench/index.html",
+      "bytes": 5469,
+      "sha256": "7e541abf82daedbfaaba4e53fdb745468974195506ddf56fa76740fa8bf5483f"
+    },
+    {
+      "path": "internship/test-bench/test.mjs",
+      "bytes": 2404,
+      "sha256": "6d734cdab1c226b27c68322969e7adc2485164fefca78ea070955fe968ed3a83"
+    },
+    {
       "path": "internship/wiki/Methods.html",
-      "bytes": 3843,
-      "sha256": "13a8fd503c64aac2b7ac64dd6430d9d53969e1508fb9cb4aa41eb967e6d18b3f"
+      "bytes": 3884,
+      "sha256": "62dd36322afa03a7efa9110852062fc88bf58255f3282eca7808282aaeb416ac"
     },
     {
       "path": "internship/wiki/Methods.md",
@@ -4458,13 +4538,13 @@
     },
     {
       "path": "internship/wiki/README.md",
-      "bytes": 2767,
-      "sha256": "a740dc41c7f6227e03df97702bf863db2cf22974603fb7c301aef8db6d175bc9"
+      "bytes": 3439,
+      "sha256": "9d7c7f77c0f376abf8bd072a966af8234c247077cbc4d249223dde0615940fc1"
     },
     {
       "path": "internship/wiki/Results.html",
-      "bytes": 3809,
-      "sha256": "ca1d4278b69b31b1b3326b13190b4adf8b0736340495032412fb6c6859476fd9"
+      "bytes": 3850,
+      "sha256": "5a2cf30929ba7388a979f0198e82559b4d04296851b3e3da7def8e8b25e6bce2"
     },
     {
       "path": "internship/wiki/Results.md",
@@ -4473,8 +4553,8 @@
     },
     {
       "path": "internship/wiki/Submission-guide.html",
-      "bytes": 3955,
-      "sha256": "eecf6e4c56e4971feb661289d9b26e2c5f56508109ab1b5a53c3c9cabe025d36"
+      "bytes": 3996,
+      "sha256": "eed34ff4dd82ce22461b4326c75d32640a169eaf3c4c09542e794c852820ac35"
     },
     {
       "path": "internship/wiki/Submission-guide.md",
@@ -4483,8 +4563,8 @@
     },
     {
       "path": "internship/wiki/Weekly-work.html",
-      "bytes": 16260,
-      "sha256": "2eb5eabe7b82f9b587bde6f68d83093f662b5771352050d9436e954a928e7748"
+      "bytes": 16301,
+      "sha256": "fcfe63c25234d59c63bc5087dc0ef93432c12cdbf4a11122e33477b9cb3c7c4a"
     },
     {
       "path": "internship/wiki/Weekly-work.md",
@@ -4493,8 +4573,9 @@
     },
     {
       "path": "internship/wiki/index.html",
-      "bytes": 5478,
-      "sha256": "454f01856c9600882f32aab4a06bf7b0f5ed994a47d60da231617a469dc68844"
+      "bytes": 7128,
+      "sha256": "bd2080de8dfb9eb12023f18073ce0e71b39b14f85b97e63e8f58ce9d4e2f12ce"
     }
-  ]
+  ],
+  "evidence_first_update": "2026-11-29"
 }

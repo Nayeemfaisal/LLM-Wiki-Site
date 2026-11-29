@@ -1,6 +1,6 @@
 # TH Augsburg battery research — public internship evidence
 
-**[Start the internship grading review](internship/README.md)** · **[Public research wiki](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/wiki/)** · **[Run the CSV-testing prototype](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/csv-prototype/)**
+**[What was achieved: evidence table](internship/ACHIEVEMENTS.md)** · **[Run the delivered work](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/test-bench/)** · **[Start the internship grading review](internship/README.md)** · **[Public research wiki](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/wiki/)** · **[Run the CSV-testing prototype](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/csv-prototype/)**
 
 The final internship package includes the report, presentation, reviewed source code, evidence, reproducibility scripts and the related thesis-origin CSV prototype. [Read scope, attribution and scientific limitations](internship/wiki/README.md).
 

@@ -1,0 +1,12 @@
+{
+  "published": "2026-11-29",
+  "origin": "Author-provided local thesis research archive; related work included in internship review at author request",
+  "dataset": "Processed synthetic battery-cycle data",
+  "rows": 3093,
+  "synthetic": true,
+  "original_csv_sha256": "343ec99cb9248b9f6acce572d4a543da27f1ba1f52d73b0da850bb1060697ef2",
+  "original_notebook_sha256": "84b7db40687b3c497150d691f6f8d908e6ac4c2769e89a442461317f124e9a48",
+  "notebook_changes": "Outputs, execution counters and cell metadata removed; cell source preserved.",
+  "generation_rerun_for_publication": false,
+  "note": "Notebook requests 1,000,000 initial samples; the available processed CSV contains 3,093 rows after the archived processing. Neither one million nor 100,000 processed rows are supplied or claimed."
+}

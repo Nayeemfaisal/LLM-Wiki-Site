@@ -1,32 +1,27 @@
-# TH Augsburg internship — research wiki
+# Internship: achievements and direct evidence
 
-**Nayeem Faisal · Scheduled period: 16 June–30 November 2026 · Published: 29 November 2026**
+**Nayeem Faisal · TH Augsburg · Public grading material**
 
-This is the public grading entry point for the available internship work: battery time-series ETL, data quality, EIS screening, reproducible analysis and a linked CSV-testing prototype. Supervisor review and grading remain pending; the report signature is blank.
+[Run the examples](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/test-bench/) · [Download the synthetic CSV](../synthetic-data/processed_synthetic_battery_data.csv) · [Review kit ZIP](../downloads/THA_Professor_Review_Kit.zip) · [Full source archive](../downloads/Nayeem_Faisal_THA_Internship_Moodle_Submission.zip)
 
-## Start here
+| Delivered artifact | Checkable output | Direct evidence |
+|---|---|---|
+| Local CSV processing worker | 6 rows; mean current −0.75 A; mean voltage 3.666667 V | [Code](../../demo-api-hpc/worker.py) · [Input](../test-bench/examples/synthetic_timeseries.csv) · [Recorded output](../test-bench/expected-results.json) |
+| EIS structural screening | Valid 5-row spectrum accepted; duplicate frequency rejected | [Original checker](../../demo-api-hpc/eis_intake.py) · [Browser check](../test-bench/analysis.mjs) · [Valid CSV](../test-bench/examples/synthetic_eis.csv) · [Invalid CSV](../test-bench/examples/eis_duplicate_frequency.csv) |
+| Reproducible API/worker handoff | Documented job submission, status and result routes; local subprocess runner | [API source](../../demo-api-hpc/app.py) · [Run instructions](../../demo-api-hpc/README.md) |
+| Dataset organisation | CALB manifest: 264 records, 11 cells, 8 protocols | [Manifest CSV](../../calb/data/manifest.csv) · [Protocol table](../../calb/data/protocol_summary.csv) |
+| Scientific evaluation record, with shared-project attribution | Cambridge: 20,594 rows / 88 cells; RMSE 1.13903 → 1.12003; 1.67% improvement, below 5% threshold | [Original result JSON](../../cross-dataset/data/cambridge_validation_results.json) · [KK summary](../../cross-dataset/data/kramer_kronig_validation_summary.json) |
+| Related CSV/RUL application included in internship review | Runs 100 XGBoost trees on supplied cycle features | [Original/adapted source](../csv-prototype/README.md) · [Model](../csv-prototype/models/nayeem-rul-xgboost.json) · [One-click test](../test-bench/) |
+| Synthetic data and generation source made reviewable | Full available processed CSV: 3,093 rows; notebook code preserved, outputs cleared | [CSV](../synthetic-data/processed_synthetic_battery_data.csv) · [Notebook](../synthetic-data/RUL_Estimation_and_data_generation.ipynb) · [Provenance](../synthetic-data/PROVENANCE.json) |
 
-1. [Read the final report (21 pages)](../submission/documents/THA_Final_Internship_Report.pdf).
-2. [View the scientific presentation (39 slides)](../submission/documents/THA_Internship_Scientific_Presentation.pdf).
-3. [Open the CSV-testing prototype](../csv-prototype/) and [review its code and provenance](../csv-prototype/README.md).
-4. [Read methods and reproducibility](Methods.md), [results and limitations](Results.md), and [weekly work packages](Weekly-work.md).
-5. [Browse all 824 indexed evidence files](../submission/EVIDENCE_INDEX.csv), [the 827-file preserved research snapshot](../submission/research_source/README.md), or [the current research repository](../../README.md).
-6. [Download the complete reviewed source package](../downloads/Nayeem_Faisal_THA_Internship_Moodle_Submission.zip). The separately added CSV prototype is available in this repository and in its own source download.
+## What to upload
 
-## Review map
+- **Time series:** `time_s,current_a,voltage_v,temperature_c` → statistics and voltage trace.
+- **EIS:** `frequency_hz,z_real_ohm,z_imag_ohm` → structural report and Nyquist view. This does not run KK or DRT.
+- **RUL cycles:** all nine numeric model features → predictions. Optional `RUL` labels allow a file-level comparison. Synthetic labels are not measured ground truth.
 
-| Area | Source / evidence |
-|---|---|
-| Time-series processing and API job flow | [demo-api-hpc](../../demo-api-hpc/README.md) |
-| EIS structural checks | [eis_intake.py](../../demo-api-hpc/eis_intake.py) |
-| CALB protocols and derived outputs | [CALB research records](../../calb/index.html) |
-| Cross-dataset modelling and frozen validation | [cross-dataset](../../cross-dataset/index.html) |
-| External qualification and blockers | [external-validation](../../external-validation/index.html) |
-| Research conclusions | [six-month-outcome](../../six-month-outcome/index.html) |
-| Structured feature/LLM workflow context | [OKF](../../okf/index.html) |
-| Related browser CSV/RUL application | [prototype source](../csv-prototype/README.md) |
-| Recorded local checks | [reproduction](../submission/reproduction/run_checks.py) |
+## Boundaries
 
-## Attribution and completeness
+Current browser checks were added on 29 November to make existing work inspectable. The archived report is unchanged. Scientific evaluation records include team work; they do not establish sole authorship. The thesis-origin RUL prototype and synthetic archive remain clearly attributed. No new independent battery validation, remote HPC run or passed grade is claimed.
 
-The preserved snapshot is commit `4937f0dd4047d061ce1ea8367e8fd27e6dc23817`. The report prepared 24 November is retained unchanged. Shared team artifacts preserve their attribution and are not claims of sole authorship. The related thesis prototype is included in the internship submission without changing the origin of its scientific results. This repository contains the available public evidence, not private laboratory acquisitions, inaccessible servers, passwords or unpublished third-party data. See [the source and submission guide](Submission-guide.md).
+[Report](../submission/documents/THA_Final_Internship_Report.pdf) · [Presentation](../submission/documents/THA_Internship_Scientific_Presentation.pdf) · [24 work packages](Weekly-work.md) · [824-file evidence index](../submission/EVIDENCE_INDEX.csv)

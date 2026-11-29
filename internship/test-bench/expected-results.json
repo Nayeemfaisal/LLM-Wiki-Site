@@ -1,0 +1,79 @@
+{
+  "recorded_date": "2026-11-29",
+  "purpose": "Reproducible software outputs; not new experimental or independent battery validation",
+  "cases": {
+    "synthetic_eis": {
+      "mode": "eis",
+      "rows": 5,
+      "valid_rows": 5,
+      "invalid_rows": 0,
+      "duplicate_frequencies": 0,
+      "frequency_order": "descending",
+      "structural_ready": true,
+      "scope": "Structural EIS screening only; no KK test, DRT inversion or battery validation."
+    },
+    "duplicate_eis": {
+      "mode": "eis",
+      "rows": 6,
+      "valid_rows": 6,
+      "invalid_rows": 0,
+      "duplicate_frequencies": 1,
+      "frequency_order": "not_monotonic",
+      "structural_ready": false,
+      "scope": "Structural EIS screening only; no KK test, DRT inversion or battery validation."
+    },
+    "synthetic_timeseries": {
+      "mode": "timeseries",
+      "rows": 6,
+      "time_strictly_increasing": true,
+      "current_a": {
+        "min": -1.2,
+        "max": 0,
+        "mean": -0.75
+      },
+      "voltage_v": {
+        "min": 3.64,
+        "max": 3.702,
+        "mean": 3.6666666666666665
+      },
+      "temperature_c": {
+        "min": 25,
+        "max": 25.2,
+        "mean": 25.11666666666667
+      },
+      "scope": "Local CSV summary. No RUL or EIS is inferred from this time series."
+    },
+    "archived_synthetic_cycles": {
+      "mode": "rul",
+      "rows": 3093,
+      "model_trees": 100,
+      "predicted_rul_cycles": {
+        "min": 16.98170765499981,
+        "max": 1096.9358764120002,
+        "mean": 563.067195120517
+      },
+      "provided_target_comparison": {
+        "rmse": 11.976802549225262,
+        "mae": 10.497188591629753,
+        "r2": 0.9986258937288995
+      },
+      "scope": "Thesis-origin XGBoost prototype. Metrics compare this file only; bundled examples do not establish unseen battery performance. Synthetic target labels are not experimental ground truth."
+    },
+    "real_source_80_row_example": {
+      "mode": "rul",
+      "rows": 80,
+      "model_trees": 100,
+      "predicted_rul_cycles": {
+        "min": 489.90098308118,
+        "max": 572.42693579104,
+        "mean": 530.4641756268866
+      },
+      "provided_target_comparison": {
+        "rmse": 2.027297787807007,
+        "mae": 1.6697159557559786,
+        "r2": 0.9922926651280878
+      },
+      "scope": "Thesis-origin XGBoost prototype. Metrics compare this file only; bundled examples do not establish unseen battery performance. Synthetic target labels are not experimental ground truth."
+    }
+  }
+}
