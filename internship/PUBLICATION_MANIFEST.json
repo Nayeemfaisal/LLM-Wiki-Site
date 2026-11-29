@@ -138,8 +138,8 @@
     },
     {
       "path": "internship/downloads/THA_Professor_Review_Kit.zip",
-      "bytes": 1741697,
-      "sha256": "3102c5d637da97eeb12b20704fb74e6a12c45d899908d892a7b0252bcbb18a85"
+      "bytes": 1742744,
+      "sha256": "e30d4456c1d5785f469cc5c38cfbe8ee430295599998a6c291e0b7a036906db6"
     },
     {
       "path": "internship/index.html",
@@ -4468,13 +4468,18 @@
     },
     {
       "path": "internship/synthetic-data/README.md",
-      "bytes": 2650,
-      "sha256": "7f477270a2a122728818c06b697300813af0e52f9667c5be733d1885fc947a5f"
+      "bytes": 2753,
+      "sha256": "9e9d81f33ca3ba549cc102ac9876d2410d5853467e67ffa932abaf61cb06e7bb"
     },
     {
       "path": "internship/synthetic-data/RUL_Estimation_and_data_generation.ipynb",
       "bytes": 23566,
       "sha256": "17b2a80896237475af08d144cd5ffeb4e1b103d8c96a4150238b182b6b3047e3"
+    },
+    {
+      "path": "internship/synthetic-data/audit_synthetic.py",
+      "bytes": 1555,
+      "sha256": "39b0280e123d21071c7fbecf1ce204e5b490758ed66bc5360baaf75eedd6f55a"
     },
     {
       "path": "internship/synthetic-data/processed_synthetic_battery_data.csv",

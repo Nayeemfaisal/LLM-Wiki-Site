@@ -15,3 +15,5 @@ For browser inference, use the nine numeric features listed in the model artifac
 ## Reproducible quality audit (29 November)
 
 [Audit JSON](QUALITY_AUDIT.json): **637 rows contain a negative `Time at 4.15V (s)` value**. The original file is preserved so this limitation is visible. A derived [2,456-row nonnegative-duration subset](synthetic_cycles_nonnegative_times.csv) excludes rows with any negative duration feature. This mechanical filter is new review preparation, not a historical achievement or a complete physical validation. It does not establish cell identity, independent devices or scientifically valid synthetic targets.
+
+Reproduce the audit: `python3 internship/synthetic-data/audit_synthetic.py` from the repository root.
