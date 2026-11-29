@@ -1,0 +1,15 @@
+{
+  "author": "Nayeem Faisal",
+  "prepared_date": "2026-11-24",
+  "report_pages": 21,
+  "signature_page": 21,
+  "presentation_slides": 39,
+  "indexed_research_files": 824,
+  "preserved_repository_files": 827,
+  "source_repository": "Nayeemfaisal/LLM-Wiki-Site",
+  "source_commit": "4937f0dd4047d061ce1ea8367e8fd27e6dc23817",
+  "signature_status": "blank for handwritten review",
+  "upload_status": "not uploaded",
+  "historical_model_results_retrained": false,
+  "local_checks": "four synthetic EIS cases and CSV worker outputs reproduced"
+}

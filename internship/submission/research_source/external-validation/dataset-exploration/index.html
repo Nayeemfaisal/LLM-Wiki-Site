@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>External Dataset Exploration: Panasonic, Samsung, Graphite/LNMO | Battery DRT Research Outputs</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .figure {
+      margin: 24px 0 34px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .figure figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .figure-note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .figure-note strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .figure-note ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .figure-note li {
+      margin: 5px 0;
+    }
+    .verdict {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+  </style>
+  <script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+
+  <meta name="description" content="Screening evidence for CALCE, RADAR4KIT, Panasonic, Stanford, NASA, and other external validation candidates.">
+  <link rel="canonical" href="https://nayeemfaisal.github.io/LLM-Wiki-Site/external-validation/dataset-exploration/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="External dataset screening evidence | Battery DRT Research Outputs">
+  <meta property="og:description" content="Screening evidence for CALCE, RADAR4KIT, Panasonic, Stanford, NASA, and other external validation candidates.">
+  <meta property="og:url" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/external-validation/dataset-exploration/">
+  <meta property="og:image" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/sources/downloads/plot/40-outputs-experiments-calb-l148n58a-01-graphs-section-11-time-series-vs-eis-2d-comparison-section-11-time-series-vs-eis-2d-comparison-png.png">
+  <meta property="og:image:alt" content="CALB time-series and measured EIS DRT comparison figure">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+  <div class="site-shell">
+    <aside class="sidebar" id="site-navigation" aria-label="Site navigation"><a class="brand" href="../../index.html"><strong>Battery DRT Research Outputs</strong><span>Battery studies, results, limits, and sources</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><span>Dark mode</span><span class="toggle-state" data-theme-label>Off</span></button><div class="side-section">Start here</div>
+<a class="side-link" href="../../index.html#project-summary">Project summary</a>
+<div class="side-section">Main study</div>
+<a class="side-link" href="../../cross-dataset/">Cross-dataset study overview</a>
+<a class="side-link" href="../../cross-dataset/early-versions/">Versions 1 to 3: early attempts</a>
+<a class="side-link" href="../../cross-dataset/missing-measurement-v4/">Version 4</a>
+<a class="side-link" href="../../cross-dataset/missing-measurement-v5/">Version 5</a>
+<a class="side-link" href="../../cross-dataset/missing-measurement-v6/">Version 6</a>
+<a class="side-link" href="../../cross-dataset/version-comparison/">Compare versions 1 to 6</a>
+<div class="side-section">Results and limitations</div>
+<a class="side-link" href="../../cross-dataset/version-comparison/">Version results and limits</a>
+<a class="side-link" href="../../external-validation/">External validation status</a>
+<a class="side-link" href="../../datasets/">Dataset status map</a>
+<div class="side-section">Datasets and sources</div>
+<a class="side-link" href="../../presentations/index.html#cambridge-molicell-eis">Cross-dataset evidence and figures</a>
+<a class="side-link" href="../../cross-dataset/demo_pipeline_presentation.html#methodology">Cross-dataset methods and downloads</a>
+<a class="side-link" href="../../sources/">Papers, data, and sources</a>
+<a class="side-link" href="../../external-validation/dataset-exploration/">Dataset screening evidence</a>
+<div class="side-section">Backup study</div>
+<a class="side-link" href="../../calb/">CALB project overview</a>
+<a class="side-link" href="../../presentations/index.html#calb-study">CALB evidence and figures</a>
+<a class="side-link" href="../../calb/manual/">CALB methods guide</a>
+<div class="side-section">Other studies</div>
+<a class="side-link" href="../../presentations/index.html#lg-m50t-expt4">LG M50T Expt 4 health-feature study</a>
+<a class="side-link" href="../../presentations/index.html#drt-pipeline">DIB time-domain DRT pilot</a>
+<div class="side-section">Glossary</div>
+<a class="side-link" href="../../glossary/">Plain-language glossary</a></aside>
+    <div class="page-content">
+      <header>
+        <div class="kicker">External validation scouting</div>
+        <h1>Panasonic, Samsung, and Graphite/LNMO Dataset Exploration</h1>
+        <p class="lead">A presentation-style readout for three newly downloaded battery datasets. It explains what each dataset contains, what was plotted, what can be tested, and what cannot honestly be claimed.</p>
+      </header>
+      <main>
+        <section class="note">
+          <strong>Claim boundary:</strong> this page started as a data-readiness screen. Since then, the Panasonic frozen-rule test workflow has run and produced <strong>no support</strong>. That means the unchanged CALB pulse-to-EIS rule did not beat the simple voltage-only baseline on the mapped Panasonic rows.
+        </section>
+
+        <div class="tabs" aria-label="Section tabs">
+          <a class="tab" href="../">Dataset comparison</a>
+          <a class="tab active" href="./">New dataset exploration</a>
+          <a class="tab" href="../calce/">CALCE</a>
+          <a class="tab" href="../nasa/">NASA Battery</a>
+          <a class="tab" href="../../sources/external/">Sources</a>
+        </div>
+
+        <h2>How To Read This Page</h2>
+        <p><strong>The frozen CALB pulse-to-EIS rule</strong> is the internal rule previously labeled frozen pulse-to-EIS rule. In simple terms, it asks whether a current/voltage pulse can recover impedance-like information that agrees with EIS, which means Electrochemical Impedance Spectroscopy.</p>
+        <p>A dataset is useful for that test only if it has both sides of the bridge: same-cell EIS spectra and matching time-domain pulse or rest windows with current, voltage, temperature, and state labels. More files do not automatically mean better validation. A huge pulse dataset without EIS still cannot validate this rule.</p>
+        <p><strong>Frozen inputs</strong> means the rule is not allowed to change after seeing the external data. No tuning lambda, thresholds, windows, candidate rules, fallback logic, or pass criteria. That is the whole point. If we tune after looking, we are fooling ourselves.</p>
+        <section class="note">
+          <strong>QOCV in time-series data</strong>
+          <ul>
+            <li><strong>QOCV</strong> means quasi-open-circuit voltage.</li>
+            <li>It is measured after the battery is allowed to relax.</li>
+            <li>It is close to OCV, but it is not a perfect equilibrium value.</li>
+            <li>It can provide a practical SOC estimate for screening.</li>
+            <li>Here, it helps align TS data with EIS and DRT analysis.</li>
+          </ul>
+        </section>
+
+        <section class="grid">
+          <article class="card">
+            <h3>Panasonic 18650PF</h3>
+            <span class="metric good">3</span>
+            <div class="label">Matched long-discharge IDs found: <code>3541</code>, <code>3623</code>, and <code>3740</code>.</div>
+            <span class="verdict bad">Ran, no support</span>
+          </article>
+          <article class="card">
+            <h3>Samsung INR21700-50E</h3>
+            <span class="metric warn">14 GB</span>
+            <div class="label">Large HPPC archive set with sampled current, voltage, and temperature. No EIS observed locally.</div>
+            <span class="verdict warn">Pulse-side only</span>
+          </article>
+          <article class="card">
+            <h3>Graphite/LNMO</h3>
+            <span class="metric warn">22</span>
+            <div class="label">Full-cell EIS files by SOC. Only one long candidate from the rate file under the frozen window finder.</div>
+            <span class="verdict warn">Weak fit</span>
+          </article>
+        </section>
+
+        <h2>Bottom Line</h2>
+        <p>Panasonic was the only dataset here that deserved a real frozen-rule test workflow attempt. That attempt has now run. The result is not supportive: 3 test workflow joins, 33 rule rows, 0 quality-pass rows, and the fixed rule did not beat the voltage-only baseline.</p>
+        <p>Samsung is useful for pulse-only exploration because it has large HPPC-style time-series archives. But no same-cell EIS was observed locally, so Samsung cannot validate the frozen pulse-to-EIS rule by itself.</p>
+        <p>Graphite/LNMO has clean EIS and useful electrochemical protocols, but it does not line up cleanly with the frozen pulse-to-EIS gate. The qOCV file gives zero accepted candidates, and the rate file gives only one long candidate.</p>
+        <p>None of the three is aging validation. Panasonic tested the pulse-to-EIS bridge on a different cell format and chemistry context, and the result was no support. That is not a disaster. It is information. But pretending it is validation would be bad science.</p>
+
+        <figure class="figure">
+          <img src="plots/combined_dataset_readiness_overview.png" alt="Combined readiness overview for Panasonic, Samsung, and Graphite/LNMO datasets">
+          <figcaption>Inventory and readiness matrix. Green does not mean validated. It means the required raw ingredients appear to exist. Panasonic has the cleanest combination of EIS, raw current/voltage time series, long pulse/rest evidence, and a plausible join. The aging-validation column is red for every dataset.</figcaption>
+        </figure>
+
+        <h2>Panasonic 18650PF</h2>
+        <p>The Panasonic archive has both EIS CSV files and MATLAB pulse files across five temperatures. That matters because the frozen pulse-to-EIS rule needs both an impedance spectrum and a time-domain current/voltage response.</p>
+        <p>The true five-pulse HPPC files are too short for the frozen window rule because they are about 10 seconds long. The separate <code>dis5_10p</code> files are the important ones. Several of them contain long discharge windows with enough rest afterward to pass the frozen window gate.</p>
+        <table>
+          <tr><th>Signal</th><th>Exploratory finding</th><th>Usefulness</th></tr>
+          <tr><td>EIS coverage</td><td>58 parsed EIS files across <code>25degC</code>, <code>10degC</code>, <code>0degC</code>, <code>-10degC</code>, and <code>-20degC</code>.</td><td>Strong for spectrum variability and SOC proxy review.</td></tr>
+          <tr><td>Pulse windows</td><td>14 pulse/time files screened; 8 files contain long candidates.</td><td>Strong enough for test workflow work.</td></tr>
+          <tr><td>Clean matched IDs</td><td><code>3541</code> at 25 C, <code>3623</code> at 0 C, and <code>3740</code> at -10 C.</td><td>Best route for frozen-input construction.</td></tr>
+          <tr><td>Claim limit</td><td>Not an aging validation dataset in this pass.</td><td>The unchanged rule has now run and does not support the claim.</td></tr>
+        </table>
+        <figure class="figure">
+          <img src="plots/panasonic_eis_nyquist_by_temperature.png" alt="Panasonic EIS Nyquist traces grouped by temperature">
+          <figcaption>EIS variability by temperature. This plot shows the impedance spectrum shape and spread before any model is fitted. It answers: does the dataset contain real, varied EIS curves worth pairing to pulses?</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="plots/panasonic_eis_voltage_coverage.png" alt="Panasonic EIS voltage coverage as SOC proxy">
+          <figcaption class="figure-note">
+            <strong>What this figure shows</strong>
+            <ul>
+              <li>Each dot is one EIS voltage measurement.</li>
+              <li>Each box shows the voltage spread for one temperature group.</li>
+              <li>SOC means State of Charge; voltage is used here only as a rough SOC proxy.</li>
+              <li>The goal is to check whether EIS states can be paired with nearby pulse windows without inventing labels.</li>
+            </ul>
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="plots/panasonic_pulse_candidate_map.png" alt="Panasonic pulse candidate map showing long-window availability">
+          <figcaption>Pulse candidate map. The vertical line marks the frozen 250 second long-pulse gate. Files to the right of that line have windows long enough to be considered. Matched IDs <code>3541</code>, <code>3623</code>, and <code>3740</code> were the serious candidates used for the test workflow basic test.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="plots/panasonic_matched_long_discharge_examples.png" alt="Panasonic matched long-discharge current and voltage examples">
+          <figcaption class="figure-note">
+            <strong>Panasonic matched long-discharge examples in scatter format</strong>
+            <ul>
+              <li>Each panel uses small, unconnected dots, following the supervisor's sine-curve reference style.</li>
+              <li>Left side: current profile for each matched long-discharge candidate.</li>
+              <li>Right side: voltage response for the same candidate window.</li>
+              <li>The purpose is to check whether the TS window is strong enough to pair with nearby EIS data.</li>
+              <li>This supports the main research frame: matching TS, EIS, and DRT-ready battery data.</li>
+            </ul>
+          </figcaption>
+        </figure>
+
+        <h2>Samsung INR21700-50E HPPC</h2>
+        <p>The Samsung download is a large set of 7z archives with giant CSV reports. A streamed sample from Batch 1 shows usable current, voltage, cell temperature, and chamber temperature. That is good for pulse analysis.</p>
+        <p>The blocker is simple: no same-cell EIS was observed in the local files. Without EIS, there is nothing for the frozen pulse-to-EIS rule to compare the time-domain pulse result against. So Samsung is not a validation dataset for this rule unless a matching EIS source is found.</p>
+        <table>
+          <tr><th>Signal</th><th>Exploratory finding</th><th>Usefulness</th></tr>
+          <tr><td>Local archive size</td><td>19 archives, about 14.0 GB compressed.</td><td>Large HPPC corpus, expensive to process fully.</td></tr>
+          <tr><td>Sample read</td><td>120,000 streamed rows from <code>Batch1</code>, MCU1.</td><td>Confirms raw time-series fields are usable.</td></tr>
+          <tr><td>EIS</td><td>No EIS observed locally.</td><td>Blocks frozen pulse-to-EIS validation by itself.</td></tr>
+        </table>
+        <figure class="figure">
+          <img src="plots/samsung_archive_inventory.png" alt="Samsung archive inventory by compressed size">
+          <figcaption>Archive inventory. This is too large for casual full extraction. Process it only when the research question needs pulse-only robustness or a matching EIS source is found.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="plots/samsung_sample_timeseries.png" alt="Samsung sampled current voltage and temperature traces">
+          <figcaption>Sampled time-series from one streamed CSV. The sampled segment confirms usable raw signals, but it is not linked to an EIS spectrum, so it is not a frozen-rule validation row.</figcaption>
+        </figure>
+
+        <h2>Graphite/LNMO</h2>
+        <p>The graphite/LNMO archive is scientifically interesting, but weaker for this specific validation question. It has full-cell EIS by SOC, qOCV, rate, GITT-style files, and parameter JSONs. That is a rich electrochemistry package, but richness is not the same as frozen-rule readiness.</p>
+        <p>The frozen window finder sees zero candidates in qOCV because the current is below the hard rest threshold. It sees one long candidate in the rate file, but that is not a clean HPPC-style EIS-pulse check-up join. So this dataset is useful for presentation and side experiments, not an honest external run for the fixed CALB rule.</p>
+        <table>
+          <tr><th>Signal</th><th>Exploratory finding</th><th>Usefulness</th></tr>
+          <tr><td>EIS</td><td>22 full-cell EIS CSVs by SOC.</td><td>Good for spectrum-over-SOC presentation.</td></tr>
+          <tr><td>qOCV time series</td><td>386,001 rows, zero accepted frozen candidates.</td><td>Not runnable unchanged for the frozen pulse-to-EIS rule.</td></tr>
+          <tr><td>Rate time series</td><td>170,726 rows, six accepted windows, one long candidate.</td><td>Possible side experiment, weak as validation.</td></tr>
+        </table>
+        <figure class="figure">
+          <img src="plots/graphite_lnmo_eis_nyquist_by_soc.png" alt="Graphite LNMO EIS Nyquist traces by SOC">
+          <figcaption>EIS variability by SOC. This is the cleanest visual in the graphite/LNMO set. But EIS alone does not validate a time-domain rule because the pulse side is missing or weakly aligned.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="plots/graphite_lnmo_full_cell_protocol_traces.png" alt="Graphite LNMO full-cell qOCV and rate traces">
+          <figcaption>Full-cell qOCV and rate traces. The qOCV current is too small for the frozen candidate finder; the rate protocol is not a clean HPPC check-up equivalent.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="plots/graphite_lnmo_window_candidate_counts.png" alt="Graphite LNMO frozen window candidate counts">
+          <figcaption>Frozen window-finder response. This is the decision plot. It shows why graphite/LNMO should not outrank Panasonic for frozen-rule readiness.</figcaption>
+        </figure>
+
+        <h2>Downloadable Exploration Outputs</h2>
+        <p>These are lightweight summaries and plot inputs produced from sampled or archive-inspected data. They are not raw dataset mirrors, and they should not be treated as a replacement for the original dataset downloads.</p>
+        <ul>
+          <li><a href="data/exploration_summary.json">Exploration summary JSON</a></li>
+          <li><a href="data/panasonic_eis_summary.csv">Panasonic EIS summary CSV</a></li>
+          <li><a href="data/panasonic_pulse_summary.csv">Panasonic pulse summary CSV</a></li>
+          <li><a href="data/samsung_archive_summary.csv">Samsung archive summary CSV</a></li>
+          <li><a href="data/graphite_lnmo_window_summary.csv">Graphite/LNMO window summary CSV</a></li>
+        </ul>
+
+        <h2>Next Move</h2>
+        <p>The Panasonic test workflow already ran, so do not describe Panasonic as the next target anymore. The current frozen-rule verdict is <strong>no support</strong>.</p>
+        <p>The next useful move is not to tune the failed rule. The next useful move is to use the cross-dataset supervised early workflow on another dataset that has same-cell EIS plus earlier current/voltage time series, then freeze the model and baseline before scoring it once.</p>
+      </main>
+      <footer>
+        Public-facing static site generated from selected vault outputs. This is not the raw vault.
+      </footer>
+    </div>
+  </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

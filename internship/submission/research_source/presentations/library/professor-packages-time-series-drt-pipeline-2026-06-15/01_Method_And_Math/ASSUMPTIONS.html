@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time-Domain DRT Prototype Assumptions</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f6f7f2;
+  --paper: #ffffff;
+  --ink: #1d2329;
+  --muted: #60717f;
+  --line: #d9e0df;
+  --accent: #007c78;
+  --accent-2: #9b4d18;
+  --code-bg: #eef3f1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.58;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 36px;
+  box-shadow: 0 16px 36px rgba(31, 47, 52, 0.08);
+}
+
+h1 {
+  margin: 0 0 18px;
+  color: #102326;
+  font-size: 34px;
+  line-height: 1.12;
+}
+
+h2 {
+  margin: 34px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: #153134;
+  font-size: 23px;
+}
+
+h3 {
+  margin: 26px 0 8px;
+  color: var(--accent-2);
+  font-size: 18px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); }
+
+ul, ol { padding-left: 24px; }
+
+li { margin: 5px 0; }
+
+code {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 0.94em;
+}
+
+pre {
+  overflow-x: auto;
+  background: #132025;
+  color: #eff8f5;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 22px;
+  font-size: 0.96em;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eef3f1;
+  color: #142c2f;
+}
+
+.meta {
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.math-display {
+  margin: 18px 0 22px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: #fbfcfa;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  main { padding: 16px 10px 40px; }
+  article { padding: 22px 16px; }
+  h1 { font-size: 28px; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+<script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../../../../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+  <main><section class="skim-first-note"><strong>How to skim this page</strong><span>Read the result, physical meaning, limit, and next step first. Open implementation details only when needed.</span></section>
+    <article>
+      <div class="meta">Generated HTML mirror from 40 Outputs/Professor Packages/Time-Series DRT Pipeline - 2026-06-15/01_Method_And_Math/ASSUMPTIONS.md. Edit the Markdown source, then rerun the exporter.</div>
+<h1>Time-Domain DRT Prototype Assumptions</h1>
+<h2>Read This First</h2>
+<p>This project tries to estimate DRT-like information from pulse/rest time-series battery data.</p>
+<p>That is not the same thing as doing EIS.</p>
+<p>EIS directly measures impedance under a controlled small-signal frequency sweep. This prototype uses ordinary time-series data: time, current, voltage, temperature, and some nearby EIS labels. The analysis chain then asks a risky question:</p>
+<p>Can a carefully chosen pulse/rest window produce a relaxation spectrum that is meaningfully comparable to an EIS-derived DRT curve?</p>
+<p>The honest answer right now is:</p>
+<ul><li>The engineering early analysis procedure works.</li></ul>
+<ul><li>The method is not scientifically validated.</li></ul>
+<ul><li>The largest current weakness is not code execution. It is whether the assumptions are true enough.</li></ul>
+<p>If you only take one thing from this file, take this:</p>
+<p>&gt; A clean voltage fit does not prove the recovered DRT is correct.</p>
+<p>The solver can reconstruct voltage while assigning the wrong resistance to the wrong time constants. That is the central danger.</p>
+<h2>What The Pipeline Is Assuming</h2>
+<p>The core assumption is:</p>
+<p>Given one DIB capacity-check time-series file and nearby EIS metadata, selected low-current pulse/rest windows can be compared against EIS-derived DRT at the same cell, SOH label, temperature, and approximate SOC.</p>
+<p>That sentence hides a lot. It assumes:</p>
+<ul><li>the capacity CSV and EIS row describe the same battery state closely enough</li></ul>
+<ul><li>the selected pulse is near the EIS SOC label</li></ul>
+<ul><li>the pulse excites relaxation processes that overlap with EIS processes</li></ul>
+<ul><li>baseline voltage drift is not being mistaken for DRT resistance</li></ul>
+<ul><li>the regularization setting is not chosen after seeing the EIS answer</li></ul>
+<ul><li>the time-domain and EIS gamma curves are comparable over their shared tau range</li></ul>
+<p>Each one can fail.</p>
+<h2>The Pipeline In Plain English</h2>
+<p>The current flow is:</p>
+<p>1. Find a capacity-check CSV with matching EIS metadata. 2. Load time, current, voltage, and temperature. 3. Detect pulse/rest windows. 4. Prefer low-current discharge pulses, because they are less aggressive than high-current capacity segments. 5. Assign selected pulse windows to EIS SOC labels: 95, 70, 50, 20, and 5 percent. 6. Fit a DRT-like time-domain model to each selected window. 7. Compare the fitted time-domain gamma curve against the matched EIS-derived gamma curve over the tau range they share. 8. Stress-test the result under different SOC mapping modes, baseline modes, and lambda values.</p>
+<p>That last step matters. A result that only works under one convenient assumption is weak.</p>
+<h2>Assumption Map</h2>
+<table>
+<tr><th>ID</th><th>Assumption</th><th>What It Means</th><th>Why We Use It</th><th>Main Failure Mode</th></tr>
+<tr><td>A1</td><td>Matching by cell, SOH label, and temperature is enough for a first comparison.</td><td>A capacity file and an EIS row are treated as comparable if they share those metadata fields.</td><td>Those fields exist in the DIB filenames and EIS workbook.</td><td>The battery may be at a different protocol step, history state, or true SOC even when the metadata matches.</td></tr>
+<tr><td>A2</td><td>EIS SOC labels are the comparison targets.</td><td>The target SOC labels are 95, 70, 50, 20, and 5 percent because those labels exist in the EIS data.</td><td>The EIS workbook and filenames expose these SOC labels.</td><td>The capacity CSV does not directly mark which pulse is exactly 70 percent SOC, 50 percent SOC, and so on.</td></tr>
+<tr><td>A3</td><td>Low-current discharge pulses are the best first windows.</td><td>The selector prefers discharge pulses with moderate current, short duration, stable temperature, and rest context.</td><td>These are closer to small-signal behavior than high-current charge/discharge segments.</td><td>A pulse is still not EIS. It may excite different dynamics, nonlinear behavior, or SOC drift.</td></tr>
+<tr><td>A4</td><td><code>Prog Time</code> is the correct time axis for DIB capacity CSVs.</td><td>Use the continuous program clock instead of <code>Step Time</code>, which resets every protocol step.</td><td>The DRT window needs continuous timing before, during, and after the pulse.</td><td>If a file has malformed <code>Prog Time</code>, the fit window and tau grid become wrong. Checked files have not shown that issue yet.</td></tr>
+<tr><td>A5</td><td>SOC can be approximated from current integration.</td><td>Current is integrated over time to estimate how far the file has moved through charge.</td><td>The CSV contains current and capacity-like Ah columns.</td><td>SOC depends on sign convention, capacity scale, anchor point, OCV hysteresis, and protocol details.</td></tr>
+<tr><td>A6</td><td>Time-domain gamma and EIS gamma can be compared over shared tau.</td><td>The code compares only tau values visible to both curves.</td><td>Both methods output a tau-indexed gamma-like curve.</td><td>The two inverse problems use different kernels and regularization, so equal tau does not guarantee equal physics or equal scale.</td></tr>
+<tr><td>A7</td><td>Good voltage reconstruction is necessary but not sufficient.</td><td>High voltage typical prediction error means the fit is bad. Low voltage typical prediction error only means the model can reconstruct voltage.</td><td>Voltage is the measured signal. If the model cannot fit it, gamma is useless.</td><td>Many gamma curves can fit nearly the same voltage. Low typical prediction error can hide a wrong DRT shape.</td></tr>
+<tr><td>A8</td><td>Baseline/OCV drift can be separated from DRT resistance.</td><td>The fit includes free offset, time drift, and charge drift terms so gamma does not absorb slow voltage drift.</td><td>Pulse windows include slow voltage movement that is not all relaxation resistance.</td><td>Baseline terms can steal real slow relaxation, or weak baseline terms can force OCV drift into gamma.</td></tr>
+<tr><td>A9</td><td>Lambda must be selected without looking at EIS agreement.</td><td>Lambda controls gamma smoothness. It should be chosen from time-domain fit quality and stability first.</td><td>Picking lambda after seeing EIS is validation leakage.</td><td>The chosen lambda may still be wrong, but at least the validation is less contaminated.</td></tr>
+<tr><td>A10</td><td>A pre-declared model rule is more honest than picking the prettiest plot.</td><td>The model rule fixes baseline mode, tests a lambda grid, and selects lambda before EIS metrics are used.</td><td>This blocks the easiest way to fool ourselves.</td><td>The rule can still select a poor model if its internal criteria are weak.</td></tr>
+<tr><td>A11</td><td>Quality flags are triage, not proof.</td><td>Rows pass checks for current range, temperature drift, voltage typical prediction error, tau overlap, correlation, and SOC error.</td><td>The flags keep suspicious rows visible.</td><td>A row can pass all flags and still be scientifically wrong.</td></tr>
+<tr><td>A12</td><td>Synthetic recovery does not validate real data.</td><td>The synthetic case checks whether the inverse code can recover a controlled RC-like signal.</td><td>It catches broken math before touching real DIB files.</td><td>Real batteries have OCV drift, hysteresis, temperature effects, protocol artifacts, and unknown state history.</td></tr>
+</table>
+<h2>The Most Important Blind Spot</h2>
+<p>The old version of this document made all assumptions look equally risky. They are not.</p>
+<p>Right now, the evidence says:</p>
+<ul><li>SOC mapping was not the main driver in the first small sensitivity run.</li></ul>
+<ul><li>Baseline handling and lambda choice were much more dangerous.</li></ul>
+<ul><li>The pre-declared rule made the validation more honest, but it did not make EIS agreement good.</li></ul>
+<p>That is a useful result. It narrows the problem.</p>
+<p>The next pressure point is baseline/OCV modeling and whether pulse relaxation is comparable to EIS-derived DRT at all.</p>
+<h2>SOC Mapping Assumptions</h2>
+<p>The capacity file does not directly say, &quot;this pulse is the 70 percent SOC EIS match.&quot;</p>
+<p>So the batch runner supports four SOC mapping modes. These are not four truths. They are four stress tests.</p>
+<table>
+<tr><th>Mode</th><th>Rule</th><th>What It Tests</th><th>Weak Spot</th></tr>
+<tr><td><code>voltage</code></td><td>Sort candidate pulses by pre-rest voltage and assign SOC labels from high voltage to low voltage.</td><td>Does a simple voltage-order assumption change the result?</td><td>Voltage is not exact SOC, especially under hysteresis, rest-time differences, and aging.</td></tr>
+<tr><td><code>coulomb</code></td><td>Treat the highest-voltage selected pulse as the high-SOC anchor, then use integrated current and the raw capacity scale to estimate later SOC.</td><td>Does current integration plus a capacity scale give stable matches?</td><td>Depends on capacity column quality, sign convention, and the anchor being correct.</td></tr>
+<tr><td><code>endpoint</code></td><td>Treat the highest-voltage selected pulse as 95 percent and the lowest-voltage selected pulse as 5 percent, then interpolate SOC by integrated current.</td><td>Does the result survive without trusting one raw capacity column?</td><td>Forces endpoints to be true even if the selected endpoint pulses are not true 95 and 5 percent SOC.</td></tr>
+<tr><td><code>linear</code></td><td>Use voltage-ranked candidates as provisional labels, fit a linear SOC-vs-Ah map, then reselect nearest pulses.</td><td>Does a label-informed linear correction change the conclusion?</td><td>It is closer to fitting the labels, so it can look cleaner without being more true.</td></tr>
+</table>
+<p>The current default is <code>coulomb</code> when raw DIB data is available.</p>
+<h2>What The SOC Sensitivity Run Actually Said</h2>
+<p>The first SOC sensitivity run used:</p>
+<ul><li>3 DIB capacity cases</li></ul>
+<ul><li>4 SOC mapping modes: <code>voltage</code>, <code>coulomb</code>, <code>endpoint</code>, and <code>linear</code></li></ul>
+<ul><li>60 total comparisons</li></ul>
+<ul><li>0 errors</li></ul>
+<p>Result:</p>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Unique time-domain fits after caching</td><td>15</td></tr>
+<tr><td>Targets with different candidate IDs across modes</td><td>0</td></tr>
+<tr><td>Targets with correlation range above 0.1 across modes</td><td>0</td></tr>
+<tr><td>Median EIS correlation under every mode</td><td>about 0.105</td></tr>
+<tr><td>Median normalized typical prediction error under every mode</td><td>about 0.866</td></tr>
+</table>
+<p>Interpretation:</p>
+<p>In this small run, changing SOC mapping did not change which low-current pulse windows were selected. The weak EIS agreement stayed weak.</p>
+<p>Do not overclaim this. It does not prove SOC is solved. It only says SOC mapping is not the easiest explanation for the current weak match.</p>
+<h2>Baseline Assumptions</h2>
+<p>The measured terminal voltage contains more than relaxation resistance.</p>
+<p>It also contains:</p>
+<ul><li>a voltage offset</li></ul>
+<ul><li>slow OCV movement as charge moves</li></ul>
+<ul><li>possible time drift</li></ul>
+<ul><li>temperature and protocol artifacts</li></ul>
+<p>If the model does not include baseline terms, gamma may fake slow voltage drift by creating a slow tau peak. That looks scientific, but it can be garbage.</p>
+<p>The fitter supports these baseline modes:</p>
+<table>
+<tr><th>Mode</th><th>Free Terms</th><th>Why It Exists</th><th>Main Risk</th></tr>
+<tr><td><code>offset</code></td><td>constant voltage offset</td><td>Minimal baseline.</td><td>Can force slow OCV drift into gamma.</td></tr>
+<tr><td><code>time</code></td><td>constant offset plus linear time drift</td><td>Allows slow drift unrelated to current throughput.</td><td>Can absorb real slow relaxation.</td></tr>
+<tr><td><code>charge</code></td><td>constant offset plus integrated-current drift</td><td>Represents local OCV change from charge moved.</td><td>Depends on current sign and assumes local OCV is linear in charge.</td></tr>
+<tr><td><code>time_charge</code></td><td>constant offset, integrated-current drift, and time drift</td><td>Most flexible first-pass baseline.</td><td>Can hide model error by absorbing too much voltage structure.</td></tr>
+</table>
+<p>The model sensitivity run showed this layer is dangerous.</p>
+<h2>What The Model Sensitivity Run Actually Said</h2>
+<p>The first model sensitivity run used:</p>
+<ul><li>2 DIB capacity cases</li></ul>
+<ul><li>3 baseline modes: <code>offset</code>, <code>charge</code>, and <code>time_charge</code></li></ul>
+<ul><li>4 lambda values: <code>0.001</code>, <code>0.1</code>, <code>1.0</code>, and <code>3.0</code></li></ul>
+<ul><li>120 comparisons</li></ul>
+<ul><li>0 errors</li></ul>
+<ul><li>112 quality-pass comparisons</li></ul>
+<p>Best summary values:</p>
+<table>
+<tr><th>Criterion</th><th>Best Setting</th><th>Value</th></tr>
+<tr><td>Best median normalized typical prediction error</td><td><code>time_charge</code>, lambda <code>3.0</code></td><td>about 0.301</td></tr>
+<tr><td>Best median correlation</td><td><code>offset</code>, lambda <code>3.0</code></td><td>about 0.374</td></tr>
+<tr><td>Targets with correlation range above 0.1 across settings</td><td>10 of 10</td><td>all tested targets</td></tr>
+</table>
+<p>Interpretation:</p>
+<p>The result is model-sensitive. Baseline and lambda choices can move EIS agreement a lot while voltage typical prediction error barely changes.</p>
+<p>That is the problem. If you let yourself choose the best baseline or lambda after seeing EIS, you are tuning on the validation target.</p>
+<h2>Lambda Assumption</h2>
+<p>Lambda controls gamma smoothness.</p>
+<p>Low lambda lets gamma become more flexible and jagged. High lambda forces gamma to be smoother. Neither is automatically correct.</p>
+<p>The danger:</p>
+<ul><li>low lambda can overfit voltage noise</li></ul>
+<ul><li>high lambda can blur separate processes together</li></ul>
+<ul><li>EIS agreement can improve simply because smoothing makes curves look more similar</li></ul>
+<ul><li>choosing lambda after looking at EIS makes the validation dishonest</li></ul>
+<p>So the model rule chooses lambda before EIS scoring.</p>
+<h2>Pre-Declared Model Rule</h2>
+<p>The current rule is:</p>
+<ul><li>use <code>coulomb</code> SOC selection when raw DIB data is available</li></ul>
+<ul><li>use low-current discharge windows from the candidate selector</li></ul>
+<ul><li>fix <code>baseline_mode = time_charge</code></li></ul>
+<ul><li>test a lambda grid</li></ul>
+<ul><li>keep lambda values within best voltage typical prediction error plus max 5 percent or 0.25 mV</li></ul>
+<ul><li>prefer lower gamma roughness</li></ul>
+<ul><li>prefer more stable fast/mid/slow band areas across neighboring lambdas</li></ul>
+<ul><li>add EIS metrics only after lambda is selected</li></ul>
+<p>This rule is not magic. It does one specific job:</p>
+<p>It prevents lambda selection from using EIS as the answer key.</p>
+<h2>What The Pre-Declared Rule Actually Said</h2>
+<p>The first saved model-rule result used existing model-sensitivity output:</p>
+<ul><li>selected comparisons: 10</li></ul>
+<ul><li>lambda candidates scored: 40</li></ul>
+<ul><li>errors: 0</li></ul>
+<ul><li>quality-pass comparisons: 10 of 10</li></ul>
+<ul><li>median voltage typical prediction error: about 1.711 mV</li></ul>
+<ul><li>median EIS correlation after rule selection: about 0.141</li></ul>
+<ul><li>median normalized typical prediction error after rule selection: about 0.978</li></ul>
+<ul><li>selected lambda values: all <code>0.001</code></li></ul>
+<p>Interpretation:</p>
+<p>The rule improved honesty, not scientific agreement.</p>
+<p>That is not a failure of the rule. That is the rule doing its job. It stopped the analysis chain from quietly selecting settings that make EIS agreement look better after the fact.</p>
+<p>Bluntly: if the honest rule gives weak EIS agreement, believe the weakness.</p>
+<h2>What Counts As Robust</h2>
+<p>A result is more believable if it survives changes in assumptions.</p>
+<p>Useful robustness signs:</p>
+<ul><li>the selected pulse windows stay similar across SOC mapping modes</li></ul>
+<ul><li>voltage typical prediction error stays low without extreme baseline flexibility</li></ul>
+<ul><li>broad fast/mid/slow gamma areas stay stable across neighboring lambda values</li></ul>
+<ul><li>EIS shape correlation stays reasonable after the model rule, not only after hand-tuning</li></ul>
+<ul><li>tau overlap is large enough to compare the curves</li></ul>
+<ul><li>results repeat across cells, SOH labels, temperatures, and cycles</li></ul>
+<p>Weak signs:</p>
+<ul><li>only one lambda value gives a pretty EIS comparison</li></ul>
+<ul><li>voltage fit is good but EIS shape correlation is weak</li></ul>
+<ul><li>a gamma peak sits at the tau boundary</li></ul>
+<ul><li>baseline mode changes the conclusion</li></ul>
+<ul><li>a single selected pulse carries the whole claim</li></ul>
+<ul><li>quality flags pass, but sensitivity tests fail</li></ul>
+<h2>What We Must Not Claim Yet</h2>
+<p>Do not claim:</p>
+<ul><li>time-domain DRT is a validated substitute for EIS-derived DRT</li></ul>
+<ul><li>selected time-domain windows are true SOC matches</li></ul>
+<ul><li>low voltage typical prediction error proves the recovered gamma curve is physically correct</li></ul>
+<ul><li>the EIS labels are ground truth for pulse windows</li></ul>
+<ul><li>lambda or baseline can be chosen by whichever EIS plot looks best</li></ul>
+<ul><li>these labels are ready for training a final health model</li></ul>
+<p>If you make those claims right now, you are overreaching.</p>
+<h2>Current Honest Claim</h2>
+<p>The prototype can:</p>
+<ul><li>find pulse/rest windows in time-series battery data</li></ul>
+<ul><li>fit a DRT-like relaxation spectrum from those windows</li></ul>
+<ul><li>compare the result against EIS-derived DRT over shared tau</li></ul>
+<ul><li>test sensitivity to SOC mapping, baseline handling, and lambda</li></ul>
+<ul><li>enforce a pre-declared model-selection rule before EIS scoring</li></ul>
+<p>That is enough for a research early analysis procedure.</p>
+<p>It is not enough for a final scientific claim.</p>
+<h2>What Would Make The Assumptions Stronger</h2>
+<p>The next work should focus on evidence, not prettier plots.</p>
+<p>Needed evidence:</p>
+<ul><li>protocol annotations that tie pulse windows to SOC targets</li></ul>
+<ul><li>confirmed current sign conventions and capacity scales</li></ul>
+<ul><li>repeated pulse windows at the same nominal condition</li></ul>
+<ul><li>better OCV/baseline handling, ideally protocol-aware</li></ul>
+<ul><li>validation on synthetic data with known OCV drift, temperature drift, and SOC drift</li></ul>
+<ul><li>model-rule results across more cells and SOH labels</li></ul>
+<ul><li>agreement that survives new data, not just the current run</li></ul>
+<p>The brutal version:</p>
+<p>The code is now useful. The science is still on probation.</p>
+    </article>
+  </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

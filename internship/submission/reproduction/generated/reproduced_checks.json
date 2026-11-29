@@ -1,0 +1,141 @@
+{
+  "purpose": "Synthetic software checks, separate from historical scientific validation",
+  "recorded_date": "2026-11-24",
+  "intake_cases": [
+    {
+      "case": "original",
+      "expected_structural_ready": true,
+      "observed_report": {
+        "file": "original.csv",
+        "columns": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm"
+        ],
+        "required_columns": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm"
+        ],
+        "missing_columns": [],
+        "rows_total": 5,
+        "rows_valid": 5,
+        "rows_invalid": 0,
+        "frequency_hz": {
+          "min": 1.0,
+          "max": 10000.0,
+          "order": "descending",
+          "duplicate_count": 0
+        },
+        "drt_input_ready": true,
+        "scope_note": "Structural screening only. Run EIS consistency, reconstruction, residual, stability, and uncertainty checks before interpreting DRT."
+      }
+    },
+    {
+      "case": "duplicate_frequency",
+      "expected_structural_ready": false,
+      "observed_report": {
+        "file": "duplicate_frequency.csv",
+        "columns": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm"
+        ],
+        "required_columns": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm"
+        ],
+        "missing_columns": [],
+        "rows_total": 6,
+        "rows_valid": 6,
+        "rows_invalid": 0,
+        "frequency_hz": {
+          "min": 1.0,
+          "max": 10000.0,
+          "order": "not_monotonic",
+          "duplicate_count": 1
+        },
+        "drt_input_ready": false,
+        "scope_note": "Structural screening only. Run EIS consistency, reconstruction, residual, stability, and uncertainty checks before interpreting DRT."
+      }
+    },
+    {
+      "case": "nonfinite_impedance",
+      "expected_structural_ready": false,
+      "observed_report": {
+        "file": "nonfinite_impedance.csv",
+        "columns": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm"
+        ],
+        "required_columns": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm"
+        ],
+        "missing_columns": [],
+        "rows_total": 5,
+        "rows_valid": 4,
+        "rows_invalid": 1,
+        "frequency_hz": {
+          "min": 1.0,
+          "max": 1000.0,
+          "order": "descending",
+          "duplicate_count": 0
+        },
+        "drt_input_ready": false,
+        "scope_note": "Structural screening only. Run EIS consistency, reconstruction, residual, stability, and uncertainty checks before interpreting DRT."
+      }
+    },
+    {
+      "case": "missing_column",
+      "expected_structural_ready": false,
+      "observed_report": {
+        "file": "missing_column.csv",
+        "columns": [
+          "frequency_hz",
+          "z_imag_ohm"
+        ],
+        "required_columns": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm"
+        ],
+        "missing_columns": [
+          "z_real_ohm"
+        ],
+        "rows_total": 5,
+        "rows_valid": 0,
+        "rows_invalid": 5,
+        "frequency_hz": {
+          "min": null,
+          "max": null,
+          "order": "ascending",
+          "duplicate_count": 0
+        },
+        "drt_input_ready": false,
+        "scope_note": "Structural screening only. Run EIS consistency, reconstruction, residual, stability, and uncertainty checks before interpreting DRT."
+      }
+    }
+  ],
+  "worker_output": {
+    "rows": 6,
+    "current_a": {
+      "min": -1.2,
+      "max": 0.0,
+      "mean": -0.75
+    },
+    "voltage_v": {
+      "min": 3.64,
+      "max": 3.702,
+      "mean": 3.6666666666666665
+    },
+    "temperature_c": {
+      "min": 25.0,
+      "max": 25.2,
+      "mean": 25.116666666666664
+    }
+  }
+}

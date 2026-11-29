@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Findings | Battery DRT Research Outputs</title>
+  <meta name="description" content="Plain-language research findings for the LLM Wiki and pipeline work.">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="professional-page">
+  <button class="sidebar-floating-toggle" type="button" data-sidebar-toggle aria-controls="site-navigation" aria-expanded="true" aria-label="Close menu" title="Close menu"><span data-sidebar-icon aria-hidden="true">X</span><span data-sidebar-label>Close</span></button>
+  <div class="site-shell">
+
+    <aside class="sidebar" id="site-navigation" aria-label="Site navigation">
+      <a class="brand" href="../index.html"><strong>Battery DRT Research Outputs</strong><span>Readable research, code evidence, and weekly progress</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><span>Dark mode</span><span class="toggle-state" data-theme-label>Off</span></button>
+      <div class="side-section">Overview</div>
+      <a class="side-link" href="../pipeline-handoff/">Research handoff</a>
+      <a class="side-link" href="../weekly/">Weekly progress</a>
+      <a class="side-link" href="../findings/">Research findings</a>
+      <a class="side-link" href="../dataset-targets/">Dataset targets</a>
+      <a class="side-link" href="../implementation/">Implementation plan</a>
+      <div class="side-section">Evidence</div>
+      <a class="side-link" href="../okf/">OKF knowledge bundle</a>
+      <a class="side-link" href="../demo-api-hpc/">API/HPC demo code</a>
+      <a class="side-link" href="../cross-dataset/">Cross-dataset study</a>
+      <a class="side-link" href="../external-validation/">External validation</a>
+      <a class="side-link" href="../datasets/">Dataset map</a>
+      <div class="side-section">Reference</div>
+      <a class="side-link" href="../sources/">Sources and papers</a>
+      <a class="side-link" href="../glossary/">Plain-language glossary</a>
+    </aside>
+
+    <div class="page-content">
+
+      <header>
+        <div class="professional-hero">
+          <div class="eyebrow-row"><span class="eyebrow">Research findings</span><span class="eyebrow">Plain-language summary</span></div>
+          <h1>Findings from the current wiki and pipeline work</h1>
+          <p class="lead">This page keeps the research ideas separate from the implementation tasks. The aim is to make the scientific direction easy to review.</p>
+        </div>
+      </header>
+      <main>
+        <section class="compact-reader" aria-labelledby="october-literature-title">
+          <div class="section-kicker">Literature note · 13 October 2026</div>
+          <h2 id="october-literature-title">Pulse-relaxation diagnostics and time-series augmentation added as separate comparison tracks</h2>
+          <ul>
+            <li><strong>Pulse diagnostics:</strong> a new preprint motivates a controlled comparator for extracting diagnostic time constants from post-pulse voltage relaxation.</li>
+            <li><strong>Time-series augmentation:</strong> a published Wasserstein-GAN study motivates a later SoC augmentation baseline, not synthetic EIS or DRT evidence.</li>
+            <li><strong>Decision:</strong> both methods will be tested only against real held-out matched TS–EIS records with explicit quality and reconstruction metrics.</li>
+          </ul>
+          <p class="small-note"><a href="../literature/2026-10-13-pulse-diagnostics-and-ts-augmentation/">Open the dated literature note</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="october-programme-title">
+          <div class="section-kicker">October programme · planned work</div>
+          <h2 id="october-programme-title">The next month will test one complete evidence chain instead of collecting more files</h2>
+          <ul>
+            <li><strong>Source gate:</strong> audit a controlled test-ID source, then an ageing-oriented candidate.</li>
+            <li><strong>Adapter gate:</strong> implement only when source fields prove the TS/EIS relationship.</li>
+            <li><strong>DRT gate:</strong> preserve settings, reconstruction, residuals, and a stability check for every reported result.</li>
+            <li><strong>Comparison gate:</strong> state clearly which differences are due to data context rather than the method.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-10-04/month-program/">Open the four-week evidence-gated programme</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="a123-october-title">
+          <div class="section-kicker">Raw-source audit · 4 October 2026</div>
+          <h2 id="a123-october-title">A123 LFP has a cell-level TS/EIS link, but not yet a state-level training target</h2>
+          <ul>
+            <li><strong>Confirmed:</strong> charge-discharge and EIS files are indexed by the same Cell 1 through Cell 71 labels.</li>
+            <li><strong>Confirmed:</strong> the inspected Cell 1 EIS file has 60 points from 10 kHz to 0.01 Hz with explicit impedance fields and units.</li>
+            <li><strong>Missing:</strong> the inspected cycling workbook does not expose time, SOC, temperature, or a test-event key that joins it to the EIS spectrum.</li>
+            <li><strong>Decision:</strong> use it for cell-level ingestion and EIS/DRT preparation, while seeking metadata before any event-level model claim.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-10-04/">Open the full A123 source audit</a> · <a href="../research-tools/audit_records/a123_multimodal_2026-10-04.json">Open the evidence record</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="source-screen-title">
+          <div class="section-kicker">Source screening · 24 September 2026</div>
+          <h2 id="source-screen-title">New sources are ranked by the evidence they can actually support</h2>
+          <ul>
+            <li><strong>NASA PCoE:</strong> charge, discharge, and impedance operations are described in an ageing context, but the legacy archive and its join keys still need inspection.</li>
+            <li><strong>Broadband SOC EIS:</strong> reported waveform and impedance material at several states of charge makes this the next small, state-aware manifest candidate.</li>
+            <li><strong>RWTH EIS Analytics:</strong> provides a Lin-KK, circuit-fitting, and DRT method benchmark. It is not treated as a new TS-to-EIS dataset match.</li>
+            <li><strong>Research rule:</strong> every candidate remains provisional until source, licence, IDs, context, units, and an explicit join rule are checked in the files.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-09-24/source-screening/">Open the full source screening</a> · <a href="../research-tools/SOURCE_SCREENING_2026_09_24.md">Open the editable research record</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="september-reading-title">
+          <div class="section-kicker">Supervisor reading note · 23 September 2026</div>
+          <h2 id="september-reading-title">Experimental context is a prerequisite for trustworthy battery-data models</h2>
+          <ul>
+            <li><strong>Finding:</strong> public battery data vary in test design, sampling, instrumentation, format, and metadata.</li>
+            <li><strong>Pipeline response:</strong> record the source, schema, units, experimental context, and join rule before adapting data.</li>
+            <li><strong>Research boundary:</strong> a TS-to-EIS match is only valid when its cell and state relationship can be demonstrated.</li>
+            <li><strong>DRT boundary:</strong> structural CSV intake is useful, but scientific interpretation still requires EIS quality, reconstruction, stability, and uncertainty checks.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-09-23/">Open the full reading note</a> · <a href="https://doi.org/10.3390/batteries9070385" target="_blank" rel="noopener">Open the assessed paper</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="tum-degradation-title">
+          <div class="section-kicker">TUM data source · 23 September 2026</div>
+          <h2 id="tum-degradation-title">A large open ageing campaign is useful for TS-to-SOH, not yet for DRT validation</h2>
+          <ul>
+            <li><strong>Scale:</strong> 196 commercial cells tested across calendar, cyclic, and dynamic conditions.</li>
+            <li><strong>Labels:</strong> capacity, resistance, LLI, LAM_NE, and LAM_PE are published through periodic check-ups.</li>
+            <li><strong>Use in this project:</strong> benchmark ingestion, ageing labels, and SOH-oriented modelling.</li>
+            <li><strong>Boundary:</strong> no EIS pairing is established from the published description, so it remains outside the direct TS + EIS + DRT validation set.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-09-23/">Open the full TUM source assessment</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="supervisor-briefing-title">
+          <div class="section-kicker">Supervisor briefing · 8 September 2026</div>
+          <h2 id="supervisor-briefing-title">The project is ready for a controlled first adapter experiment</h2>
+          <ul>
+            <li><strong>New candidate:</strong> A123 LFP provides 71 cell-numbered charge-discharge and EIS records.</li>
+            <li><strong>Focused candidate:</strong> a public LFP source combines EIS and sine-wave pulse measurements.</li>
+            <li><strong>Ageing comparison:</strong> a 48-cell source includes ageing, pulses, pseudo-OCV, EIS, and DRT outputs.</li>
+            <li><strong>Implementation:</strong> the local API now performs single-file and batch structural EIS intake.</li>
+            <li><strong>Audit discipline:</strong> a reusable manifest template and read-only inventory tool now document identifiers, state, units, licences, and checksums before source data are adapted.</li>
+            <li><strong>Next decision:</strong> select one source and approve a small raw-file manifest before modelling.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-09-08/">Open the supervisor briefing</a> · <a href="../weekly/2026-09-08/source-audit-protocol/">Open the source audit protocol</a> · <a href="../weekly/2026-09-08/dataset-priority-review/">Open the dataset priority review</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="september-intake-title">
+          <div class="section-kicker">September intake · 7 September 2026</div>
+          <h2 id="september-intake-title">A123 LFP adds a concrete cell-level TS and EIS candidate</h2>
+          <ul>
+            <li><strong>Published structure:</strong> 71 LFP cells with paired cell-numbered charge-discharge and EIS files.</li>
+            <li><strong>Why it matters:</strong> the shared cell number is a usable starting point for a traceable match.</li>
+            <li><strong>Backend progress:</strong> the local API now screens EIS CSV structure before DRT preparation.</li>
+            <li><strong>Research discipline:</strong> state alignment, units, protocol, and raw file contents must be checked before any model result is claimed.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-09-07/">Open the September research update</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="august-intake-title">
+          <div class="section-kicker">August dataset screen · 22 August 2026</div>
+          <h2 id="august-intake-title">Two direct pipeline candidates and two supporting references</h2>
+          <ul>
+            <li><strong>Direct benchmark:</strong> the online EIS-prediction record describes five dynamic pulse profiles linked to one EIS trajectory within each test.</li>
+            <li><strong>Direct screening candidate:</strong> the LiPo record documents time-current-voltage files and EIS spectra indexed by cycle and SOC.</li>
+            <li><strong>Broader ageing candidate:</strong> the RWTH record combines high-resolution cycling, characterisation, and EIS, but needs a file-level join audit.</li>
+            <li><strong>EIS/DRT reference:</strong> the Samsung 30Q ageing record provides impedance with SOC and SOH labels but is not yet a TS-to-EIS bridge.</li>
+            <li><strong>Decision:</strong> August continues with manifests and a small adapter test. No source is labelled a matched validation dataset before the common key is proved.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-08-22/">Open the August update and dataset queue</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="samsung-source-title">
+          <div class="section-kicker">Separate August source screen · 22 August 2026</div>
+          <h2 id="samsung-source-title">Samsung broadband EIS record added as a controlled candidate</h2>
+          <ul>
+            <li><strong>What is published:</strong> four Samsung ICR18650-26J cells with repeated EIS measurements from 100% to 10% SOC and raw voltage/current acquisition files.</li>
+            <li><strong>What it can test:</strong> a small, traceable join between acquisition data and EIS at known SOC states.</li>
+            <li><strong>What it cannot yet prove:</strong> a general cycling or ageing TS-to-EIS model.</li>
+            <li><strong>Decision:</strong> use only after checking file identifiers, impedance columns, units, and repeat-level linkage.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-08-22/broadband-eis-source-screen/">Open the complete source screen</a></p>
+        </section>
+        <section>
+          <table class="evidence-table">
+            <thead>
+              <tr><th>Finding</th><th>Simple explanation</th><th>Why it matters</th><th>Evidence</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dataset matching is the main target</td>
+                <td>The best datasets connect time-series cycling data, EIS spectra, and DRT-ready impedance analysis.</td>
+                <td>This gives the project a clear selection rule and avoids collecting datasets that cannot support the model.</td>
+                <td><a href="../dataset-targets/">Dataset target plan</a></td>
+              </tr>
+              <tr>
+                <td>OKF can improve the wiki structure</td>
+                <td>The website can stay readable for people, while OKF files describe the same work in a structured way.</td>
+                <td>This supports future search, reuse, pipeline connection, and cleaner handoff.</td>
+                <td><a href="../okf/">OKF bundle</a></td>
+              </tr>
+              <tr>
+                <td>Local prototype is enough before VM access</td>
+                <td>The API/HPC flow can first be shown locally with a small job runner.</td>
+                <td>This avoids waiting for FAU server access and still gives the team something working to review.</td>
+                <td><a href="../demo-api-hpc/">API/HPC demo</a></td>
+              </tr>
+              <tr>
+                <td>DRT validation needs layered checks</td>
+                <td>DRT does not have one single Kramers-Kronig-style replacement. The safer path is to check EIS quality, DRT reconstruction, residuals, stability, and uncertainty.</td>
+                <td>This gives the professor a careful answer and avoids overclaiming.</td>
+                <td><a href="../okf/drt-validation-workflow.md">DRT validation note</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="compact-reader" aria-labelledby="drt-competitor-title">
+          <div class="section-kicker">Upcoming week · 23–30 July 2026</div>
+          <h2 id="drt-competitor-title">DRT competitor review</h2>
+          <ul>
+            <li><strong>GP-DRT:</strong> an open-source Gaussian-process method for recovering a distribution of relaxation times from EIS data.</li>
+            <li><strong>Useful feature:</strong> it reports a DRT estimate together with covariance, so uncertainty can be recorded instead of hiding it.</li>
+            <li><strong>Stress cases:</strong> the project documents tests involving noise, overlapping processes, truncated frequency ranges, inductive features, and experimental EIS.</li>
+            <li><strong>IEST guide:</strong> explains the inverse-problem difficulty and the practical balance between regularisation, resolution, and noise suppression.</li>
+            <li><strong>Important limit:</strong> these references analyse EIS and DRT. They do not by themselves validate our time-series-to-EIS dataset matching.</li>
+            <li><strong>Our research gap:</strong> connect matched time-series cycling data, EIS, and DRT-ready outputs with traceable cell, SOC, temperature, and protocol metadata.</li>
+            <li><strong>Next experiment:</strong> run GP-DRT on selected Panasonic EIS files, save the DRT mean and uncertainty, test reconstruction at held-out frequencies, and compare with a simpler baseline.</li>
+            <li><strong>Decision:</strong> use GP-DRT as a technical comparator and uncertainty reference, not as proof that the full TS + EIS + DRT bridge works.</li>
+          </ul>
+          <p class="small-note">Sources: <a href="https://github.com/ciuccislab/GP-DRT" target="_blank" rel="noopener">GP-DRT repository</a> · <a href="https://iestbattery.com/case/drt-analysis-eis-deconvolution-guide/" target="_blank" rel="noopener">IEST DRT guide</a></p>
+        </section>
+        <section class="compact-reader" aria-labelledby="candidate-intake-title">
+          <div class="section-kicker">Dataset intake · 29 July 2026</div>
+          <h2 id="candidate-intake-title">Three candidates added to the research queue</h2>
+          <ul>
+            <li><strong>Samsung ICR18650-26J paired records:</strong> a current/voltage record and an EIS record are published as companion data for the same SOC-estimation study. The required check is whether cell IDs, SOC points, and cycle records can be joined file by file.</li>
+            <li><strong>WO3 Li-ion electrode record:</strong> Zenodo publishes raw charge-discharge and EIS CSV files. It is useful for a small importer and DRT-format check, but it is a material-level half-cell study, not the primary full-cell validation dataset.</li>
+            <li><strong>Cycle + EIS + CV material record:</strong> a Mendeley package states that it includes cycle, EIS, CV, and full battery data. It remains a screening candidate until the files show repeatable IDs and compatible impedance columns.</li>
+            <li><strong>Decision:</strong> this week we will inspect the metadata and a small file sample from each source before downloading large archives or calling any candidate a match.</li>
+          </ul>
+          <p class="small-note"><a href="../weekly/2026-07-29/">Open the dated intake note</a></p>
+        </section>
+<!-- external-dataset-screen-2026-07-23:start -->
+        <section class="compact-reader" aria-labelledby="five-dataset-screen-title">
+          <div class="section-kicker">New dataset screen · 23 July 2026</div>
+          <h2 id="five-dataset-screen-title">Five external datasets compared</h2>
+          <ul>
+            <li><strong>Best full match:</strong> Cambridge uneven-usage EIS, with same-cell GCPL and GEIS records in the local manifest probe.</li>
+            <li><strong>Strong candidates:</strong> NASA PCoE and CALCE, both with same-cell time-domain or capacity evidence plus impedance evidence.</li>
+            <li><strong>Partial candidate:</strong> Battery Archive, because the public page shows cycling data but does not confirm an EIS match.</li>
+            <li><strong>EIS control:</strong> the 54-cell Zenodo set has EIS and machine-readable metadata, but no time-series side.</li>
+            <li><strong>Next:</strong> use a frozen cell-level holdout, reconstruction error, residual checks, and uncertainty before calling any source validation.</li>
+          </ul>
+          <p class="small-note"><a href="../external-validation/external-dataset-screen-2026-07-23/">Open the full five-source comparison</a></p>
+        </section>
+<!-- external-dataset-screen-2026-07-23:end -->
+      </main>
+
+    </div>
+  </div>
+
+<script>
+(function () {
+  var key = "battery-drt-site-theme";
+  var sidebarKey = "battery-drt-site-sidebar";
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "Menu" : "X";
+  }
+  applyTheme(preferredTheme());
+  applySidebar(preferredSidebar());
+  window.addEventListener("DOMContentLoaded", function () {
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

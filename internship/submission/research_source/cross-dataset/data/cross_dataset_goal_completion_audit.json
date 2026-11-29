@@ -1,0 +1,163 @@
+{
+  "experiment": "cross_dataset_goal_completion_audit",
+  "created_utc": "2026-07-02T17:56:18.504015+00:00",
+  "overall_status": "complete_vm_deferred_by_user",
+  "sections": {
+    "kramer_kronig": {
+      "status": "passed",
+      "rows_checked": 21366,
+      "overall_valid_fraction": 0.981044650379107,
+      "largest_problem_group": {
+        "matrix": "dev_feature_target_matrix",
+        "dataset": "RADAR4KIT corrected EIS plus PULSE",
+        "rows_checked": 456,
+        "kk_valid_rows": 66,
+        "kk_failure_rows": 390,
+        "kk_valid_fraction": 0.14473684210526316,
+        "median_residual_norm": 0.19288669889512366,
+        "p95_residual_norm": 0.710974632626768
+      },
+      "claim_boundary": "Kramer-Kronig is quality metadata for EIS targets. It is not a new validation verdict.",
+      "artifacts": [
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Kramer-Kronig validation module"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Kramer-Kronig validation runner"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Kramer-Kronig summary"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Kramer-Kronig failure diagnostics"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "RADAR4KIT EIS variant audit"
+        }
+      ]
+    },
+    "demo_pipeline": {
+      "status": "passed",
+      "sections_present": {
+        "objective": true,
+        "methodology": true,
+        "numerical results": true,
+        "conclusion": true,
+        "feature-to-target math": true,
+        "scoring math": true,
+        "kramer-kronig quality screen": true,
+        "code walkthrough": true,
+        "glossary": true,
+        "download code bundle": true,
+        "download data bundle": true
+      },
+      "verdict": "working_demo_model_beats_baseline",
+      "baseline_rmse_all_ohm": 0.009208603939342681,
+      "model_rmse_all_ohm": 0.007976747730320428,
+      "kk_valid_rows": 30,
+      "kk_rows_checked": 30,
+      "artifacts": [
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Demo pipeline code"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Demo pipeline results"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Thorough site-native HTML demo presentation"
+        }
+      ]
+    },
+    "human_readable_site": {
+      "status": "passed",
+      "expected_phrases": {
+        "plain_language_boundary": true,
+        "kramer_kronig_section": true,
+        "working_demo_pipeline_section": true,
+        "vm_deferred_boundary": true,
+        "goal_audit_section": true,
+        "html_presentation_link": true,
+        "downloadable_summaries": true
+      },
+      "public_data_files": {
+        "validation_readiness.json": true,
+        "cambridge_validation_results.json": true,
+        "frozen_cambridge_validation_config.json": true,
+        "dataset_qualification.json": true,
+        "fixed_grid_eis_baseline_results.json": true,
+        "fixed_grid_eis_model_results.json": true,
+        "frozen_molicell_p42a_validation_config.json": true,
+        "molicell_p42a_holdout_matrix_summary.json": true,
+        "molicell_p42a_validation_results.json": true,
+        "kramer_kronig_validation_summary.json": true,
+        "kramer_kronig_diagnostics.json": true,
+        "radar4kit_eis_kk_variant_audit.json": true,
+        "demo_pipeline_results.json": true,
+        "demo_pipeline_data_bundle.json": true,
+        "demo_pipeline_code_bundle.py": true,
+        "vm_demo_smoke_results.json": true,
+        "cross_dataset_goal_completion_audit.json": true,
+        "vm_demo_config.template.json": true
+      },
+      "artifacts": [
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Human-readable public cross-dataset page"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Public thorough HTML demo presentation"
+        }
+      ]
+    },
+    "vm_handoff": {
+      "status": "deferred_by_user_local_ready",
+      "local_smoke_passed": true,
+      "config_template_ready": true,
+      "deferred_by_user": true,
+      "remote_connection_verified": false,
+      "last_mode": "local",
+      "last_status": "passed",
+      "claim_boundary": "VM connection is deferred by user because a colleague will set it up later. Local smoke proves the demo code path on this workstation. Only a passed SSH smoke proves VM connection.",
+      "artifacts": [
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "VM demo smoke runner"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "VM demo config template"
+        },
+        {
+          "path": "[local path redacted]",
+          "exists": true,
+          "description": "Last smoke result"
+        }
+      ]
+    }
+  },
+  "next_required_work": [
+    "Deferred outside this goal: when the colleague-provided VM is ready, run vm_demo_smoke.py in SSH mode with explicit host, user, repo, and Python settings."
+  ],
+  "claim_boundary": "This audit checks the handoff goal. It does not change scientific validation verdicts."
+}

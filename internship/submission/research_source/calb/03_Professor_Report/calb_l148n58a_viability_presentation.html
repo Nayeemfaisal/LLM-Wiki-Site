@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CALB L148N58A Pipeline Viability Presentation</title>
+  <script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --sidebar-width: 280px;
+      --ink: #17212b;
+      --muted: #586673;
+      --paper: #f5f7f9;
+      --panel: #ffffff;
+      --panel-strong: #ffffff;
+      --note-bg: #fff8f0;
+      --line: #d8e0e7;
+      --table-head: #edf3f8;
+      --teal: #147a73;
+      --blue: #225f9f;
+      --green: #2f7d4a;
+      --amber: #b85f17;
+      --red: #a33a2d;
+      --code: #eef2f5;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e6edf3;
+      --muted: #a7b3bf;
+      --paper: #0f141a;
+      --panel: #151c24;
+      --panel-strong: #10161d;
+      --note-bg: #241b12;
+      --line: #2d3844;
+      --table-head: #1c2a36;
+      --teal: #58d0c7;
+      --blue: #78b7ff;
+      --green: #58d39d;
+      --amber: #f0a35a;
+      --red: #f08490;
+      --code: #1f2a35;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; }
+    .site-shell { min-height: 100vh; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); transition: grid-template-columns 180ms ease; }
+    .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 18px 14px; background: var(--panel-strong); border-right: 1px solid var(--line); transform: translateX(0); transition: transform 180ms ease, opacity 180ms ease; }
+    [data-sidebar="collapsed"] .site-shell { grid-template-columns: 0 minmax(0, 1fr); }
+    [data-sidebar="collapsed"] .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); opacity: 0; pointer-events: none; }
+    .sidebar-floating-toggle { position: fixed; z-index: 40; top: 12px; left: calc(var(--sidebar-width) + 10px); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: 0 8px 24px rgba(0,0,0,.12); cursor: pointer; transition: left 180ms ease, background 180ms ease; }
+    [data-sidebar="collapsed"] .sidebar-floating-toggle { left: 12px; }
+    .brand { display: block; margin-bottom: 18px; color: var(--ink); text-decoration: none; }
+    .brand strong { display: block; font-size: 18px; line-height: 1.15; }
+    .brand span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .side-section { margin: 18px 0 8px; color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .side-link { display: flex; align-items: center; min-height: 34px; margin: 6px 0; padding: 7px 9px; color: var(--ink); text-decoration: none; border: 1px solid transparent; border-radius: 6px; font-size: 14px; }
+    .side-link:hover, .button:hover { border-color: var(--line); background: var(--paper); }
+    .theme-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 38px; margin: 14px 0 8px; padding: 8px 10px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font: inherit; font-size: 14px; cursor: pointer; }
+    .toggle-state { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .page-content { min-width: 0; }
+    header { padding: 38px min(6vw, 64px) 24px; background: var(--panel-strong); border-bottom: 1px solid var(--line); }
+    main { max-width: 1320px; margin: 0 auto; padding: 28px min(4vw, 42px) 80px; }
+    section { margin: 22px 0; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; scroll-margin-top: 24px; }
+    h1 { font-size: clamp(38px, 6vw, 70px); line-height: 1.05; margin: 0 0 14px; max-width: 1080px; }
+    h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.12; margin: 0 0 14px; }
+    h3 { font-size: 23px; margin: 16px 0 8px; }
+    p, li { font-size: 18px; }
+    a { color: var(--blue); }
+    code { background: var(--code); padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; overflow-x: auto; background: var(--code); padding: 14px 16px; border-radius: 6px; border: 1px solid var(--line); max-height: 620px; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--panel); }
+    th, td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; font-size: 14px; }
+    th { background: var(--table-head); }
+    .metric-table td:first-child { width: 230px; font-weight: 700; }
+    .button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    .button { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 12px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: 14px; }
+    .lead { color: var(--muted); font-size: 22px; max-width: 980px; }
+    .kicker { color: var(--teal); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .vertical-flow, .reader-path { display: grid; gap: 14px; }
+    .flow-item, .reader-card { border-left: 5px solid var(--teal); padding: 8px 0 8px 18px; }
+    .metric { font-size: 38px; font-weight: 800; line-height: 1; display: block; margin-bottom: 8px; }
+    .good { color: var(--green); }
+    .warn { color: var(--amber); }
+    .bad { color: var(--red); }
+    .muted { color: var(--muted); }
+    .note { border-left: 5px solid var(--amber); background: var(--note-bg); }
+    .bar { display: grid; gap: 8px; margin-top: 10px; }
+    .bar-row { display: grid; grid-template-columns: 210px 1fr 130px; gap: 12px; align-items: center; }
+    .track { height: 22px; background: var(--code); border-radius: 999px; border: 1px solid var(--line); overflow: hidden; }
+    .fill { height: 100%; background: var(--teal); border-radius: 999px; }
+    .fill.good { background: var(--green); }
+    .fill.warn { background: var(--amber); }
+    .fill.bad { background: var(--red); }
+    .step-list { counter-reset: step; display: grid; gap: 14px; }
+    .step { counter-increment: step; padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    .step strong::before { content: counter(step) ". "; color: var(--teal); }
+    .step strong { display: block; font-size: 19px; margin-bottom: 6px; }
+    .chart { margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow-x: auto; }
+    .chart figcaption { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .chart-analysis { color: var(--muted); font-size: 16px; max-width: 980px; }
+    .plot-image { display: block; width: 100%; max-width: 1280px; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    .plain-callout { border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: 8px; padding: 14px 16px; background: var(--note-bg); margin: 14px 0; }
+    details { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin: 14px 0; }
+    summary { cursor: pointer; padding: 12px 14px; font-weight: 800; }
+    details pre { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+    .math { overflow-x: auto; padding: 10px 0; font-size: 19px; }
+    @media (max-width: 880px) {
+      .site-shell { display: block; }
+      .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      [data-sidebar="collapsed"] .sidebar { display: none; }
+      .sidebar-floating-toggle { left: 12px; }
+      .bar-row { grid-template-columns: 1fr; }
+      section { padding: 18px; }
+    }
+  </style>
+
+  <meta name="description" content="Internal CALB pulse-to-EIS evidence, external no-support results, blocked datasets, and the next honest validation step.">
+  <link rel="canonical" href="https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/03_Professor_Report/calb_l148n58a_viability_presentation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CALB results and limitations | Battery DRT Research Outputs">
+  <meta property="og:description" content="Internal CALB pulse-to-EIS evidence, external no-support results, blocked datasets, and the next honest validation step.">
+  <meta property="og:url" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/03_Professor_Report/calb_l148n58a_viability_presentation.html">
+  <meta property="og:image" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/sources/downloads/plot/40-outputs-experiments-calb-l148n58a-01-graphs-section-11-time-series-vs-eis-2d-comparison-section-11-time-series-vs-eis-2d-comparison-png.png">
+  <meta property="og:image:alt" content="CALB time-series and measured EIS DRT comparison figure">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+<button class="sidebar-floating-toggle" type="button" data-sidebar-toggle aria-controls="site-navigation" aria-expanded="true" aria-label="Close menu" title="Close menu"><span data-sidebar-icon aria-hidden="true">&times;</span><span data-sidebar-label>Close</span></button>
+<div class="site-shell">
+  <aside class="sidebar" id="site-navigation" aria-label="Site navigation"><a class="brand" href="../../index.html"><strong>Battery DRT Research Outputs</strong><span>Battery studies, results, limits, and sources</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><span>Dark mode</span><span class="toggle-state" data-theme-label>Off</span></button><div class="side-section">Start here</div>
+<a class="side-link" href="../../index.html#project-summary">Project summary</a>
+<div class="side-section">Main study</div>
+<a class="side-link" href="../../cross-dataset/">Cross-dataset study overview</a>
+<a class="side-link" href="../../cross-dataset/early-versions/">Versions 1 to 3: early attempts</a>
+<a class="side-link" href="../../cross-dataset/missing-measurement-v4/">Version 4</a>
+<a class="side-link" href="../../cross-dataset/missing-measurement-v5/">Version 5</a>
+<a class="side-link" href="../../cross-dataset/missing-measurement-v6/">Version 6</a>
+<a class="side-link" href="../../cross-dataset/version-comparison/">Compare versions 1 to 6</a>
+<div class="side-section">Results and limitations</div>
+<a class="side-link" href="../../cross-dataset/version-comparison/">Version results and limits</a>
+<a class="side-link" href="../../external-validation/">External validation status</a>
+<a class="side-link" href="../../datasets/">Dataset status map</a>
+<div class="side-section">Datasets and sources</div>
+<a class="side-link" href="../../presentations/index.html#cambridge-molicell-eis">Cross-dataset evidence and figures</a>
+<a class="side-link" href="../../cross-dataset/demo_pipeline_presentation.html#methodology">Cross-dataset methods and downloads</a>
+<a class="side-link" href="../../sources/">Papers, data, and sources</a>
+<a class="side-link" href="../../external-validation/dataset-exploration/">Dataset screening evidence</a>
+<div class="side-section">Backup study</div>
+<a class="side-link" href="../../calb/">CALB project overview</a>
+<a class="side-link" href="../../presentations/index.html#calb-study">CALB evidence and figures</a>
+<a class="side-link" href="../../calb/manual/">CALB methods guide</a>
+<div class="side-section">Other studies</div>
+<a class="side-link" href="../../presentations/index.html#lg-m50t-expt4">LG M50T Expt 4 health-feature study</a>
+<a class="side-link" href="../../presentations/index.html#drt-pipeline">DIB time-domain DRT pilot</a>
+<div class="side-section">Glossary</div>
+<a class="side-link" href="../../glossary/">Plain-language glossary</a></aside>
+  <div class="page-content">
+    <header>
+      <div class="kicker">CALB analysis chain, self-contained technical page</div>
+      <h1>CALB L148N58A Pulse-To-EIS Pipeline Viability</h1>
+      <p class="lead">This page uses the same structure as the cross-dataset presentation: question, method, results, conclusion, inputs, math, graphs, code, outputs, glossary, and limits. The truth is mixed: the internal pulse bridge is strong, the drive-cycle extension is weak, and external validation is still blocked.</p>
+      <div class="button-row">
+        <a class="button" href="../data/section_33_summary.json" download>Download frozen pulse-to-EIS rule JSON</a>
+        <a class="button" href="../data/section_34_summary.json" download>Download drive-cycle transfer test JSON</a>
+        <a class="button" href="../data/section_36_summary.json" download>Download drive-cycle ECM baseline check JSON</a>
+        <a class="button" href="../data/section_42_summary.json" download>Download SOC-stratified drive-cycle audit JSON</a>
+      </div>
+    </header>
+<main><section class="skim-first-note"><strong>How to skim this page</strong><span>Read the result, physical meaning, limit, and next step first. Open implementation details only when needed.</span></section>
+  <section id="summary" class="note">
+    <h2>Executive Read</h2>
+    <p>The CALB analysis chain has a real internal result: frozen pulse-to-EIS rule produces 246 quality-pass rows out of 246 for same-dataset HPPC pulse-to-EIS bridging.</p>
+    <p><strong>Blunt boundary:</strong> this is not external validation. external-validation limit of the evidence says repeat test on outside data is blocked, leakage and claim audit labels the claim as <code>internal_engineering_result_not_clean_holdout_or_external_validation</code>, and SOC-stratified drive-cycle audit says the drive-cycle result is SOC-misaligned with the ECM baseline still stronger.</p>
+    <div class="reader-path">
+      <div class="reader-card"><strong>What works</strong><p>The internal HPPC-to-EIS bridge passes quality gates across 10 C, 25 C, and 40 C.</p></div>
+      <div class="reader-card"><strong>What got weaker</strong><p>The drive-cycle transfer looked better than a baseline-only comparator in drive-cycle transfer test, then lost to a stronger ECM baseline in drive-cycle ECM baseline check.</p></div>
+      <div class="reader-card"><strong>What blocks the bigger claim</strong><p>No defensible external dataset has run the frozen frozen pulse-to-EIS rule unchanged and beaten the required baseline.</p></div>
+      <div class="reader-card"><strong>What to say if challenged</strong><p>Do not claim broad validation. Say the internal bridge is viable, drive-cycle support is limited, and external validation is blocked.</p></div>
+    </div>
+  </section>
+
+  <section id="objective">
+    <h2>Question</h2>
+    <p>Can CALB HPPC pulse windows reconstruct or approximate same-cell EIS behavior well enough to justify a pulse-to-EIS analysis chain?</p>
+    <p>The honest answer is yes for internal CALB pulse-bridge evidence. It is not yes for external validation, and it is not yes for unrestricted drive-cycle claims.</p>
+  </section>
+
+  <section id="methodology">
+    <h2>Methodology</h2>
+    <p>The analysis chain uses paired CALB HPPC and EIS records from the same study. It builds candidate pulse windows, fits time-domain DRT-style behavior, compares against measured EIS-derived targets, then audits the result through later sections.</p>
+    <div class="step-list">
+      <div class="step"><strong>Load CALB archive-derived outputs</strong><p>Use parsed local files from the CALB package, not a loose manual spreadsheet.</p></div>
+      <div class="step"><strong>Build HPPC pulse candidates</strong><p>Identify pulse/rest windows around HPPC events and track temperature, cell, protocol, and EIS record.</p></div>
+      <div class="step"><strong>Fit internal pulse bridge</strong><p>Apply the final adaptive multitemperature rule over HPPC protocols at 10 C, 25 C, and 40 C.</p></div>
+      <div class="step"><strong>Audit drive-cycle transfer</strong><p>Test whether HPPC-derived dynamics help on held-out drive-cycle voltage, then compare against stronger ECM baselines.</p></div>
+      <div class="step"><strong>Check claim boundaries</strong><p>Run regression, SOC alignment, uncertainty, leakage, ablation, and external-readiness audits before saying what is supported.</p></div>
+    </div>
+  </section>
+
+  <section id="inputs">
+    <h2>Inputs</h2>
+    <p>The input package is the CALB L148N58A local output folder. The important boundary is that this is one source study. Same-study internal success is not the same thing as external validation.</p>
+    <table class="metric-table">
+      <tbody>
+        <tr><td>Cells</td><td>11</td></tr>
+        <tr><td>Temperatures</td><td>10, 25, 40</td></tr>
+        <tr><td>HPPC protocols</td><td>HPPC_1C, HPPC_C3</td></tr>
+        <tr><td>Drive protocols</td><td>DV_UDDS, DV_US06, DV_WLTP</td></tr>
+        <tr><td>First slice rows</td><td>see slice summary</td></tr>
+        <tr><td>EIS range used by frozen pulse-to-EIS rule</td><td>0.03 to 50.0 Hz</td></tr>
+      </tbody>
+    </table>
+    <h3>Processed protocol preview</h3>
+    <div class="table-scroll"><table><thead><tr><th>Temperature C</th><th>Protocol</th><th>Role</th><th>Files</th><th>Cells</th></tr></thead><tbody><tr><td>10</td><td>C20_Charge</td><td>low-rate charge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>C20_Discharge</td><td>low-rate discharge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>DV_UDDS</td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>DV_US06</td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>DV_WLTP</td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>EIS_test</td><td>measured impedance target</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>HPPC_1C</td><td>RPT-like pulse characterization</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>HPPC_C3</td><td>RPT-like pulse characterization</td><td>11</td><td>11</td></tr>
+<tr><td>25</td><td>C20_Charge</td><td>low-rate charge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>25</td><td>C20_Discharge</td><td>low-rate discharge characterization</td><td>11</td><td>11</td></tr></tbody></table></div>
+  </section>
+
+  <section id="math">
+    <h2>Feature-To-Target Math And Scoring Logic</h2>
+    <p>This presentation is not pretending the CALB analysis chain and the cross-dataset supervised model are identical. The page structure matches. The math is the CALB bridge math.</p>
+    <div class="math">pulse window: x(t) = [I(t), V(t), T, SOC context, rest/pulse timing]</div>
+    <div class="math">internal target: y = measured EIS-derived behavior for the same cell, temperature, and diagnostic context</div>
+    <div class="math">quality gate: pass if pulse/EIS alignment, correlation, OCV delta, and time-fit error stay inside the declared rule</div>
+    <div class="math">drive-cycle test: compare fixed HPPC-derived dynamics against baseline and ECM variants on held-out dynamic voltage</div>
+    <div class="plain-callout"><strong>Weak spot:</strong><p>The drive-cycle extension is where the story breaks. drive-cycle ECM baseline check found median DRT kept-back test typical prediction error of 150.9172 mV versus 134.8626 mV for the best ECM baseline.</p></div>
+  </section>
+
+  <section id="graphs">
+    <h2>Graphs</h2>
+    <p>These are the same generated CALB plots already in the package. They are embedded here so the presentation can be read without opening the folder tree.</p>
+
+<figure class="chart">
+  <figcaption>frozen pulse-to-EIS rule final adaptive pulse-to-EIS rule</figcaption>
+  <img class="plot-image" src="../01_Graphs/Section_33_Final_Rule_Adaptive_MultiTemp/section_33_adaptive_final_rule_multitemp.png" alt="frozen pulse-to-EIS rule final adaptive pulse-to-EIS rule">
+  <p class="chart-analysis">Internal CALB pulse bridge across 10 C, 25 C, and 40 C.</p>
+</figure>
+
+
+<figure class="chart">
+  <figcaption>drive-cycle transfer test drive-cycle transfer</figcaption>
+  <img class="plot-image" src="../01_Graphs/Section_34_Drive_Cycle_Validation/section_34_drive_cycle_validation.png" alt="drive-cycle transfer test drive-cycle transfer">
+  <p class="chart-analysis">Drive-cycle transfer against a simpler baseline.</p>
+</figure>
+
+
+<figure class="chart">
+  <figcaption>drive-cycle ECM baseline check ECM baseline audit</figcaption>
+  <img class="plot-image" src="../01_Graphs/Section_36_Drive_Cycle_ECM_Baseline/section_36_drive_cycle_ecm_baseline.png" alt="drive-cycle ECM baseline check ECM baseline audit">
+  <p class="chart-analysis">The stronger ECM baseline check that limits the drive-cycle claim.</p>
+</figure>
+
+
+<figure class="chart">
+  <figcaption>SOC alignment audit SOC alignment audit</figcaption>
+  <img class="plot-image" src="../01_Graphs/Section_37_SOC_Alignment_Audit/section_37_soc_alignment_audit.png" alt="SOC alignment audit SOC alignment audit">
+  <p class="chart-analysis">SOC alignment split between the clean internal bridge and weaker drive-cycle rows.</p>
+</figure>
+
+  </section>
+
+  <section id="results">
+    <h2>Numerical Results</h2>
+    <p>The result is not one clean win. If you present it as one, you are overclaiming. The internal pulse bridge is strong. The drive-cycle and external-validation story is constrained.</p>
+    <table class="metric-table">
+      <tbody>
+        <tr><td>frozen pulse-to-EIS rule internal rows</td><td>246 / 246 quality pass</td><td>adaptive_final_rule_all_temperatures_all_rows_pass</td></tr>
+        <tr><td>frozen pulse-to-EIS rule median correlation</td><td>0.9282</td><td>Internal pulse/EIS quality metric</td></tr>
+        <tr><td>drive-cycle transfer test DRT vs baseline</td><td>100.0%</td><td>drive_cycle_transfer_supports_hppc_drt</td></tr>
+        <tr><td>drive-cycle ECM baseline check DRT vs best ECM</td><td>12.1%</td><td>drive_cycle_ecm_baseline_beats_fixed_drt</td></tr>
+        <tr><td>SOC alignment audit drive SOC delta &gt; 5 pct</td><td>182</td><td>Rows flagged as SOC-misaligned</td></tr>
+        <tr><td>external-validation limit of the evidence external ready</td><td>no</td><td>external_replication_blocked_missing_corrected_eis</td></tr>
+        <tr><td>SOC-stratified drive-cycle audit aligned DRT win vs best ECM</td><td>0.0%</td><td>drive_cycle_result_soc_misaligned_and_ecm_baseline_still_stronger</td></tr>
+      </tbody>
+    </table>
+    <div class="bar">
+      <div class="bar-row"><strong>Internal quality pass</strong><div class="track"><div class="fill good" style="width:100.0%"></div></div><code>246 / 246</code></div>
+      <div class="bar-row"><strong>DRT wins vs best ECM</strong><div class="track"><div class="fill bad" style="width:12.1%"></div></div><code>12.1%</code></div>
+      <div class="bar-row"><strong>Drive rows SOC aligned</strong><div class="track"><div class="fill warn" style="width:8.1%"></div></div><code>16 / 198</code></div>
+      <div class="bar-row"><strong>External ready</strong><div class="track"><div class="fill bad" style="width:0.0%"></div></div><code>no</code></div>
+    </div>
+    <h3>Section Summary Table</h3>
+    <div class="table-scroll"><table><thead><tr><th>Section</th><th>Role</th><th>Rows or checks</th><th>Verdict</th></tr></thead><tbody><tr><td>frozen pulse-to-EIS rule</td><td>Internal pulse-to-EIS rule</td><td>246</td><td>adaptive_final_rule_all_temperatures_all_rows_pass</td></tr>
+<tr><td>drive-cycle transfer test</td><td>Drive-cycle transfer</td><td>198</td><td>drive_cycle_transfer_supports_hppc_drt</td></tr>
+<tr><td>regression checks</td><td>Regression checks</td><td>49</td><td>calb_core_regression_checks_pass</td></tr>
+<tr><td>drive-cycle ECM baseline check</td><td>ECM baseline audit</td><td>198</td><td>drive_cycle_ecm_baseline_beats_fixed_drt</td></tr>
+<tr><td>SOC alignment audit</td><td>SOC alignment audit</td><td></td><td>soc_alignment_audit_complete</td></tr>
+<tr><td>external-validation limit of the evidence</td><td>External replication readiness</td><td>13</td><td>external_replication_blocked_missing_corrected_eis</td></tr>
+<tr><td>leakage and claim audit</td><td>Leakage and claim audit</td><td></td><td>local_leakage_and_claim_limits_documented</td></tr>
+<tr><td>SOC-stratified drive-cycle audit</td><td>SOC-stratified drive-cycle audit</td><td>198</td><td>drive_cycle_result_soc_misaligned_and_ecm_baseline_still_stronger</td></tr></tbody></table></div>
+  </section>
+
+  <section id="code">
+    <h2>Code Walkthrough: Included In The Page</h2>
+    <p>The cross-dataset page embeds the code path. This CALB page now does the same. The point is inspection, not decoration.</p>
+    <details open><summary>Final adaptive multitemperature rule runner</summary><details class="implementation-details"><summary>Show implementation details</summary><pre><code>ile: `section_33_adaptive_final_rule_multitemp.png`\n\n"
+        "This graph checks final multi-temperature coverage after adding a narrow EIS lambda fallback for correlation-only failures. Red points mark rows that used the fallback.\n",
+        encoding="utf-8",
+    )
+    readme = PACKAGE_DIR / "README.md"
+    if readme.exists():
+        text = readme.read_text(encoding="utf-8")
+        line = (
+            f"- frozen pulse-to-EIS rule adaptive final rule multi-temperature validation: {summary['quality_pass_rows']} of {summary['row_count']} rows pass; "
+            f"fallback rows {summary['fallback_rows']}; median corr {summary['median_corr_quality']}, "
+            f"median OCV delta {summary['median_abs_ocv_delta_v_quality']} V, median RMSE {summary['median_time_rmse_mv_quality']} mV; "
+            f"verdict `{summary['verdict']}`."
+        )
+        text = re.sub(r"\n- frozen pulse-to-EIS rule adaptive final rule multi-temperature validation: .*\n", "\n", text)
+        marker = "\nThe broad 2D comparison is a real pipeline now."
+        if marker in text:
+            text = text.replace(marker, "\n" + line + "\n" + marker, 1)
+        else:
+            text = text.rstrip() + "\n\n" + line + "\n"
+        run_line = (
+            "\nRun the adaptive final rule multi-temperature validation:\n\n"
+            "```powershell\n"
+            '&amp; "[local path redacted]" -B scripts\\experiments\\calb_l148n58a\\calb_l148n58a_final_rule_adaptive_multitemp.py\n'
+            "```\n"
+        )
+        if "Run the adaptive final rule multi-temperature validation" not in text:
+            text = text.rstrip() + "\n" + run_line
+        readme.write_text(text, encoding="utf-8")
+
+
+def run(
+    zip_path: Path,
+    temperatures: list[int],
+    cells: list[str],
+    protocols: list[str],
+    time_lambda: float,
+    baseline_mode: str,
+    include_pre_s: float,
+    include_post_s: float,
+    eis_fmin_hz: float,
+    eis_fmax_hz: float,
+    lambda_sequence: list[float],
+) -&gt; dict[str, object]:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    GRAPH_DIR.mkdir(parents=True, exist_ok=True)
+    with ZipFile(zip_path) as archive:
+        rows, errors = run_rows(
+            archive,
+            cells,
+            temperatures,
+            protocols,
+            time_lambda,
+            baseline_mode,
+            include_pre_s,
+            include_post_s,
+            eis_fmin_hz,
+            eis_fmax_hz,
+            lambda_sequence,
+        )
+    by_temp, by_temp_record, by_temp_protocol = multitemp.summarize(rows)
+    df = pd.DataFrame(rows)
+    if not df.empty:
+        for col in ["corr", "abs_ocv_delta_v", "time_rmse_mv"]:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+        df["quality_pass"] = df["quality_pass"].astype(str).str.lower().isin(["true", "1", "yes"])
+        good = df[df["quality_pass"]]
+        fallback = df[df["adaptive_rule"].astype(str).str.contains("fallback", na=False)]
+    else:
+        good = pd.DataFrame()
+        fallback = pd.DataFrame()
+    fallback_rows = fallback.to_dict("records")
+    summary = {
+        "zip_path": str(zip_path),
+        "temperatures_c": temperatures,
+        "protocols": protocols,
+        "cells_attempted": len(cells),
+        "time_lambda": time_lambda,
+        "baseline_mode": baseline_mode,
+        "include_pre_s": include_pre_s,
+        "include_post_s": include_post_s,</code></pre></details></details>
+    <p class="chart-analysis">This is the internal bridge path behind frozen pulse-to-EIS rule. Do not retune it after seeing external data.</p>
+    <details><summary>Drive-cycle ECM baseline audit runner</summary><details class="implementation-details"><summary>Show implementation details</summary><pre><code>oses. The next real proof step is external replication and better protocol/SOC alignment, not another internal rescue plot.",
+        )
+        text = text.rstrip() + "\n\nSection 36 ECM-baseline note: " + note[2:] + "\n"
+        method.write_text(text, encoding="utf-8")
+
+    viability = DOCS_DIR / "VIABILITY_REPORT.md"
+    if viability.exists():
+        text = viability.read_text(encoding="utf-8")
+        block = (
+            "\n## Stronger Drive-Cycle ECM Baseline Audit\n\n"
+            "drive-cycle ECM baseline check tests whether drive-cycle transfer test survives a stronger internal baseline.\n\n"
+            f"- Rows: {summary['row_count']}.\n"
+            f"- Error count: {summary['error_count']}.\n"
+            f"- Median fixed DRT holdout RMSE: {summary['median_drt_holdout_rmse_mv']} mV.\n"
+            f"- Median best ECM holdout RMSE: {summary['median_best_ecm_holdout_rmse_mv']} mV.\n"
+            f"- Median DRT minus best ECM RMSE: {summary['median_drt_minus_best_ecm_rmse_mv']} mV.\n"
+            f"- DRT win fraction versus best ECM: {summary['drt_win_fraction_vs_best_ecm']}.\n"
+            f"- Verdict: `{summary['verdict']}`.\n\n"
+            "Blunt read: this is the more honest internal drive-cycle benchmark. It still does not prove SOH, aging, or external generalization.\n"
+        )
+        text = re.sub(r"\n## Stronger Drive-Cycle ECM Baseline Audit\n\n.*?(?=\n## |\Z)", "\n", text, flags=re.S)
+        insert_before = "\n## Generated Section Summary"
+        if insert_before in text:
+            text = text.replace(insert_before, block + insert_before, 1)
+        else:
+            text = text.rstrip() + "\n" + block
+        viability.write_text(text, encoding="utf-8")
+
+
+def run(
+    zip_path: Path,
+    section34_rows_path: Path,
+    section34_summary_path: Path,
+    calibration_fraction: float,
+    min_calibration_s: float,
+    max_calibration_fraction: float,
+    update_doc_files: bool = True,
+) -&gt; dict[str, object]:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    GRAPH_DIR.mkdir(parents=True, exist_ok=True)
+    source_rows = pd.read_csv(section34_rows_path)
+    section34_summary = json.loads(section34_summary_path.read_text(encoding="utf-8"))
+    with ZipFile(zip_path) as archive:
+        rows, errors = run_rows(
+            archive,
+            source_rows,
+            calibration_fraction,
+            min_calibration_s,
+            max_calibration_fraction,
+        )
+    best_rows = [row for row in rows if row.get("model_variant") == "best_ecm_baseline"]
+    variant_rows = [row for row in rows if row.get("model_variant") != "best_ecm_baseline"]
+    by_variant = summarize_group(variant_rows, ["model_variant"])
+    by_protocol = summarize_group(best_rows, ["drive_protocol"])
+    by_temp = summarize_group(best_rows, ["temperature_c"])
+    summary = overall_summary(
+        rows,
+        errors,
+        section34_summary,
+        calibration_fraction,
+        min_calibration_s,
+        max_calibration_fraction,
+    )
+    write_csv(OUTPUT_DIR / "section_36_ecm_baseline_rows.csv", rows)
+    write_csv(OUTPUT_DIR / "section_36_by_model_variant.csv", by_variant)
+    write_csv(OUTPUT_DIR / "section_36_best_ecm_by_drive_protocol.csv", by_protocol)
+    write_csv(OUTPUT_DIR / "section_36_best_ecm_by_temperature.csv", by_temp)
+    write_csv(OUTPUT_DIR / "section_36_errors.csv", errors)
+    write_json(OUTPUT_DIR / "section_36_summ</code></pre></details></details>
+    <p class="chart-analysis">This is the audit that weakens the drive-cycle claim. Ignoring it would be dishonest.</p>
+    <details><summary>External replication readiness runner</summary><details class="implementation-details"><summary>Show implementation details</summary><pre><code>kdir(parents=True, exist_ok=True)
+    if not rows:
+        path.write_text("", encoding="utf-8")
+        return
+    fieldnames: list[str] = []
+    for row in rows:
+        for key in row:
+            if key not in fieldnames:
+                fieldnames.append(key)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def write_json(path: Path, data: object) -&gt; None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf-8")
+
+
+def read_json(path: Path) -&gt; dict[str, object]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def kit_rows() -&gt; tuple[list[dict[str, object]], dict[str, object]]:
+    summary = read_json(KIT_MANIFEST)
+    rows: list[dict[str, object]] = []
+    if KIT_PRIORITY.exists():
+        with KIT_PRIORITY.open(newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                rows.append(
+                    {
+                        "dataset": "KIT_RADAR4KIT",
+                        "asset_type": row.get("asset_type") or row.get("type") or row.get("asset") or "",
+                        "asset": row.get("asset") or row.get("filename") or row.get("name") or "",
+                        "present": row.get("present", ""),
+                        "priority": row.get("priority", ""),
+                        "risk": row.get("risk", ""),
+                        "action": row.get("action", ""),
+                    }
+                )
+    return rows, summary
+
+
+def run() -&gt; dict[str, object]:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    rows, kit_summary = kit_rows()
+    comparison = read_json(COMPARISON_SUMMARY)
+    zenodo_text = ZENODO_README.read_text(encoding="utf-8") if ZENODO_README.exists() else ""
+    blockers: list[dict[str, object]] = []
+    if "incomplete" in str(kit_summary.get("known_blocker", "")).lower():
+        blockers.append(
+            {
+                "blocker": "kit_local_eis_archive_incomplete",
+                "severity": "hard",
+                "evidence": str(kit_summary.get("known_blocker", "")),
+                "needed_action": "Locate or download the corrected EIS addendum before using KIT/RADAR4KIT as validation evidence.",
+            }
+        )
+    if "same-cell EIS finder found no EIS evidence" in zenodo_text:
+        blockers.append(
+            {
+                "blocker": "zenodo_expt4_no_same_cell_eis",
+                "severity": "hard",
+                "evidence": "Expt4 README says the same-cell EIS finder found zero EIS evidence in the local public package.",
+                "needed_action": "Keep Expt4 as health-feature work, not EIS DRT validation.",
+            }
+        )
+    if comparison.get("exact_overlap_rows") in {None, 0} or int(comparison.get("exact_overlap_rows", 0) or 0) &lt;= 5:
+        blockers.append(
+            {
+                "blocker": "dib_overlap_too_small",
+                "severity": "hard",
+                "evidence": str(comparison.get("reason", "Exact same-cell overlap is too small or unavailable.")),
+                "needed_action": "Do not use the local DIB comparison as final external validation.",
+            }
+        )
+    summary =</code></pre></details></details>
+    <p class="chart-analysis">This is the check that keeps the external-validation claim blocked until the missing data problem is solved.</p>
+  </section>
+
+  <section id="outputs">
+    <h2>Outputs</h2>
+    <p>The key downloadable summaries are included below. The public data page also exposes the main CALB CSV and JSON files.</p>
+    <div class="button-row">
+      <a class="button" href="../data/section_33_summary.json" download>Download frozen pulse-to-EIS rule JSON</a>
+      <a class="button" href="../data/section_39_summary.json" download>Download external-validation limit of the evidence JSON</a>
+      <a class="button" href="../data/section_40_summary.json" download>Download leakage and claim audit JSON</a>
+      <a class="button" href="../data/section_42_summary.json" download>Download SOC-stratified drive-cycle audit JSON</a>
+    </div>
+    <details class="implementation-details"><summary>Show implementation details</summary><pre><code>{
+  "section_33": {
+    "zip_path": "[local path redacted]",
+    "temperatures_c": [
+      10,
+      25,
+      40
+    ],
+    "protocols": [
+      "HPPC_1C",
+      "HPPC_C3"
+    ],
+    "cells_attempted": 11,
+    "time_lambda": 0.001,
+    "baseline_mode": "time_charge",
+    "include_pre_s": 120.0,
+    "include_post_s": 1200.0,
+    "eis_fmin_hz": 0.03,
+    "eis_fmax_hz": 50.0,
+    "eis_lambda_sequence": [
+      3.0,
+      0.1
+    ],
+    "row_count": 246,
+    "quality_pass_rows": 246,
+    "fallback_rows": 2,
+    "error_count": 0,
+    "median_corr_quality": 0.928192585051496,
+    "median_abs_ocv_delta_v_quality": 0.003296648910522393,
+    "median_time_rmse_mv_quality": 3.144651471038199,
+    "verdict": "adaptive_final_rule_all_temperatures_all_rows_pass"
+  },
+  "section_34": {
+    "section": 34,
+    "temperatures_c": [
+      10,
+      25,
+      40
+    ],
+    "cells_attempted": 11,
+    "drive_protocols": [
+      "DV_UDDS",
+      "DV_US06",
+      "DV_WLTP"
+    ],
+    "hppc_protocols": [
+      "HPPC_1C",
+      "HPPC_C3"
+    ],
+    "calibration_fraction": 0.2,
+    "min_calibration_s": 300.0,
+    "max_calibration_fraction": 0.5,
+    "max_points": 0,
+    "row_count": 198,
+    "error_count": 0,
+    "drt_win_fraction_vs_baseline": 1.0,
+    "drt_win_rows_vs_baseline": 198,
+    "median_drt_holdout_rmse_mv": 150.9172295922953,
+    "median_baseline_holdout_rmse_mv": 164.95303653565315,
+    "median_flat_holdout_rmse_mv": 311.3895187643536,
+    "median_drt_improvement_vs_baseline_mv": 16.830790799673707,
+    "mean_drt_improvement_vs_baseline_fraction": 0.11265158260834794,
+    "median_abs_drive_to_eis_delta_v": 0.05646359671020518,
+    "verdict": "drive_cycle_transfer_supports_hppc_drt"
+  },
+  "section_35": {
+    "section": 35,
+    "total_checks": 49,
+    "passed_checks": 49,
+    "failed_checks": 0,
+    "nonzero_error_count_files": 0,
+    "nonempty_error_csvs": 0,
+    "verdict": "calb_core_regression_checks_pass"
+  },
+  "section_36": {
+    "section": 36,
+    "source_section": 34,
+    "source_section34_verdict": "drive_cycle_transfer_supports_hppc_drt",
+    "source_section34_row_count": 198,
+    "calibration_fraction": 0.2,
+    "min_calibration_s": 300.0,
+    "max_calibration_fraction": 0.5,
+    "source_rows": 198,
+    "row_count": 198,
+    "variant_row_count": 990,
+    "error_count": 0,
+    "variant_count": 5,
+    "median_drt_holdout_rmse_mv": 150.9172295922953,
+    "median_best_ecm_holdout_rmse_mv": 134.8626012268972,
+    "median_drt_minus_best_ecm_rmse_mv": 3.0704702158353285,
+    "drt_win_fraction_vs_best_ecm": 0.12121212121212122,
+    "best_median_variant": "ohmic_2rc_10_300s",
+    "best_median_variant_rmse_mv": 134.8626012268972,
+    "verdict": "drive_cycle_ecm_baseline_beats_fixed_drt"
+  },
+  "section_37": {
+    "section": 37,
+    "c20_curve_count": 33,
+    "bridge_row_count": 246,
+    "drive_row_count": 198,
+    "error_count": 0,
+    "median_bridge_abs_soc_delta": 0.004556003613014614,
+    "p95_bridge_abs_soc_delta": 0.010119652664487264,
+    "bridge_rows_soc_delta_gt_2pct": 0,
+    "bridge_rows_soc_delta_gt_5pct": 0,
+    "bridge_flagged_rows": 0,
+    "median_drive_abs_soc_delta": 0.0637559086707088,
+    "p95_drive_abs_soc_delta": 0.10274714623982303,
+    "drive_rows_soc_delta_gt_5pct": 182,
+    "drive_rows_soc_delta_gt_10pct": 40,
+    "drive_flagged_rows": 182,
+    "verdict": "soc_alignment_audit_complete"
+  },
+  "section_39": {
+    "section": 39,
+    "assets_reviewed": 13,
+    "blocker_count": 3,
+    "ready_for_external_replication": false,
+    "preferred_external_dataset": "KIT_RADAR4KIT",
+    "verdict": "external_replication_blocked_missing_corrected_eis"
+  },
+  "section_40": {
+    "section": 40,
+    "audit_item_count": 5,
+    "high_risk_items": 5,
+    "fallback_rows": 2,
+    "external_ready": false,
+    "drive_rows_soc_delta_gt_5pct": 182,
+    "claim_boundary": "internal_engineering_result_not_clean_holdout_or_external_validation",
+    "verdict": "local_leakage_and_claim_limits_documented"
+  },
+  "section_41": {
+    "section": 41,
+    "ablation_count": 12,
+    "positive_internal_components": 5,
+    "negative_or_limit_components": 4,
+    "verdict": "local_ablation_evidence_consolidated_not_external_validation"
+  },
+  "section_42": {
+    "section": 42,
+    "row_count": 198,
+    "missing_soc_rows": 0,
+    "aligned_rows_le_5pct_soc_delta": 16,
+    "misaligned_rows_gt_5pct_soc_delta": 182,
+    "aligned_drt_win_fraction_vs_best_ecm": 0.0,
+    "misaligned_drt_win_fraction_vs_best_ecm": 0.13186813186813187,
+    "aligned_median_drt_minus_best_ecm_rmse_mv": 1.9903829134623052,
+    "misaligned_median_drt_minus_best_ecm_rmse_mv": 3.5951693858624054,
+    "verdict": "drive_cycle_result_soc_misaligned_and_ecm_baseline_still_stronger"
+  }
+}</code></pre></details>
+  </section>
+
+  <section id="glossary">
+    <h2>Glossary</h2>
+    <p>Short definitions for the terms used in the deck.</p>
+    <div class="table-scroll"><table><thead><tr><th>Term</th><th>Plain meaning</th></tr></thead><tbody><tr><td>CALB</td><td>Cell manufacturer and dataset shorthand for L148N58A prismatic cells.</td></tr>
+<tr><td>EIS</td><td>Electrochemical Impedance Spectroscopy, the measured impedance target.</td></tr>
+<tr><td>HPPC</td><td>Hybrid Pulse Power Characterization, the pulse protocol used for the internal bridge.</td></tr>
+<tr><td>DRT</td><td>Distribution of Relaxation Times, the relaxation description of the measurements used in the analysis.</td></tr>
+<tr><td>ECM</td><td>Equivalent Circuit Model, the stronger drive-cycle baseline in drive-cycle ECM baseline check.</td></tr>
+<tr><td>SOC</td><td>State of Charge. The drive-cycle SOC mismatch is one of the main weak spots.</td></tr>
+<tr><td>Frozen rule</td><td>A rule that should not be retuned after seeing external data.</td></tr>
+<tr><td>External validation</td><td>Not achieved here. external-validation limit of the evidence still blocks it.</td></tr></tbody></table></div>
+  </section>
+
+  <section id="limits">
+    <h2>What This Proves, And What It Does Not</h2>
+    <div class="vertical-flow">
+      <div class="flow-item"><h3>Supported</h3><ul><li>CALB internal HPPC pulse-to-EIS bridge readiness.</li><li>Regression-checked frozen pulse-to-EIS rule output with 246 quality-pass rows.</li><li>Clear evidence that drive-cycle transfer needs stricter wording.</li><li>Public packaging with data, plots, summaries, code snippets, and claim boundaries.</li></ul></div>
+      <div class="flow-item"><h3>Not supported</h3><ul><li>No external validation claim.</li><li>No claim that drive-cycle DRT beats the best ECM baseline.</li><li>No retuning of the frozen CALB frozen pulse-to-EIS rule to rescue failed external checks.</li><li>No claim that one CALB source study proves broad cross-dataset generalization.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="conclusion" class="note">
+    <h2>Conclusion</h2>
+    <p>The CALB presentation now matches the cross-dataset page structure and reader experience. The technical story is intentionally harsher: internal CALB pulse-to-EIS evidence is viable, drive-cycle evidence is limited, and external validation remains blocked.</p>
+  </section>
+</main>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

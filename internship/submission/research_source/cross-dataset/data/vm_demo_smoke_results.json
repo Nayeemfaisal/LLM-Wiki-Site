@@ -1,0 +1,26 @@
+{
+  "experiment": "cross_dataset_pipeline_vm_demo_smoke",
+  "created_utc": "2026-07-01T21:01:53.536644+00:00",
+  "mode": "local",
+  "status": "passed",
+  "claim_boundary": "Local mode verifies demo code execution on this workstation. SSH mode is the only evidence of a VM connection.",
+  "command_result": {
+    "command": [
+      "[local path redacted]",
+      "-B",
+      "scripts/experiments/cross_dataset_pulse_to_eis_training/demo_cross_dataset_pipeline.py"
+    ],
+    "cwd": "[local path redacted]",
+    "returncode": 0,
+    "stdout_tail": "Wrote [local path redacted]\nWrote [local path redacted]\nDemo verdict: working_demo_model_beats_baseline\n",
+    "stderr_tail": ""
+  },
+  "remote": {
+    "host": "",
+    "user": "",
+    "repo": "",
+    "python": "",
+    "shell": "bash",
+    "identity_file_supplied": false
+  }
+}

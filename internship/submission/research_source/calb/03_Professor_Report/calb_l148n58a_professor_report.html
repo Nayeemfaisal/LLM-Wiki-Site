@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CALB L148N58A Dataset Validation Brief</title>
+  <style>
+    :root {
+      --bg: #f7f8f4;
+      --ink: #17211b;
+      --muted: #5d6a61;
+      --line: #d9ded6;
+      --panel: #ffffff;
+      --green: #136f63;
+      --blue: #285c9c;
+      --red: #a23b33;
+      --gold: #926b12;
+      --shadow: 0 12px 30px rgba(23, 33, 27, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      padding: 38px 44px 26px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 28px 46px; }
+    h1, h2, h3 { margin: 0; letter-spacing: 0; }
+    h1 { font-size: clamp(30px, 4vw, 54px); line-height: 1.02; max-width: 920px; }
+    h2 { font-size: 24px; margin-bottom: 14px; }
+    h3 { font-size: 16px; margin-bottom: 8px; }
+    p { margin: 0; }
+    .subhead { max-width: 830px; margin-top: 16px; color: var(--muted); font-size: 18px; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: #f4f7f1;
+      font-size: 13px;
+      color: #314038;
+      white-space: nowrap;
+    }
+    section { margin-top: 24px; }
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .verdict {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .verdict > div { padding: 18px; border-right: 1px solid var(--line); }
+    .verdict > div:last-child { border-right: 0; }
+    .label { font-size: 12px; text-transform: uppercase; color: var(--muted); font-weight: 760; }
+    .big { margin-top: 6px; font-size: 28px; font-weight: 780; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 7px; }
+    .yes { color: var(--green); }
+    .warn { color: var(--gold); }
+    .chart { width: 100%; height: 320px; display: block; }
+    .chart-title { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin-bottom: 10px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 12px; height: 3px; border-radius: 4px; display: inline-block; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: 0; }
+    code { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 0.95em; }
+    .callout {
+      border-left: 5px solid var(--gold);
+      background: #fff9e8;
+      padding: 16px 18px;
+      border-radius: 6px;
+      color: #4c3b10;
+    }
+    .source-list a { color: var(--blue); text-decoration: none; }
+    .source-list a:hover { text-decoration: underline; }
+    .small { font-size: 13px; color: var(--muted); }
+    @media (max-width: 860px) {
+      header { padding: 28px 22px 22px; }
+      main { padding: 20px 16px 36px; }
+      .grid-2, .grid-3, .verdict { grid-template-columns: 1fr; }
+      .verdict > div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .verdict > div:last-child { border-bottom: 0; }
+      .chart { height: 260px; }
+      table { font-size: 13px; }
+    }
+  </style>
+
+  <meta name="description" content="Professor-facing summary of the internal CALB pulse/rest to measured EIS study and its claim limits.">
+  <link rel="canonical" href="https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/03_Professor_Report/calb_l148n58a_professor_report.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CALB pulse-to-EIS project summary | Battery DRT Research Outputs">
+  <meta property="og:description" content="Professor-facing summary of the internal CALB pulse/rest to measured EIS study and its claim limits.">
+  <meta property="og:url" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/03_Professor_Report/calb_l148n58a_professor_report.html">
+  <meta property="og:image" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/sources/downloads/plot/40-outputs-experiments-calb-l148n58a-01-graphs-section-11-time-series-vs-eis-2d-comparison-section-11-time-series-vs-eis-2d-comparison-png.png">
+  <meta property="og:image:alt" content="CALB time-series and measured EIS DRT comparison figure">
+<script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+  <header>
+    <div class="label">Dataset validation brief</div>
+    <h1>CALB L148N58A supports the analysis chain validation test</h1>
+    <p class="subhead">One public dataset contains variable-current drive-cycle tests, measured EIS, and RPT-like characterization for the same cells at controlled temperatures.</p>
+    <div class="meta">
+      <span class="pill">11 cells</span>
+      <span class="pill">10 C, 25 C, 40 C</span>
+      <span class="pill">WLTP, UDDS, US06</span>
+      <span class="pill">EIS at 3 OCV/SOC states</span>
+      <span class="pill">HPPC plus C/20 characterization</span>
+    </div>
+  </header>
+
+  <main><section class="skim-first-note"><strong>How to skim this page</strong><span>Read the result, physical meaning, limit, and next step first. Open implementation details only when needed.</span></section>
+    <section class="verdict">
+      <div>
+        <div class="label">Variable-current discharge</div>
+        <div class="big yes">Yes</div>
+        <p class="note">Drive-cycle protocols: <code>DV_WLTP</code>, <code>DV_UDDS</code>, <code>DV_US06</code>.</p>
+      </div>
+      <div>
+        <div class="label">EIS target</div>
+        <div class="big yes">Yes</div>
+        <p class="note"><code>EIS_test</code> contains frequency, real impedance, and imaginary impedance.</p>
+      </div>
+      <div>
+        <div class="label">RPT requirement</div>
+        <div class="big warn">Mostly</div>
+        <p class="note">The dataset has HPPC and low-rate capacity tests, but it does not name the folder <code>RPT</code>.</p>
+      </div>
+    </section>
+
+    <section class="grid grid-2">
+      <div class="panel">
+        <div class="chart-title">
+          <h2>Drive-cycle current varies strongly</h2>
+          <div class="legend">
+            <span><i class="swatch" style="background:#136f63"></i>WLTP</span>
+            <span><i class="swatch" style="background:#285c9c"></i>UDDS</span>
+            <span><i class="swatch" style="background:#a23b33"></i>US06</span>
+          </div>
+        </div>
+        <svg id="currentChart" class="chart" role="img" aria-label="Current versus time for WLTP, UDDS, and US06"></svg>
+        <p class="small">First slice: cell 59294 at 25 C. Current includes discharge and regenerative charge segments.</p>
+      </div>
+      <div class="panel">
+        <div class="chart-title">
+          <h2>EIS spectra are present for same cell</h2>
+          <div class="legend">
+            <span><i class="swatch" style="background:#136f63"></i>3.959 V</span>
+            <span><i class="swatch" style="background:#285c9c"></i>3.722 V</span>
+            <span><i class="swatch" style="background:#a23b33"></i>3.631 V</span>
+          </div>
+        </div>
+        <svg id="eisChart" class="chart" role="img" aria-label="Nyquist plot from EIS data"></svg>
+        <p class="small">Nyquist view: x is Zreal in mOhm, y is -Zimg in mOhm. Each OCV state has 40 frequencies.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>First-slice current statistics</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Rows</th>
+            <th>Duration h</th>
+            <th>Min A</th>
+            <th>Max A</th>
+            <th>Std A</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>C20_Discharge</code></td><td>1,104</td><td>18.37</td><td>-2.90</td><td>-2.90</td><td>0.00</td></tr>
+<tr><td><code>DV_WLTP</code></td><td>221,437</td><td>7.50</td><td>-60.08</td><td>19.42</td><td>13.12</td></tr>
+<tr><td><code>DV_UDDS</code></td><td>239,440</td><td>8.00</td><td>-59.38</td><td>36.17</td><td>11.99</td></tr>
+<tr><td><code>DV_US06</code></td><td>119,243</td><td>4.66</td><td>-59.99</td><td>26.99</td><td>16.29</td></tr>
+<tr><td><code>HPPC_1C</code></td><td>172,269</td><td>12.43</td><td>-58.00</td><td>37.70</td><td>23.01</td></tr>
+<tr><td><code>HPPC_C3</code></td><td>172,850</td><td>12.45</td><td>-58.01</td><td>37.70</td><td>22.89</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Full processed protocol coverage</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Temperature</th>
+            <th>Protocol</th>
+            <th>Role</th>
+            <th>Files</th>
+            <th>Cells</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10 C</td><td><code>C20_Charge</code></td><td>low-rate charge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>10 C</td><td><code>C20_Discharge</code></td><td>low-rate discharge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>10 C</td><td><code>DV_UDDS</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>10 C</td><td><code>DV_US06</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>10 C</td><td><code>DV_WLTP</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>10 C</td><td><code>EIS_test</code></td><td>measured impedance target</td><td>11</td><td>11</td></tr>
+<tr><td>10 C</td><td><code>HPPC_1C</code></td><td>RPT-like pulse characterization</td><td>11</td><td>11</td></tr>
+<tr><td>10 C</td><td><code>HPPC_C3</code></td><td>RPT-like pulse characterization</td><td>11</td><td>11</td></tr>
+<tr><td>25 C</td><td><code>C20_Charge</code></td><td>low-rate charge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>25 C</td><td><code>C20_Discharge</code></td><td>low-rate discharge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>25 C</td><td><code>DV_UDDS</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>25 C</td><td><code>DV_US06</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>25 C</td><td><code>DV_WLTP</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>25 C</td><td><code>EIS_test</code></td><td>measured impedance target</td><td>11</td><td>11</td></tr>
+<tr><td>25 C</td><td><code>HPPC_1C</code></td><td>RPT-like pulse characterization</td><td>11</td><td>11</td></tr>
+<tr><td>25 C</td><td><code>HPPC_C3</code></td><td>RPT-like pulse characterization</td><td>11</td><td>11</td></tr>
+<tr><td>40 C</td><td><code>C20_Charge</code></td><td>low-rate charge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>40 C</td><td><code>C20_Discharge</code></td><td>low-rate discharge characterization</td><td>11</td><td>11</td></tr>
+<tr><td>40 C</td><td><code>DV_UDDS</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>40 C</td><td><code>DV_US06</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>40 C</td><td><code>DV_WLTP</code></td><td>variable-current drive-cycle discharge</td><td>11</td><td>11</td></tr>
+<tr><td>40 C</td><td><code>EIS_test</code></td><td>measured impedance target</td><td>11</td><td>11</td></tr>
+<tr><td>40 C</td><td><code>HPPC_1C</code></td><td>RPT-like pulse characterization</td><td>11</td><td>11</td></tr>
+<tr><td>40 C</td><td><code>HPPC_C3</code></td><td>RPT-like pulse characterization</td><td>11</td><td>11</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="grid grid-2">
+      <div class="panel">
+        <h2>Recommended demo slice</h2>
+        <p>Use cell <code>59294</code> at <code>25 C</code>. Start with <code>DV_WLTP.csv</code> as the variable-current input and <code>EIS_test.csv</code> as the measured impedance target.</p>
+        <p class="note">This keeps the demo small while still proving the core idea: same cell, same temperature, dynamic discharge and EIS.</p>
+      </div>
+      <div class="panel">
+        <h2>Limit</h2>
+        <div class="callout">Do not pitch this as a degradation-aging dataset. It is fresh-cell characterization. Good for validating the analysis chain mechanics, weak for lifetime or SOH prediction unless paired with an aging dataset.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Paper math check</h2>
+      <p>Wildfeuer, Gieler, and Karger support the same broad DRT direction, but their stronger method jointly fits EIS and time-domain pulse data in one regularized nonnegative inverse problem. The current CALB package has the data needed to attempt that next. The current first slice is still only a dataset and bridge-validation package, not a finished combined-DRT implementation.</p>
+      <p class="note">Math audit: <code>00_Docs/DRT_PAPER_MATH_AUDIT.md</code>. Weak spot: our existing time-domain solver compares against EIS after fitting. The paper's combined method fits both domains together.</p>
+    </section>
+
+    <section class="panel source-list">
+      <h2>Source and generated files</h2>
+      <p>Archive: <code>[local path redacted]</code></p>
+      <p>Generated report inputs: <code>[local path redacted]</code> and <code>[local path redacted]</code></p>
+      <p>Public dataset record: <a href="https://data.mendeley.com/datasets/ycx459r5c3/2">Mendeley Data, DOI 10.17632/ycx459r5c3.2</a></p>
+    </section>
+  </main>
+
+  <script>
+    const DATA = {"current":{"DV_WLTP":[[0.0,0.000923],[18.5004,-22.26864],[36.9005,2.985245],[55.4001,-0.675064],[73.9006,-10.73862],[92.3006,-0.000679],[110.8011,-0.00325],[129.3004,-0.000435],[147.7007,-14.53834],[166.2,-9.265671],[184.7,0.53553],[203.2002,-7.426933],[221.6005,-10.72091],[240.1001,6.310707],[258.6001,-8.118843],[277.0001,6.958694],[295.5001,-1.581039],[314.0007,2.445404],[332.4004,-0.223572],[350.9002,-2.622849],[369.4002,-7.004456],[387.8007,-0.003006],[406.3002,0.006874],[424.8006,-8.054741],[443.2,-0.00106],[461.7002,-0.002251],[480.2005,0.000816],[498.6,-0.001976],[517.1006,-14.386],[535.6,-1.941414],[554.1005,-0.068268],[572.5006,-0.001152],[591.0007,0.001968],[609.5007,-31.5366],[627.9002,-3.827789],[646.4005,-9.639648],[664.9003,-0.001228],[683.3004,0.095284],[701.8004,-0.52208],[720.3,-10.40147],[738.7005,-4.853226],[757.2,7.778114],[775.7001,-36.54453],[794.1003,8.387306],[812.6003,9.885345],[831.1006,-22.98943],[849.5003,-20.34971],[868.0004,-28.58137],[886.5004,-10.34372],[905.0001,11.99802],[923.4006,-24.71838],[941.9003,-3.587624],[960.4002,-28.60345],[978.8003,0.001831],[997.3005,0.001945],[1015.8006,0.000366],[1034.2006,-23.74217],[1052.7,6.099037],[1071.2001,-17.0786],[1089.6003,-5.84597],[1108.1,-4.105072],[1126.6004,17.9324],[1145.0003,-10.35781],[1163.5005,-47.29663],[1182.0002,-28.48298],[1200.4004,-24.62856],[1218.9004,-11.45408],[1237.4001,-6.310898],[1255.9002,0.199852],[1274.3004,-3.879715],[1292.8001,-0.855904],[1311.3,-6.888535],[1329.7003,-9.581993],[1348.2001,-8.862526],[1366.7005,-9.638],[1385.1001,-19.31242],[1403.6003,8.863853],[1422.1004,6.849907],[1440.5004,-0.791901],[1459.0005,-0.000465],[1477.5007,0.001259],[1495.9001,-25.94487],[1514.4001,-36.4634],[1532.9005,-2.980255],[1551.3003,-25.27093],[1569.8011,-53.96572],[1588.3004,1.306931],[1606.7003,-11.39831],[1625.2001,-17.63007],[1643.7003,-22.81905],[1662.2005,-41.05677],[1680.601,-16.04197],[1699.1005,-25.12759],[1717.6001,-37.06897],[1736.0005,15.69087],[1754.5001,-1.897705],[1773.0005,15.71474],[1791.4002,-0.001213],[1809.7335,-0.001114],[1828.234,-20.81155],[1846.6336,0.015968],[1865.1338,-3.612267],[1883.6339,-0.525055],[1902.0337,-0.001877],[1920.534,-0.000328],[1939.0337,-0.581871],[1957.4337,-3.461807],[1975.934,-0.604347],[1994.4336,-0.159843],[2012.9335,-14.2753],[2031.334,-4.185623],[2049.8339,0.023949],[2068.3334,-19.96333],[2086.734,-27.7801],[2105.2337,3.098213],[2123.7335,-0.469803],[2142.1335,-14.74704],[2160.6334,0.374443],[2179.134,-0.000572],[2197.534,-16.80688],[2216.0336,-6.41375],[2234.5337,-0.39579],[2252.9338,-0.001778],[2271.4341,-0.000801],[2289.9337,-0.003777],[2308.334,-0.002533],[2326.8336,-0.00312],[2345.3337,0.132973],[2363.8339,-0.233551],[2382.2335,0.002739],[2400.734,-0.125801],[2419.2334,1.418694],[2437.6335,-6.53186],[2456.1334,10.29041],[2474.6337,-18.61768],[2493.0339,-6.875206],[2511.5335,-15.76486],[2530.0337,-15.34772],[2548.434,-11.49844],[2566.9337,-12.64273],[2585.4334,-12.99306],[2603.8337,-34.37175],[2622.3337,-18.11109],[2640.8336,-13.12825],[2659.2339,-23.05794],[2677.7339,2.692085],[2696.234,-0.503632],[2714.7335,-31.10849],[2733.1335,-0.419006],[2751.6339,5.292007],[2770.1336,1.69931],[2788.5334,-0.004242],[2807.0335,0.003448],[2825.5334,0.000122],[2843.9336,-13.05085],[2862.4336,-0.417824],[2880.9335,-25.2016],[2899.3338,4.349182],[2917.8336,-4.401283],[2936.3339,9.9e-05],[2954.7338,-27.451],[2973.2334,-31.69017],[2991.7335,-12.36572],[3010.134,-13.87396],[3028.6336,-10.07529],[3047.1338,0.644112],[3065.6339,-13.78722],[3084.0338,-9.054138],[3102.534,-11.38808],[3121.034,-15.11398],[3139.434,-9.067123],[3157.9338,7.981873],[3176.4335,8.638863],[3194.8337,-6.512253],[3213.3338,-0.713554],[3231.8342,8.156418],[3250.2335,-0.002342],[3268.7339,-0.002319],[3287.2334,-6.792183],[3305.634,-10.87728],[3324.1341,-1.76265],[3342.6334,-59.3714],[3361.0334,-47.90979],[3379.5336,-16.02304],[3398.0343,-3.795052],[3416.5334,-38.89405],[3434.9337,-12.15916],[3453.4338,-45.21333],[3471.9338,-27.79533],[3490.3344,-29.47758],[3508.8339,-21.31555],[3527.3337,-1.73008],[3545.7338,3.093117],[3564.2336,0.387474],[3582.7338,9.307938],[3600.9669,-0.00206],[3619.4672,-19.26366],[3637.9674,5.458267],[3656.3669,-0.797996],[3674.8672,-9.870651],[3693.3675,-0.000542],[3711.7668,0.002304],[3730.2673,-0.000816],[3748.7673,-12.45324],[3767.2671,-10.59892],[3785.6672,0.342163],[3804.167,-10.60062],[3822.6674,-9.123535],[3841.0675,6.422256],[3859.5668,-10.89054],[3878.0674,5.033386],[3896.467,-3.426369],[3914.9673,2.690971],[3933.4675,-0.0233],[3951.8671,-1.804779],[3970.367,-5.120087],[3988.8673,-0.002121],[4007.2673,0.000237],[4025.7675,-13.39242],[4044.2671,-0.003777],[4062.6671,-0.00251],[4081.1668,-0.002373],[4099.6669,-0.004257],[4118.1674,-7.849022],[4136.5676,-3.364891],[4155.0676,-0.304077],[4173.5668,-0.000267],[4191.9668,0.000183],[4210.4673,-33.30015],[4228.9672,-3.788628],[4247.3672,-9.714737],[4265.8672,-1.459908],[4284.3679,-0.217438],[4302.7673,-1.096443],[4321.267,-10.35098],[4339.767,-10.57394],[4358.1669,10.69894],[4376.6668,-32.91884],[4395.1669,13.65614],[4413.5673,9.663765],[4432.0674,-18.38795],[4450.5673,-20.87526],[4469.0669,-20.15767],[4487.467,-9.504738],[4505.9672,7.764687],[4524.4668,-15.16637],[4542.867,-3.630943],[4561.3677,-38.98582],[4579.8669,0.000984],[4598.2672,-0.001381],[4616.7673,-0.00248],[4635.2673,-24.28188],[4653.6672,6.774834],[4672.1669,-20.62311],[4690.667,-5.469933],[4709.0672,1.223122],[4727.5671,17.7786],[4746.0674,-4.598373],[4764.4668,-48.10569],[4782.9674,-26.32381],[4801.467,-27.76623],[4819.8671,-11.43427],[4838.3669,-3.294907],[4856.8672,0.217033],[4875.367,-4.234871],[4893.767,-0.575096],[4912.2668,-6.656021],[4930.7671,-9.470047],[4949.1677,-6.614838],[4967.6668,-3.123817],[4986.167,-11.24348],[5004.5673,11.83029],[5023.067,7.281273],[5041.567,0.050827],[5059.9668,-0.001793],[5078.4671,-0.247124],[5096.9668,-25.02803],[5115.3673,-36.90815],[5133.8669,-8.08445],[5152.3671,-26.15193],[5170.7673,-53.15991],[5189.2669,0.467804],[5207.767,-13.8502],[5226.267,-11.10962],[5244.6675,-27.12184],[5263.167,-42.37174],[5281.6668,-17.85957],[5300.0668,-23.34734],[5318.5671,-38.11414],[5337.0669,16.36337],[5355.4672,-1.851173],[5373.967,14.45652],[5392.4668,0.000504],[5410.7014,-0.001122],[5429.2012,-21.79482],[5447.7015,0.015411],[5466.1009,-2.639137],[5484.6011,-0.068062],[5503.1011,-0.001572],[5521.5009,-0.00222],[5540.0009,-3.412529],[5558.5008,-6.410774],[5577.0007,-4.431297],[5595.4006,-0.352737],[5613.901,-13.22919],[5632.4007,-1.250458],[5650.8007,0.014893],[5669.3013,-17.17536],[5687.8012,-29.47123],[5706.2008,3.034508],[5724.7014,0.046448],[5743.2012,-7.399757],[5761.6012,0.232529],[5780.1008,0.004517],[5798.6007,-18.11143],[5817.001,-6.266006],[5835.5012,0.347405],[5854.0006,-0.000893],[5872.4006,-0.001205],[5890.9012,-0.002373],[5909.4014,0.000786],[5927.9006,-0.002289],[5946.3008,0.107925],[5964.8014,-0.003502],[5983.3014,-0.001846],[6001.7013,-0.318123],[6020.2009,2.038704],[6038.7011,-4.293282],[6057.1008,9.649902],[6075.6008,-15.05476],[6094.1018,-8.191811],[6112.501,-15.02663],[6131.001,-8.821831],[6149.5012,-11.48321],[6167.9006,-14.59512],[6186.4015,-15.15331],[6204.9008,-34.56615],[6223.3013,-18.62464],[6241.8012,-15.70343],[6260.3006,-20.59059],[6278.8007,0.301758],[6297.201,-2.824699],[6315.7009,-29.43532],[6334.2006,1.249161],[6352.6007,9.1418],[6371.1015,3.877571],[6389.6007,9.9e-05],[6408.0011,0.002609],[6426.5009,-0.025085],[6445.0008,-8.563644],[6463.4011,-1.207718],[6481.9009,-16.96922],[6500.4008,6.477051],[6518.8006,0.603081],[6537.3009,0.00032],[6555.8014,-29.941],[6574.2006,-30.8111],[6592.7011,-12.36799],[6611.201,-13.64056],[6629.7009,-10.04996],[6648.101,0.65889],[6666.6009,-13.54958],[6685.101,-8.93737],[6703.5011,-11.70518],[6722.0009,-19.4825],[6740.5007,-9.470673],[6758.9014,8.217819],[6777.4009,12.83918],[6795.9008,-3.674911],[6814.3006,-2.444588],[6832.8007,10.35493],[6851.3013,-0.005219],[6869.7008,0.00045],[6888.201,-8.63475],[6906.7009,-10.51778],[6925.1008,2.258301],[6943.6009,-57.08593],[6962.1012,-48.72006],[6980.601,-14.04758],[6999.0011,-1.526794],[7017.5006,-42.07568],[7036.0011,-14.60828],[7054.4011,-43.76097],[7072.901,-27.20108],[7091.4009,-27.97788],[7109.8006,-21.44837],[7128.3006,5.55442],[7146.8015,3.111649],[7165.2011,0.940361],[7183.7012,6.904472],[7202.0349,-0.003021],[7220.4349,-10.53764],[7238.9345,5.986771],[7257.4344,-0.801285],[7275.8347,-9.907921],[7294.3349,0.000648],[7312.8348,-0.000107],[7331.3346,0.003029],[7349.7347,-9.526466],[7368.2347,-15.24834],[7386.7352,0.155968],[7405.1346,-10.66746],[7423.6349,-8.888847],[7442.1344,4.810905],[7460.5346,-12.38626],[7479.035,3.091042],[7497.5346,-4.993393],[7515.9346,2.493156],[7534.4344,-0.085442],[7552.9345,-1.442833],[7571.3348,-3.060173],[7589.835,-0.001648],[7608.3345,0.002174],[7626.7344,-19.65223],[7645.235,-0.000519],[7663.7352,0.000526],[7682.2344,-0.001877],[7700.6344,-0.002281],[7719.1348,-3.470291],[7737.6349,-6.532326],[7756.0348,-0.656708],[7774.5349,-0.000237],[7793.0345,0.002106],[7811.4344,-36.20132],[7829.935,-4.248772],[7848.4348,-9.783836],[7866.8346,-3.287621],[7885.3351,-1.153282],[7903.8349,-1.273399],[7922.2349,-10.0966],[7940.735,-14.5133],[7959.2345,11.21273],[7977.635,-28.56766],[7996.1349,16.46252],[8014.6346,8.919205],[8033.0345,-12.58554],[8051.5351,-17.97806],[8070.0351,-12.54486],[8088.535,-8.143288],[8106.9347,4.025764],[8125.4344,2.377106],[8143.935,-4.19735],[8162.3347,-45.73315],[8180.8344,-0.002182],[8199.3345,0.000488],[8217.7346,-0.003105],[8236.2345,-22.37604],[8254.7346,7.766792],[8273.135,-24.34685],[8291.6348,-6.152466],[8310.1345,3.862511],[8328.5348,16.39716],[8347.0348,-1.369507],[8365.5345,-49.26865],[8383.9344,-24.76926],[8402.4344,-28.61422],[8420.9347,-10.57854],[8439.4348,-1.271507],[8457.8349,0.232475],[8476.3348,-5.231544],[8494.8348,-0.466644],[8513.2344,-5.641235],[8531.7349,-9.452011],[8550.2354,-0.626503],[8568.6347,2.665268],[8587.1346,-10.28696],[8605.6347,14.01182],[8624.0344,3.969528],[8642.5344,0.062103],[8661.0344,0.001396],[8679.435,-0.81472],[8697.9344,-23.79128],[8716.4351,-35.38343],[8734.8346,-13.35732],[8753.3351,-27.5714],[8771.8345,-52.18338],[8790.3345,-1.858215],[8808.7344,-15.55939],[8827.235,-1.515121],[8845.7345,-31.77677],[8864.1345,-41.58791],[8882.6347,-20.34079],[8901.1347,-21.21091],[8919.5348,-38.86137],[8938.0347,15.75267],[8956.5346,-1.790939],[8974.9347,13.02036],[8993.4345,-0.000244],[9011.7691,-0.006653],[9030.169,-21.4237],[9048.6687,0.005867],[9067.1696,-2.379295],[9085.569,0.979874],[9104.0691,0.001549],[9122.5691,-0.003273],[9141.0688,-8.568001],[9159.4693,-10.87345],[9177.969,-8.609589],[9196.4693,-0.747978],[9214.8689,-13.88014],[9233.3689,2.101402],[9251.8693,0.012917],[9270.2691,-17.56522],[9288.7687,-30.90698],[9307.2693,2.051949],[9325.6693,-0.151611],[9344.1691,-4.620995],[9362.6691,0.11174],[9381.0688,-0.001091],[9399.5689,-17.06738],[9418.0694,-4.553612],[9436.4687,0.892288],[9454.9687,-0.002396],[9473.4689,-0.003723],[9491.9692,-0.002098],[9510.369,0.001144],[9528.8692,-0.000801],[9547.3694,0.031357],[9565.7687,-0.001213],[9584.2687,-0.001228],[9602.769,-0.92218],[9621.1691,1.931541],[9639.6691,-3.453255],[9658.1691,7.182655],[9676.5692,-5.808983],[9695.0688,-7.177284],[9713.569,-4.801903],[9731.9687,-5.303238],[9750.469,-8.792885],[9768.9688,-16.48269],[9787.3692,-13.68614],[9805.8687,-28.95559],[9824.369,-19.2943],[9842.8688,-18.21342],[9861.2688,-17.00456],[9879.769,-2.434105],[9898.2692,-4.974861],[9916.6691,-19.164],[9935.1693,2.17981],[9953.6691,13.51682],[9972.0688,6.97934],[9990.569,-0.002197],[10009.0688,0.002243],[10027.4689,-0.108177],[10045.9688,-6.471619],[10064.4688,-2.495522],[10082.8687,-8.508041],[10101.3688,4.596786],[10119.8689,3.5037],[10138.269,-0.002678],[10156.7689,-28.54331],[10175.2687,-29.83848],[10193.7692,-12.36852],[10212.1687,-13.58399],[10230.6689,-9.161201],[10249.1688,0.681587],[10267.5687,-12.59521],[10286.0692,-7.452507],[10304.5688,-12.88107],[10322.9692,-23.4259],[10341.4687,-10.51385],[10359.9692,8.63929],[10378.3688,16.94875],[10396.8691,-1.669594],[10415.3687,-8.502754],[10433.7692,9.796646],[10452.2689,0.004768],[10470.7694,-0.004654],[10489.1692,-10.88119],[10507.6692,-10.68975],[10526.169,5.439384],[10544.669,-51.73251],[10563.0691,-49.41314],[10581.569,-11.06799],[10600.0693,0.308609],[10618.4692,-44.46712],[10636.9692,-14.95849],[10655.4689,-40.7809],[10673.8688,-26.9381],[10692.3691,-27.61727],[10710.869,-22.67406],[10729.2687,9.754486],[10747.7694,2.790497],[10766.2691,2.082489],[10784.669,3.870926],[10803.0033,0.000198],[10821.5034,-6.533691],[10839.9032,5.598289],[10858.4029,-1.335274],[10876.9033,-10.75408],[10895.403,-0.003639],[10913.8034,-0.000671],[10932.3033,0.003242],[10950.8033,-5.298248],[10969.2031,-17.09783],[10987.7031,0.038666],[11006.2034,-12.20956],[11024.6028,-8.183678],[11043.103,4.490631],[11061.6032,-13.28535],[11080.0031,1.494576],[11098.5034,-6.371643],[11117.0031,2.07206],[11135.4028,-0.026154],[11153.9028,-1.432953],[11172.4034,-0.777412],[11190.8028,0.000946],[11209.3028,0.002693],[11227.8033,-26.72251],[11246.2035,-7.6e-05],[11264.7031,0.001755],[11283.2032,0.000366],[11301.7029,0.001312],[11320.1029,-0.944069],[11338.603,-11.67021],[11357.1034,-1.095703],[11375.5034,-0.0009],[11394.0033,-0.001038],[11412.5031,-34.09376],[11430.9035,-5.682327],[11449.4032,-8.24868],[11467.9031,-7.911453],[11486.303,-7.36544],[11504.8032,-0.91304],[11523.3028,-10.08649],[11541.7028,-14.22878],[11560.2031,7.973755],[11578.7033,-26.16256],[11597.1028,17.32796],[11615.6031,7.406128],[11634.1034,-9.137787],[11652.6034,-14.18512],[11671.0029,-6.971199],[11689.5029,-5.311005],[11708.0028,0.32885],[11726.4031,3.599113],[11744.9037,-4.946251],[11763.4028,-44.95739],[11781.8034,-0.001266],[11800.3029,0.000679],[11818.8029,-0.002838],[11837.203,-20.71964],[11855.703,9.004326],[11874.2029,-30.00294],[11892.6037,-8.615967],[11911.1032,3.408485],[11929.6031,14.3996],[11948.0034,0.212982],[11966.5033,-49.43903],[11985.0029,-23.3205],[12003.503,-26.32216],[12021.903,-9.327911],[12040.4028,0.430359],[12058.9028,0.247498],[12077.3032,-7.178276],[12095.8032,-0.706673],[12114.3032,-4.396141],[12132.7029,-9.44738],[12151.2029,2.127747],[12169.7031,6.775116],[12188.1028,-12.85999],[12206.6031,11.57133],[12225.1029,-0.840035],[12243.5032,0.019539],[12262.003,-0.002449],[12280.5029,-1.748917],[12298.903,-22.29165],[12317.4029,-31.2722],[12335.9031,-20.01598],[12354.4032,-27.0616],[12372.8032,-51.30134],[12391.3029,-3.500725],[12409.8031,-16.46765],[12428.2029,3.540543],[12446.703,-36.41319],[12465.2028,-40.25926],[12483.6034,-22.39662],[12502.1032,-20.10522],[12520.603,-40.84635],[12539.0035,15.24252],[12557.503,-1.74659],[12576.0029,11.35022],[12594.4033,-0.001404],[12612.737,-0.010803],[12631.2369,-18.23358],[12649.637,-0.004021],[12668.1376,-4.375488],[12686.6371,0.614967],[12705.1372,0.000656],[12723.5373,-0.001022],[12742.0371,-13.1629],[12760.5373,-12.36678],[12778.9371,-12.28931],[12797.437,-0.79879],[12815.9375,-16.98855],[12834.3371,4.205696],[12852.8368,0.004463],[12871.3373,-11.33955],[12889.7375,-32.38586],[12908.2373,1.106163],[12926.7371,-1.490662],[12945.1368,-3.222023],[12963.6373,0.058784],[12982.1369,-0.000954],[13000.5372,-11.57254],[13019.0372,-2.356819],[13037.5368,1.053574],[13056.037,-0.004654],[13074.4368,-0.003662],[13092.9371,0.002159],[13111.4374,-0.003784],[13129.8368,0.002411],[13148.337,0.011406],[13166.8371,-0.000824],[13185.2368,0.000214],[13203.7371,-2.327026],[13222.2371,1.20433],[13240.6371,-2.680893],[13259.137,5.220566],[13277.637,-5.049431],[13296.0372,-4.53437],[13314.5371,-1.423912],[13333.0371,-4.393127],[13351.4372,-5.957626],[13369.9369,-18.55579],[13388.4373,-10.19068],[13406.9369,-17.94163],[13425.3373,-18.13248],[13443.8368,-18.61873],[13462.337,-20.67547],[13480.7372,-6.241867],[13499.2368,-5.328148],[13517.7375,-18.83434],[13536.1368,2.416298],[13554.6372,14.94239],[13573.137,10.99026],[13591.537,-0.00486],[13610.0373,-0.001022],[13628.5373,-1.309738],[13646.9373,-5.85656],[13665.4371,-6.798065],[13683.9371,0.240021],[13702.3371,2.142174],[13720.837,3.475655],[13739.3371,-0.621361],[13757.8372,-28.05999],[13776.2369,-28.34925],[13794.7372,-12.36681],[13813.2369,-12.88885],[13831.6369,-8.958549],[13850.1371,0.693542],[13868.6374,-12.50655],[13887.0372,-5.915054],[13905.5372,-11.03574],[13924.0374,-27.83267],[13942.4369,-10.784],[13960.9369,9.026772],[13979.437,16.89504],[13997.8371,0.735779],[14016.3371,-14.80207],[14034.8368,2.383728],[14053.2373,0.000816],[14071.7369,-5.3e-05],[14090.2375,-13.83896],[14108.737,-11.68527],[14127.1371,7.570457],[14145.6373,-43.80077],[14164.1368,-50.64761],[14182.537,-11.56505],[14201.0374,1.370499],[14219.5371,-46.81867],[14237.9372,-13.85676],[14256.4373,-40.0742],[14274.9369,-26.67152],[14293.3378,-27.47324],[14311.8373,-25.45707],[14330.337,14.44488],[14348.7369,1.622604],[14367.2371,3.721344],[14385.7372,1.912018],[14403.9702,0.000694],[14422.4705,-4.379288],[14440.9713,4.41539],[14459.3708,-1.583748],[14477.8706,-11.54077],[14496.3708,-0.001129],[14514.8707,-0.000626],[14533.2708,0.002251],[14551.7708,-1.142159],[14570.2702,-15.11687],[14588.6706,0.009682],[14607.1705,-14.55479],[14625.6705,-8.863266],[14644.0704,5.004333],[14662.5702,-13.98354],[14681.0704,0.374939],[14699.4702,-6.328262],[14717.9709,1.702652],[14736.4704,-0.000359],[14754.8702,-1.42366],[14773.3703,0.135323],[14791.8703,-0.002617],[14810.2704,-0.022461],[14828.7706,-27.22689],[14847.2703,-0.001595],[14865.7702,-0.001045],[14884.1703,-0.001808],[14902.6707,-0.001007],[14921.1708,0.026604],[14939.5706,-17.9918],[14958.0705,-1.521378],[14976.5702,-4.6e-05],[14994.9704,-0.002525],[15013.4707,-27.9817],[15031.9704,-9.510689],[15050.3707,-6.204903],[15068.8706,-17.76389],[15087.3706,-12.3731],[15105.7702,-0.177132],[15124.2707,-9.791466],[15142.7702,-12.20324],[15161.1704,3.925446],[15179.6707,-25.96936],[15198.1702,15.91734],[15216.6706,3.665276],[15235.0707,-9.207726],[15253.5707,-13.65764],[15272.0703,-3.982788],[15290.4706,-3.021996],[15308.9709,-2.378937],[15327.4706,2.581123],[15345.8705,-5.738258],[15364.3702,-41.47951],[15382.8704,-0.004143],[15401.2704,0.000427],[15419.7705,0.00177],[15438.2704,-19.24313],[15456.6705,9.812164],[15475.1706,-36.13647],[15493.6703,-14.9359],[15512.0706,0.70092],[15530.5704,11.26174],[15549.0702,0.001694],[15567.5704,-38.14699],[15585.9704,-22.11736],[15604.4703,-23.91779],[15622.9702,-7.723557],[15641.3704,0.890221],[15659.8706,0.264282],[15678.3706,-9.094818],[15696.7703,-2.636925],[15715.2707,-4.125801],[15733.7706,-8.257553],[15752.1707,3.747337],[15770.6712,5.717255],[15789.171,-19.50996],[15807.5704,5.870544],[15826.0706,-5.739082],[15844.5704,-0.065811],[15862.9706,-0.003693],[15881.4706,-2.325409],[15899.9705,-20.2892],[15918.4702,-27.56789],[15936.8703,-27.12395],[15955.3704,-27.44658],[15973.8703,-50.31224],[15992.2702,-5.630493],[16010.7704,-19.04557],[16029.2703,7.040756],[16047.6703,-38.89057],[16066.1707,-39.21183],[16084.6704,-25.98909],[16103.0708,-19.64338],[16121.5711,-40.38574],[16140.0704,14.9166],[16158.4707,-0.92614],[16176.9703,9.963028],[16195.4703,-0.000565],[16213.7038,-0.284813],[16232.2033,-13.61852],[16250.7033,-0.719978],[16269.2034,-9.585724],[16287.6039,0.627037],[16306.1034,-0.001923],[16324.6035,-0.001404],[16343.0036,-15.49633],[16361.5037,-14.21421],[16380.0037,-10.67458],[16398.404,-0.802772],[16416.9036,-19.71461],[16435.4034,5.200233],[16453.804,-0.001945],[16472.3035,-3.961143],[16490.8035,-25.75319],[16509.2038,0.137802],[16527.7035,-0.788116],[16546.2041,-3.26487],[16564.6039,0.022469],[16583.1034,-0.001198],[16601.6033,-5.554482],[16620.1033,-0.151222],[16638.5042,0.908707],[16657.0041,0.001091],[16675.5036,-0.003716],[16693.9038,-0.00489],[16712.4036,-0.017471],[16730.9039,-0.00135],[16749.3037,0.001068],[16767.8035,-9.2e-05],[16786.3037,-0.001404],[16804.7041,-5.55661],[16823.2034,0.019669],[16841.7037,-3.064651],[16860.1034,4.188881],[16878.6037,-0.967392],[16897.1039,0.957085],[16915.5041,0.023376],[16934.0038,-5.004997],[16952.5038,-3.88485],[16971.0039,-26.6306],[16989.4033,-7.669289],[17007.9033,-10.38718],[17026.4038,-16.93638],[17044.8036,-15.74731],[17063.3037,-28.2315],[17081.8037,-0.337471],[17100.2036,-4.436218],[17118.7033,-9.785873],[17137.2039,1.719101],[17155.6037,14.42683],[17174.1034,14.56899],[17192.6034,0.00013],[17211.0038,0.002724],[17229.5038,-4.288521],[17248.0034,-6.702606],[17266.4041,-11.99168],[17284.9037,3.960999],[17303.4035,-2.782387],[17321.9038,1.537231],[17340.3038,-1.368546],[17358.8034,-32.50428],[17377.3037,-26.32708],[17395.7039,-12.36804],[17414.2037,-12.01443],[17432.7037,-9.83992],[17451.1034,0.712273],[17469.6037,-11.02945],[17488.1034,-5.627327],[17506.5036,-10.14288],[17525.0033,-32.37737],[17543.5036,-12.65323],[17561.9036,8.504623],[17580.4033,15.44593],[17598.9036,1.733841],[17617.3038,-21.04544],[17635.8036,1.012489],[17654.3038,-0.000618],[17672.7034,-0.001602],[17691.2034,-16.68028],[17709.7039,-12.60636],[17728.2038,9.474243],[17746.6035,-36.66386],[17765.1034,-52.38255],[17783.6038,-9.937637],[17802.0034,2.06945],[17820.5033,-46.82852],[17839.0034,-10.82069],[17857.4038,-39.9207],[17875.9039,-25.27324],[17894.4035,-27.4387],[17912.804,-26.208],[17931.3034,17.54616],[17949.8033,1.473259],[17968.2035,5.776566],[17986.7037,1.184761],[18005.0372,-0.002045],[18023.4377,-3.582062],[18041.937,4.088158],[18060.4375,-2.693169],[18078.9377,-10.17062],[18097.3371,0.000267],[18115.837,-0.001022],[18134.3372,-0.002228],[18152.7373,0.541374],[18171.2371,-9.269844],[18189.7374,-0.000359],[18208.1374,-17.47933],[18226.6373,-10.13573],[18245.1376,4.579956],[18263.5371,-15.64187],[18282.0371,0.120468],[18300.5378,-5.307358],[18318.9371,1.583351],[18337.4373,-0.074585],[18355.937,-1.82515],[18374.3371,0.200424],[18392.8376,-0.031944],[18411.3374,-0.187584],[18429.8374,-19.80329],[18448.2375,0.000946],[18466.7373,0.000366],[18485.2375,-3.8e-05],[18503.6375,-0.000427],[18522.1373,0.036674],[18540.6375,-21.25008],[18559.0372,-2.13929],[18577.5373,-0.002884],[18596.0373,0.001945],[18614.4374,-19.60255],[18632.937,-12.41355],[18651.437,-3.027191],[18669.8374,-19.77332],[18688.3375,-13.63478],[18706.8375,0.015167],[18725.2375,-9.015045],[18743.7373,-8.364044],[18762.2374,1.198334],[18780.7376,-24.00971],[18799.1371,12.75851],[18817.6375,1.512825],[18836.1371,-10.10706],[18854.537,-13.66944],[18873.0371,-2.678703],[18891.5375,-0.636002],[18909.9374,-7.850006],[18928.4374,1.038521],[18946.9371,-6.653999],[18965.337,-36.21824],[18983.8375,-0.002365],[19002.337,-0.001602],[19020.7373,-0.002777],[19039.2371,-18.37009],[19057.7371,9.23658],[19076.1372,-43.3992],[19094.6371,-20.66835],[19113.1371,-5.850662],[19131.6373,8.429703],[19150.0372,-0.002457],[19168.5374,-29.81639],[19187.0376,-19.41614],[19205.437,-21.32053],[19223.937,-7.43895],[19242.4371,0.496903],[19260.8377,-0.368637],[19279.3371,-10.18417],[19297.8375,-5.007851],[19316.2376,-4.981171],[19334.7374,-6.377419],[19353.2371,5.207176],[19371.6377,3.439644],[19390.137,-27.1563],[19408.637,1.461945],[19427.0374,-13.11446],[19445.5371,-0.787338],[19464.0374,0.002907],[19482.537,-2.759567],[19500.9373,-17.85297],[19519.4371,-24.5386],[19537.937,-33.63401],[19556.3372,-28.71336],[19574.8372,-46.83086],[19593.3371,-8.572464],[19611.7374,-19.31319],[19630.2374,9.780319],[19648.7373,-42.32422],[19667.137,-39.03452],[19685.6373,-29.49692],[19704.137,-19.45464],[19722.5375,-39.24703],[19741.0377,13.50292],[19759.5374,-0.49437],[19777.9371,9.690567],[19796.4372,-0.001289],[19814.7709,-1.74015],[19833.2708,-10.92068],[19851.671,-0.843079],[19870.1711,-13.48436],[19888.6711,0.538773],[19907.0707,0.000755],[19925.5716,0.000183],[19944.0709,-12.21533],[19962.4708,-16.04288],[19980.971,-6.973824],[19999.4708,-0.928818],[20017.8707,-21.78833],[20036.3708,4.853546],[20054.8712,-0.599892],[20073.2707,-0.536682],[20091.7707,-17.95016],[20110.2707,-1.285133],[20128.6712,-0.196404],[20147.1708,-5.921936],[20165.6713,-0.421875],[20184.171,-0.001671],[20202.5712,-1.493416],[20221.0708,-0.049652],[20239.5713,0.514488],[20257.9714,-0.001282],[20276.4708,-0.001503],[20294.9713,0.000435],[20313.3708,-0.05407],[20331.8708,-0.000954],[20350.3708,-0.002281],[20368.7712,-0.002319],[20387.2713,-0.000397],[20405.7714,-10.32193],[20424.1709,-2.045448],[20442.6707,-5.400513],[20461.1707,4.60968],[20479.5716,3.738647],[20498.0711,2.35199],[20516.5711,0.02787],[20535.0712,-5.114983],[20553.4709,-2.911316],[20571.9708,-33.2143],[20590.4712,-6.670326],[20608.8717,-3.978271],[20627.3711,-17.239],[20645.8707,-11.69702],[20664.2714,-36.48196],[20682.7712,2.420456],[20701.2713,-2.432587],[20719.6709,-4.616089],[20738.1708,0.887917],[20756.6712,12.94111],[20775.071,13.25787],[20793.5711,0.002274],[20812.0709,-0.00264],[20830.4707,-8.896873],[20848.9709,-6.848694],[20867.4709,-17.63004],[20885.8712,4.972961],[20904.3712,-9.808311],[20922.8711,0.575783],[20941.3707,-1.874428],[20959.7707,-38.82087],[20978.2707,-25.20465],[20996.7711,-13.01638],[21015.1709,-12.96481],[21033.6707,-11.02804],[21052.1708,0.214447],[21070.5708,-8.90876],[21089.0711,-4.572968],[21107.5711,-9.706947],[21125.9708,-33.10645],[21144.4709,-15.40377],[21162.971,6.006126],[21181.3707,13.96526],[21199.8709,2.383446],[21218.3707,-26.85817],[21236.7707,0.272141],[21255.2711,0.005455],[21273.7708,0.000595],[21292.2712,-19.82009],[21310.6712,-13.90005],[21329.1707,10.03585],[21347.6707,-29.51979],[21366.071,-53.33289],[21384.5711,-7.503822],[21403.0709,2.208679],[21421.4709,-45.3628],[21439.9709,-8.876297],[21458.4708,-40.11393],[21476.8712,-24.62059],[21495.371,-27.44858],[21513.8708,-27.67686],[21532.2713,18.26349],[21550.7711,0.770966],[21569.271,8.031845],[21587.6712,0.754715],[21646.5062,0.0],[21831.5064,0.0],[22016.5061,0.0],[22200.5066,0.0],[22385.5065,0.0],[22570.5062,0.0],[22754.5064,0.0],[22939.5063,0.0],[23124.5065,0.0],[23308.506,0.0],[23493.5062,0.0],[23678.5062,0.0],[23862.5061,0.0],[24047.5062,0.0],[24232.5062,0.0],[24416.5062,0.0],[24601.5065,0.0],[24786.5065,0.0],[24970.5068,0.0],[25155.5061,0.0],[25340.5066,0.0],[25525.5067,0.0],[25709.5064,0.0],[25894.5064,0.0],[26079.5063,0.0],[26263.5061,0.0],[26448.5062,0.0],[26633.5066,0.0],[26817.5064,0.0],[27001.5068,0.0]],"DV_UDDS":[[0.0,-0.477722],[20.0005,-0.959526],[39.9001,-1.002625],[59.9001,-18.84681],[79.8998,-2.34758],[99.8,-11.58971],[119.8003,14.19357],[139.7997,-0.807999],[159.7998,-0.807152],[179.6998,-8.03083],[199.6999,-39.16621],[219.6997,-25.69173],[239.6001,-24.7387],[259.6003,-18.28484],[279.6,-26.31718],[299.4997,-7.475151],[319.4998,8.986649],[339.5002,-0.802879],[359.5007,-23.44815],[379.3997,-11.28124],[399.4003,-0.828125],[419.3998,2.495361],[439.3,-0.812347],[459.2999,-26.14751],[479.2998,-7.146759],[499.1999,22.14803],[519.1997,-14.51044],[539.2001,0.308853],[559.2,-0.825134],[579.0997,-5.314461],[599.1,-4.813744],[619.1007,7.000633],[638.9999,-0.826462],[658.9997,-16.0442],[678.9999,1.996346],[698.9003,-12.68251],[718.9,18.41225],[738.9001,-21.7782],[758.9002,10.87431],[778.8001,-25.81475],[798.8,-5.506538],[818.7998,-2.001968],[838.7001,12.7505],[858.7,-7.902977],[878.6997,-11.40481],[898.6,-1.266357],[918.6003,-3.350822],[938.6002,-7.795944],[958.6003,-0.821442],[978.5002,-0.635735],[998.5002,-3.106651],[1018.5005,19.64853],[1038.4001,-0.828796],[1058.4,-22.14731],[1078.4001,8.368652],[1098.3,0.937134],[1118.3001,-10.72338],[1138.2998,-2.371742],[1158.2998,-0.822876],[1178.1997,0.907272],[1198.2,-1.655411],[1218.1999,-1.301941],[1238.0997,12.78598],[1258.0998,-2.193314],[1278.0999,-10.39074],[1298.0002,-12.31037],[1317.9997,-0.828919],[1338.0004,-1.466919],[1357.9998,4.19117],[1377.8997,-0.824921],[1397.8998,-8.597221],[1417.8998,-6.124695],[1437.8,-4.116379],[1457.8,-10.38657],[1477.8006,-8.930679],[1497.6999,-0.804298],[1517.7,-0.807106],[1537.7,-24.03432],[1557.7001,-9.723625],[1577.5997,-9.33532],[1597.6,-30.09166],[1617.6002,-17.29158],[1637.5002,-7.168465],[1657.4997,10.71178],[1677.5003,13.33497],[1697.4002,12.45082],[1717.4001,-0.002708],[1737.4002,-0.000427],[1757.3997,-0.002289],[1777.2998,6.1e-05],[1797.3007,-0.000763],[1817.134,-0.828163],[1837.034,2.063972],[1857.0341,-21.21489],[1877.0339,-7.579453],[1896.9344,0.97966],[1916.9346,18.17206],[1936.934,-0.82534],[1956.8341,-0.826683],[1976.8338,-7.192848],[1996.834,-35.22139],[2016.8339,-26.57518],[2036.7342,-26.84242],[2056.7339,-20.61989],[2076.7338,-30.50449],[2096.6342,-7.286209],[2116.6342,2.109039],[2136.6341,-0.827682],[2156.5338,-22.20821],[2176.5339,-7.422539],[2196.534,4.209145],[2216.534,-3.843765],[2236.4341,-0.81601],[2256.4339,-25.53183],[2276.4341,-6.15564],[2296.334,24.43689],[2316.3341,-7.439346],[2336.3343,-11.08394],[2356.2342,-0.828072],[2376.234,-2.861732],[2396.2342,-11.87576],[2416.2339,20.1502],[2436.1343,-0.825523],[2456.1342,-17.41962],[2476.1341,12.56995],[2496.0344,-3.322113],[2516.0342,3.013123],[2536.0338,-19.40736],[2555.9343,17.86243],[2575.9341,-16.72793],[2595.934,-4.825127],[2615.934,-1.71611],[2635.834,7.97998],[2655.8342,-10.04572],[2675.8345,-11.60092],[2695.7341,-5.866005],[2715.7339,8.538544],[2735.7347,-1.452011],[2755.6339,5.947403],[2775.634,-9.209267],[2795.6343,-4.12854],[2815.6343,2.95063],[2835.5338,-0.803627],[2855.534,-11.01998],[2875.5343,6.282181],[2895.4342,2.102127],[2915.4341,-4.840088],[2935.4341,-3.704849],[2955.3342,-0.826874],[2975.3341,-29.8489],[2995.3341,-0.802216],[3015.3344,-11.17085],[3035.2341,13.6073],[3055.2342,-0.894211],[3075.2339,-10.19567],[3095.1343,-6.371544],[3115.1345,-0.826325],[3135.1339,-0.802505],[3155.0339,2.149315],[3175.0344,-0.805077],[3195.0339,-19.08305],[3215.034,-17.32731],[3234.9339,-1.207916],[3254.9338,-18.27096],[3274.934,0.032356],[3294.8338,2.810951],[3314.8338,-0.825218],[3334.8342,-6.154175],[3354.7342,21.98659],[3374.7341,-31.87529],[3394.7345,-41.0982],[3414.7343,-18.49733],[3434.6339,-3.813248],[3454.6339,-0.512619],[3474.6343,11.52673],[3494.5342,5.773964],[3514.5342,-0.002808],[3534.5338,-3.8e-05],[3554.4343,-0.002426],[3574.4341,0.000626],[3594.4338,-0.003204],[3614.2675,-0.823021],[3634.1675,1.781395],[3654.1677,8.270134],[3674.1673,-2.933228],[3694.0677,-5.442162],[3714.0674,-6.242805],[3734.0672,-0.828018],[3753.9674,-0.806404],[3773.9672,-1.394539],[3793.967,-47.96612],[3813.8673,-14.01451],[3833.8673,-23.2298],[3853.8671,-7.204727],[3873.867,-24.06637],[3893.7672,-10.78258],[3913.7675,15.69917],[3933.767,-0.389175],[3953.6671,-29.64549],[3973.6674,-7.827599],[3993.6675,14.1778],[4013.5674,-27.1128],[4033.5672,-0.804436],[4053.567,-34.26151],[4073.5674,-4.027824],[4093.4671,14.4126],[4113.4671,-4.979446],[4133.4673,-4.22702],[4153.367,-0.408112],[4173.3674,-16.20676],[4193.3673,-7.71875],[4213.2672,31.02441],[4233.267,-0.805824],[4253.2673,-17.62096],[4273.2675,17.00956],[4293.1675,-0.827271],[4313.1673,-5.795319],[4333.1674,-15.37023],[4353.0672,7.358719],[4373.067,-14.57948],[4393.0673,-1.33802],[4412.9671,-5.647659],[4432.9673,2.046051],[4452.9679,-5.797173],[4472.9672,-9.037827],[4492.8673,-8.943138],[4512.867,-2.982491],[4532.8672,-3.897667],[4552.7671,18.98777],[4572.7673,-25.34995],[4592.767,-10.15301],[4612.6673,0.132194],[4632.6671,-0.813744],[4652.6674,-0.944717],[4672.6671,1.280594],[4692.5674,-1.122345],[4712.5671,-20.06046],[4732.567,-6.498802],[4752.4674,3.184334],[4772.4673,-18.6246],[4792.4679,-0.803833],[4812.3674,-16.42319],[4832.3676,-5.870964],[4852.3672,-1.004486],[4872.3671,-26.12374],[4892.2671,-7.582619],[4912.267,5.293381],[4932.2673,-0.826416],[4952.1674,0.19307],[4972.1671,-0.826462],[4992.167,-5.971535],[5012.0671,-4.64579],[5032.0674,-8.931145],[5052.0675,-11.27332],[5072.0677,-10.79439],[5091.9672,16.31633],[5111.9674,-0.825676],[5131.9672,-0.822037],[5151.8672,-5.777405],[5171.8672,-46.29786],[5191.867,-28.37402],[5211.7673,-17.14],[5231.7675,-8.6959],[5251.7679,-23.10096],[5271.7674,-1.122536],[5291.6675,26.42959],[5311.6681,-0.003197],[5331.6674,-0.002975],[5351.567,0.000923],[5371.5675,0.001251],[5391.5675,-0.000755],[5411.3014,-0.806541],[5431.3016,-12.55215],[5451.3016,4.625725],[5471.3014,-7.575974],[5491.2014,-4.245483],[5511.2017,-14.69709],[5531.2017,-0.828903],[5551.1012,-0.827271],[5571.1011,-29.96678],[5591.1013,-25.1536],[5611.0011,-11.56957],[5631.0018,-12.79017],[5651.0013,-2.002731],[5670.9014,-12.17958],[5690.9015,-8.399696],[5710.9014,21.35944],[5730.9014,8.799438],[5750.8018,-18.29459],[5770.8014,-15.46938],[5790.8017,22.32889],[5810.7014,-28.55713],[5830.7011,-0.632309],[5850.7014,-15.51878],[5870.6017,-11.97435],[5890.6017,-3.685654],[5910.6015,-0.900818],[5930.6016,-6.478783],[5950.5015,11.6967],[5970.5012,-8.09742],[5990.5016,-2.404144],[6010.4013,-13.10392],[6030.4015,-0.807274],[6050.4015,-14.23691],[6070.3014,15.58447],[6090.3015,-0.827652],[6110.3013,-16.54454],[6130.3016,-6.752205],[6150.2014,-2.713295],[6170.2012,-17.83827],[6190.2017,-4.908661],[6210.1013,-9.162628],[6230.1017,-4.25753],[6250.1017,-16.92457],[6270.0012,-8.362061],[6290.0014,-5.019951],[6310.0016,-2.118858],[6330.0017,-4.276772],[6349.9012,14.52979],[6369.9016,-14.43557],[6389.9015,-0.340576],[6409.8015,3.699036],[6429.8011,-0.815659],[6449.8012,-0.829925],[6469.7014,-12.10133],[6489.7013,-1.018066],[6509.7011,-10.436],[6529.7014,-8.593117],[6549.6016,13.82671],[6569.6012,-2.573402],[6589.6014,-0.805008],[6609.5014,-6.735985],[6629.5012,4.268555],[6649.5014,-0.827553],[6669.4012,-11.29887],[6689.4015,-7.55204],[6709.4012,18.59326],[6729.4016,-0.825005],[6749.3011,-11.98459],[6769.3012,-0.825523],[6789.3013,-0.804802],[6809.2011,15.75864],[6829.2011,-22.76735],[6849.2018,-5.578087],[6869.1013,-8.766708],[6889.1019,28.63077],[6909.1015,-0.802605],[6929.1015,-0.827743],[6949.0013,-7.031548],[6969.0017,-39.70165],[6989.0012,-27.12421],[7008.9011,-26.59571],[7028.9015,-20.62506],[7048.9011,-36.93491],[7068.8011,-13.31137],[7088.8012,2.993439],[7108.8016,-0.801971],[7128.8013,-0.000839],[7148.7011,-0.002449],[7168.7017,-1.5e-05],[7188.7014,0.000694],[7208.4356,-0.825989],[7228.4355,-8.23127],[7248.4354,-6.059021],[7268.3356,-4.184135],[7288.3356,-10.18668],[7308.3354,-8.640167],[7328.3353,-0.826035],[7348.2352,-0.802452],[7368.2362,-24.08094],[7388.2353,-3.584198],[7408.1354,-9.148323],[7428.1357,-29.40966],[7448.1364,-17.082],[7468.0359,-6.999229],[7488.0356,10.50495],[7508.0353,13.13181],[7527.9352,10.68885],[7547.9358,-2.247223],[7567.9352,-8.046364],[7587.9356,28.10955],[7607.8352,-26.51582],[7627.8353,8.871498],[7647.8357,-1.464447],[7667.7355,-8.438232],[7687.7356,-5.878517],[7707.7355,-0.815086],[7727.6355,-14.09499],[7747.6358,24.33807],[7767.6357,-0.802033],[7787.6352,-2.094383],[7807.5353,-12.06709],[7827.5354,-0.828568],[7847.5356,-4.239204],[7867.4354,-5.1689],[7887.4354,-0.828507],[7907.4358,-15.23924],[7927.3352,0.126297],[7947.3352,-7.419411],[7967.3352,-2.013527],[7987.3356,-2.390129],[8007.2354,-15.00856],[8027.2354,-5.489243],[8047.2353,-10.65717],[8067.1359,7.735634],[8087.1355,-1.188278],[8107.1358,-3.510979],[8127.0356,-7.12561],[8147.0355,-4.032242],[8167.0354,-15.9613],[8187.0355,3.938202],[8206.9358,-5.773804],[8226.9358,-0.827347],[8246.9355,-0.816681],[8266.8357,-14.32292],[8286.8357,0.626663],[8306.8356,-14.53739],[8326.7355,-8.670792],[8346.7354,14.16111],[8366.7353,-0.809914],[8386.7353,2.450745],[8406.6355,-2.013733],[8426.6355,-2.627647],[8446.6353,-0.827805],[8466.5354,2.594437],[8486.5357,-3.88929],[8506.5353,31.00365],[8526.4355,-0.825188],[8546.4356,-15.60983],[8566.4356,5.123322],[8586.4354,-0.827538],[8606.3355,2.094498],[8626.3358,-17.28083],[8646.3352,-2.298836],[8666.2357,-1.930954],[8686.2357,29.0634],[8706.2356,-0.806641],[8726.1352,-0.813316],[8746.1355,2.106705],[8766.1353,-58.91685],[8786.1363,-22.76141],[8806.0358,-27.15466],[8826.0356,-10.37878],[8846.0356,-29.78128],[8865.9352,-10.32151],[8885.9357,9.332329],[8905.9355,-0.816376],[8925.8357,-0.003616],[8945.8357,0.001457],[8965.8358,0.001976],[8985.8357,-0.000237],[9005.5695,-0.80349],[9025.5696,-18.71702],[9045.57,-16.93348],[9065.4697,-1.171646],[9085.4695,-18.10233],[9105.47,0.096466],[9125.3699,3.073227],[9145.3697,-0.829651],[9165.3696,-5.921196],[9185.3701,19.15085],[9205.2695,-31.38121],[9225.2697,-37.47447],[9245.2698,-18.23407],[9265.1699,-3.727623],[9285.17,0.333344],[9305.1698,11.51102],[9325.0699,5.809021],[9345.0695,-0.826965],[9365.0696,-20.59175],[9384.9695,7.529999],[9404.9699,-8.173981],[9424.9705,21.72833],[9444.9695,-0.828232],[9464.8697,-14.85275],[9484.8698,-9.763908],[9504.8703,2.801422],[9524.7698,-13.57999],[9544.7695,2.941788],[9564.7696,-0.822662],[9584.6702,-1.195938],[9604.6703,-4.138931],[9624.6697,-0.828285],[9644.67,-0.826828],[9664.5696,-5.123192],[9684.5696,-0.827606],[9704.5695,-2.893059],[9724.4696,5.73951],[9744.4698,-10.42278],[9764.4696,-0.052086],[9784.3698,-9.819618],[9804.3699,-22.701],[9824.3696,-0.539192],[9844.3695,-10.50874],[9864.2706,4.225594],[9884.2699,0.376526],[9904.2696,-4.399376],[9924.1703,-7.423264],[9944.1698,-5.838715],[9964.1697,-20.58088],[9984.0697,0.271538],[10004.0697,-8.153603],[10024.0696,-0.459236],[10044.0705,-0.814972],[10063.9701,-16.16171],[10083.9695,3.764816],[10103.9703,-1.84137],[10123.8697,-3.024048],[10143.8702,9.086075],[10163.8701,-0.809662],[10183.7695,16.31158],[10203.7698,-9.455833],[10223.7698,-3.515472],[10243.7695,0.53376],[10263.6704,-9.244492],[10283.6699,-1.893898],[10303.6701,-4.25367],[10323.5699,-0.828545],[10343.5699,-15.19835],[10363.5702,11.46599],[10383.4697,-0.826393],[10403.4697,-0.631142],[10423.4697,14.68906],[10443.4697,-8.350067],[10463.3696,-3.926445],[10483.37,-11.67715],[10503.3701,-0.820221],[10523.2698,-0.82531],[10543.2699,-16.96058],[10563.2701,-39.17588],[10583.1696,-12.41875],[10603.1698,-19.03373],[10623.1697,-3.16906],[10643.1699,-21.22481],[10663.0702,-3.649574],[10683.0697,19.19743],[10703.0697,2.786278],[10722.9696,0.001053],[10742.9696,0.001778],[10762.9705,-2.3e-05],[10782.8697,-0.001205],[10802.7042,-0.826614],[10822.7042,-5.668167],[10842.7041,-4.666992],[10862.6037,-8.770988],[10882.6037,-11.01997],[10902.604,-10.58601],[10922.5036,12.81512],[10942.504,-0.806122],[10962.5039,-0.82766],[10982.4037,-5.821274],[11002.4037,-47.70938],[11022.4036,-27.84973],[11042.404,-16.38328],[11062.3041,-8.489899],[11082.304,-21.61432],[11102.3037,-1.154449],[11122.204,27.42148],[11142.204,-0.804153],[11162.2044,-17.65035],[11182.104,-5.614433],[11202.104,-0.828293],[11222.1037,30.40401],[11242.004,-0.821304],[11262.0038,-23.68414],[11282.0037,-5.424103],[11302.0042,14.61472],[11321.9041,-17.42027],[11341.9037,-1.169807],[11361.904,-0.822266],[11381.804,-1.629646],[11401.8038,-7.941109],[11421.8041,-0.258072],[11441.7039,-0.829285],[11461.704,-9.052261],[11481.7037,-0.34864],[11501.7041,-13.00349],[11521.6039,17.55585],[11541.6039,-17.83819],[11561.604,11.40616],[11581.5038,-16.33071],[11601.5037,-11.0133],[11621.5037,-3.026497],[11641.4037,1.932526],[11661.404,-6.720795],[11681.4044,-4.363823],[11701.4037,0.031372],[11721.3039,-13.42182],[11741.3037,-2.699112],[11761.3039,-3.50798],[11781.2043,-1.136574],[11801.2038,-12.09435],[11821.2037,11.69827],[11841.104,-0.817207],[11861.1042,-18.80726],[11881.1039,18.35223],[11901.1039,-0.462822],[11921.0036,-12.20247],[11941.004,0.513802],[11961.0039,-0.808556],[11980.904,18.74119],[12000.9039,-7.867325],[12020.9037,-4.316315],[12040.804,5.465202],[12060.8037,-3.359703],[12080.8041,-5.564102],[12100.8037,-13.91938],[12120.7044,-0.829491],[12140.704,-9.835556],[12160.7039,5.273979],[12180.6036,-0.825714],[12200.6041,-16.06237],[12220.604,-2.22435],[12240.5036,-3.442802],[12260.5036,-8.474648],[12280.5042,-13.41053],[12300.5041,-0.802666],[12320.404,-0.803963],[12340.4036,-32.06807],[12360.4043,-14.39584],[12380.3037,-9.61895],[12400.304,-19.50998],[12420.3038,-10.36503],[12440.2041,-10.35562],[12460.2041,-13.12424],[12480.2041,17.43136],[12500.2036,10.21041],[12520.1041,0.002693],[12540.104,-0.002953],[12560.1041,-0.001694],[12580.0038,-0.003387],[12600.004,-0.001266],[12619.8372,-0.826027],[12639.7373,9.263351],[12659.7376,-22.30428],[12679.737,-5.045448],[12699.7372,-9.748451],[12719.6371,15.13373],[12739.6375,-0.825913],[12759.6374,-0.832993],[12779.5372,-6.938293],[12799.5374,-39.20705],[12819.5375,-26.72212],[12839.4375,-26.24319],[12859.4376,-20.53621],[12879.4375,-36.87916],[12899.3372,-13.12453],[12919.3376,2.964844],[12939.3375,-0.814522],[12959.3376,-27.93222],[12979.2371,-9.647789],[12999.2372,-0.536644],[13019.2373,0.494118],[13039.1372,-0.803711],[13059.137,-40.66302],[13079.1373,-7.146111],[13099.0374,24.04874],[13119.0373,-9.26622],[13139.0378,-5.612175],[13159.0374,-0.826103],[13178.9373,-5.321289],[13198.9375,-7.736351],[13218.9377,11.74756],[13238.837,-0.828072],[13258.8374,-18.00317],[13278.8376,5.577599],[13298.7374,-9.609917],[13318.7372,6.452728],[13338.7375,-22.88597],[13358.7372,10.33259],[13378.6376,-24.36255],[13398.6376,-4.820816],[13418.6375,1.485153],[13438.5377,14.62279],[13458.5378,-12.23739],[13478.5373,-13.23318],[13498.4374,-3.580544],[13518.4376,1.401001],[13538.4372,-4.398537],[13558.4374,-0.613632],[13578.3373,-5.440659],[13598.3378,-2.5951],[13618.3376,20.61399],[13638.2375,-0.81192],[13658.2374,-22.5778],[13678.2377,14.39921],[13698.1371,1.894409],[13718.137,-7.242546],[13738.1372,-3.58004],[13758.1376,-0.827248],[13778.0376,-7.828674],[13798.0371,-0.920944],[13818.0376,-4.325081],[13837.9372,13.04038],[13857.9373,-1.24247],[13877.9383,-11.90237],[13897.8373,-7.755379],[13917.8373,-0.804123],[13937.8375,-0.805428],[13957.837,1.061203],[13977.7373,-0.808243],[13997.7371,-7.882576],[14017.737,-23.10005],[14037.6377,-5.795067],[14057.6376,-12.04107],[14077.637,-6.377998],[14097.5371,-0.666038],[14117.5371,-0.804634],[14137.5371,-17.23987],[14157.5371,5.628014],[14177.437,-12.29774],[14197.4374,-37.45372],[14217.4372,-18.47576],[14237.3374,-14.11956],[14257.3373,7.442207],[14277.337,13.64581],[14297.2376,7.153862],[14317.2371,-0.001694],[14337.2371,-0.0009],[14357.2373,-0.001015],[14377.1376,-0.003868],[14397.1376,0.000168],[14416.9718,-0.827316],[14436.8715,2.036316],[14456.8713,-14.40838],[14476.8715,-5.71489],[14496.7718,-1.914604],[14516.7716,20.75459],[14536.7714,-0.80825],[14556.7719,-0.821068],[14576.6717,2.299934],[14596.6716,-58.0481],[14616.6713,-22.76311],[14636.5718,-26.94557],[14656.5716,-10.26795],[14676.5718,-29.45322],[14696.4714,-10.1212],[14716.4716,9.399696],[14736.4715,-0.82975],[14756.3715,-20.73629],[14776.3714,-7.423317],[14796.3718,9.129143],[14816.372,-8.034782],[14836.2718,-0.825989],[14856.2718,-39.47724],[14876.2716,-4.690262],[14896.1713,21.83586],[14916.1713,-7.265549],[14936.1717,-5.746971],[14956.0717,-0.80693],[14976.0716,-11.29597],[14996.0716,-10.49303],[15016.0716,24.51761],[15035.9715,-0.82959],[15055.9713,-20.32076],[15075.9715,12.98324],[15095.8716,-2.306572],[15115.8717,-8.578957],[15135.8714,-18.93857],[15155.7718,16.69081],[15175.7718,-14.39483],[15195.7718,-4.707649],[15215.7717,0.042564],[15235.6713,3.07737],[15255.6718,-7.462891],[15275.6715,-13.52508],[15295.5717,-4.918686],[15315.5713,5.547119],[15335.5716,-1.538597],[15355.4716,10.71254],[15375.4716,-14.31929],[15395.4714,-2.098038],[15415.4715,1.136192],[15435.3714,-0.803764],[15455.3718,-5.187248],[15475.3716,-0.692841],[15495.2715,0.597687],[15515.2716,-8.048965],[15535.2713,-4.505577],[15555.1717,-0.773735],[15575.1714,-29.56411],[15595.1717,-0.822594],[15615.1719,-15.09919],[15635.0715,1.886612],[15655.0716,-0.910103],[15675.0713,-15.07685],[15694.9715,-8.185806],[15714.9717,-0.565277],[15734.9713,-0.802917],[15754.8722,1.141083],[15774.8716,-0.821869],[15794.8717,-13.90525],[15814.8715,-9.382484],[15834.7717,-1.167984],[15854.7715,-18.07983],[15874.7717,-6.192802],[15894.6716,7.873833],[15914.6713,-0.803215],[15934.6716,-2.027],[15954.5713,15.58168],[15974.572,-33.66037],[15994.5714,-30.33084],[16014.5718,-17.45017],[16034.4718,-4.916885],[16054.4715,-9.002693],[16074.4718,9.486206],[16094.3716,8.941399],[16114.3715,0.000168],[16134.3717,0.001274],[16154.2716,-0.003685],[16174.2718,-0.0019],[16194.2713,0.001152],[16214.1058,-0.824509],[16234.0058,-0.575012],[16254.0063,10.41071],[16274.0058,-8.128609],[16293.9057,-3.856483],[16313.9063,-11.47685],[16333.9059,-0.827873],[16353.8062,-0.803688],[16373.806,-17.7847],[16393.806,-38.13677],[16413.8059,-12.26802],[16433.7059,-18.82301],[16453.7059,-3.080719],[16473.7058,-20.9911],[16493.6059,-0.586578],[16513.6062,18.84216],[16533.6062,2.658234],[16553.5058,-27.09483],[16573.5062,-14.63903],[16593.5058,17.73641],[16613.4062,-30.46628],[16633.4061,-0.804703],[16653.4061,-27.01207],[16673.4061,-3.271873],[16693.3062,5.809669],[16713.3058,-3.086746],[16733.3063,-4.240723],[16753.2059,3.213509],[16773.2068,-18.02164],[16793.2057,-5.172882],[16813.1057,7.099037],[16833.1064,-0.824524],[16853.106,-12.24271],[16873.1061,20.6445],[16893.0065,-0.807198],[16913.0058,-0.658707],[16933.0058,-16.27138],[16952.9057,2.642624],[16972.9061,-21.11226],[16992.9061,0.198257],[17012.806,-4.875511],[17032.8062,-0.963631],[17052.8058,-7.662483],[17072.8061,-8.382462],[17092.7059,-10.55075],[17112.7063,-6.170212],[17132.7058,-2.324181],[17152.6058,20.2839],[17172.6057,-22.72313],[17192.606,-7.412827],[17212.5063,0.755188],[17232.506,-0.828865],[17252.5057,-0.825005],[17272.5057,-2.87571],[17292.4062,-2.170715],[17312.4062,-19.14123],[17332.4057,-7.798676],[17352.3063,8.295784],[17372.3066,-12.02967],[17392.3062,-0.805115],[17412.2062,-14.75883],[17432.2058,-4.044678],[17452.2059,-0.84359],[17472.2058,-24.8586],[17492.1062,-7.775414],[17512.106,10.3329],[17532.1063,-0.804878],[17552.0057,-6.734268],[17572.0058,-0.827377],[17592.0058,-1.998734],[17611.9062,-3.101097],[17631.906,-13.70476],[17651.9062,-8.106415],[17671.9057,-12.44992],[17691.8058,21.05824],[17711.8058,-0.827934],[17731.806,-0.811851],[17751.706,-17.77065],[17771.706,-44.89899],[17791.7061,-28.01216],[17811.6058,-22.14072],[17831.6063,-15.05743],[17851.6058,-25.63002],[17871.6061,-3.195129],[17891.5057,16.7487],[17911.5062,-0.002663],[17931.506,-0.001648],[17951.4057,-0.002083],[17971.4061,0.000229],[17991.4061,-0.000755],[18011.1402,-0.826477],[18031.1401,-15.74476],[18051.1404,-2.150002],[18071.1407,-3.430885],[18091.0404,-8.329025],[18111.0404,-13.12928],[18131.0401,-0.825851],[18150.9402,-0.827324],[18170.9402,-31.71513],[18190.94,-14.39112],[18210.841,-9.434631],[18230.8406,-19.22765],[18250.8401,-10.1726],[18270.84,-10.12018],[18290.7402,-13.20473],[18310.7403,17.9762],[18330.7406,9.934456],[18350.6401,-11.18298],[18370.64,-6.061218],[18390.64,26.443],[18410.54,-37.18511],[18430.5403,-0.150421],[18450.5403,-8.991508],[18470.44,-4.748436],[18490.4403,-4.730499],[18510.4407,-0.826248],[18530.4402,-10.09119],[18550.3401,16.20754],[18570.3403,-2.878143],[18590.3402,-0.949173],[18610.24,-18.99624],[18630.2401,-0.825089],[18650.2406,-12.33517],[18670.1401,1.678368],[18690.1403,-0.82885],[18710.1405,-15.585],[18730.1404,-2.324707],[18750.0405,-2.323395],[18770.0404,-11.2516],[18790.0403,-3.287346],[18809.94,-13.56973],[18829.9405,-2.630386],[18849.9402,-14.5597],[18869.8403,-4.181297],[18889.8403,1.444031],[18909.8405,-1.172546],[18929.8405,-5.998421],[18949.7401,9.053833],[18969.74,-15.12141],[18989.7404,7.608406],[19009.6403,2.147934],[19029.6408,-0.816986],[19049.6404,-0.812759],[19069.5401,-11.58434],[19089.5401,-0.068726],[19109.5405,-12.33241],[19129.54,-8.253113],[19149.4403,10.81332],[19169.4404,-0.961769],[19189.4407,-0.801758],[19209.3403,-3.332352],[19229.3405,9.172958],[19249.3401,-0.810928],[19269.2403,-7.730499],[19289.2406,-7.296799],[19309.2402,23.31439],[19329.2401,-0.827293],[19349.1405,-12.87867],[19369.1405,-0.158989],[19389.1401,-0.807091],[19409.0401,14.57104],[19429.04,-22.92338],[19449.04,-10.31049],[19468.9404,1.089935],[19488.9402,32.90691],[19508.9404,-0.812775],[19528.9403,-0.828079],[19548.8401,-8.356468],[19568.84,-41.99546],[19588.8403,-28.35735],[19608.7403,-27.07145],[19628.7406,-21.02166],[19648.7404,-36.12186],[19668.6403,-9.70343],[19688.6405,-0.931473],[19708.6405,-0.817658],[19728.6403,-0.001038],[19748.5403,-0.004486],[19768.5404,-0.003082],[19788.5406,0.000145],[19808.2736,-0.828285],[19828.2741,-9.119942],[19848.2741,-22.65695],[19868.1736,-5.695267],[19888.174,-11.78003],[19908.1738,-5.937279],[19928.1741,-0.728294],[19948.0736,-0.811813],[19968.074,-17.0024],[19988.0742,7.021568],[20007.9742,-10.93475],[20027.9743,-36.40036],[20047.9741,-18.22964],[20067.8746,-13.93046],[20087.8741,7.596146],[20107.874,13.45879],[20127.8739,7.56601],[20147.7738,-0.896866],[20167.7741,-10.75109],[20187.7738,24.79241],[20207.6742,-19.70029],[20227.6738,13.79271],[20247.6736,-0.803276],[20267.5739,-7.987328],[20287.5736,-3.155006],[20307.574,-0.739548],[20327.474,-14.94019],[20347.4737,26.48734],[20367.4741,-0.826874],[20387.4739,-4.502686],[20407.3742,-4.99511],[20427.374,-0.829529],[20447.3741,-1.433548],[20467.2741,-6.461388],[20487.2742,-0.827019],[20507.2736,-16.30742],[20527.174,0.986237],[20547.1738,-10.11477],[20567.1737,-0.625549],[20587.1737,-4.534195],[20607.074,-12.38018],[20627.0742,-5.270966],[20647.0741,-10.14607],[20666.9737,6.580215],[20686.9739,-3.295914],[20706.9736,-2.881821],[20726.8737,-8.60936],[20746.8741,-10.83652],[20766.8738,-20.4073],[20786.874,0.269936],[20806.7737,-8.254326],[20826.7738,-0.827042],[20846.7742,-0.818138],[20866.6736,-14.91769],[20886.6737,0.888382],[20906.6737,-8.901711],[20926.5742,-5.615334],[20946.5736,13.70428],[20966.5736,-0.820229],[20986.5738,7.331841],[21006.4738,-0.120384],[21026.4742,-1.446754],[21046.4741,-0.765732],[21066.3742,1.193085],[21086.3739,-3.888115],[21106.3738,34.01669],[21126.2741,-0.826157],[21146.2738,-16.55545],[21166.274,9.116402],[21186.274,-0.827492],[21206.1736,2.406212],[21226.1738,1.075432],[21246.1737,-0.035149],[21266.0737,-8.616364],[21286.0736,-1.285271],[21306.0738,-0.80352],[21325.9744,-0.827965],[21345.9739,2.818748],[21365.9736,-56.74365],[21385.9742,-16.62972],[21405.8739,-26.44951],[21425.8736,-8.891945],[21445.8742,-27.09284],[21465.7741,-14.09999],[21485.7739,12.83312],[21505.7741,-0.697411],[21525.6739,0.004204],[21545.6738,-0.002045],[21565.6741,-0.001244],[21585.6737,0.003197],[21605.4073,-0.824341],[21625.408,-14.0598],[21645.4073,-8.906891],[21665.3069,-1.158646],[21685.3069,-17.77732],[21705.3073,-5.994705],[21725.207,7.840607],[21745.2069,-0.827828],[21765.2071,-1.868004],[21785.2071,13.59344],[21805.1078,-33.6338],[21825.1076,-29.96251],[21845.1072,-17.19054],[21865.0073,-4.844093],[21885.0068,-7.890839],[21905.0072,9.647186],[21924.9072,8.935455],[21944.9069,-0.82682],[21964.9073,-17.54608],[21984.9068,8.017982],[22004.8071,-3.059372],[22024.8073,26.32002],[22044.8069,-0.812813],[22064.707,-15.03304],[22084.7075,-9.35434],[22104.7073,7.576309],[22124.6069,-14.5648],[22144.6072,-3.658653],[22164.6073,-0.827217],[22184.5071,-0.763039],[22204.5068,-6.298378],[22224.5069,-0.82904],[22244.5074,-0.802948],[22264.4077,-5.870903],[22284.4073,-0.829491],[22304.4078,-7.690277],[22324.3073,10.52361],[22344.307,-12.97485],[22364.3069,3.717583],[22384.2075,-11.50906],[22404.2073,-25.88646],[22424.2072,4.435074],[22444.207,-10.78133],[22464.1071,-0.16864],[22484.1073,-1.471588],[22504.1074,-3.182541],[22524.0071,-10.4839],[22544.0079,-0.435577],[22564.0071,-13.71538],[22583.9069,-0.07209],[22603.9073,-10.07498],[22623.9071,2.96669],[22643.9068,-0.80542],[22663.8068,-19.19593],[22683.8071,12.80887],[22703.807,-1.026352],[22723.7073,-9.868622],[22743.7077,4.901711],[22763.7073,-0.822075],[22783.6072,21.1171],[22803.607,-14.40355],[22823.6074,-6.096947],[22843.6071,2.007271],[22863.5069,-6.429253],[22883.5069,1.756622],[22903.507,-6.754913],[22923.407,-0.830254],[22943.4073,-15.737],[22963.4068,6.258293],[22983.307,-0.825829],[23003.3075,-9.036461],[23023.3073,13.04996],[23043.3072,-10.1151],[23063.2073,-3.567085],[23083.2073,-14.4807],[23103.2072,-0.803307],[23123.1069,-0.824692],[23143.1072,-28.07037],[23163.1072,-28.92666],[23183.0068,-12.43128],[23203.0069,-14.10323],[23223.0071,-0.195984],[23243.0076,-18.595],[23262.9068,-3.351242],[23282.9074,20.32558],[23302.9068,7.644279],[23322.8074,-0.003494],[23342.807,-0.001457],[23362.8071,-0.001701],[23382.7071,-0.002228],[23410.6419,0.0],[23610.642,0.0],[23810.6422,0.0],[24009.6419,0.0],[24209.6424,0.0],[24409.6422,0.0],[24608.6421,0.0],[24808.6422,0.0],[25008.642,0.0],[25207.6423,0.0],[25407.6423,0.0],[25607.642,0.0],[25807.6419,0.0],[26006.6419,0.0],[26206.6421,0.0],[26406.6421,0.0],[26605.6423,0.0],[26805.642,0.0],[27005.6422,0.0],[27204.6425,0.0],[27404.6421,0.0],[27604.6423,0.0],[27804.6421,0.0],[28003.6421,0.0],[28203.6424,0.0],[28403.6425,0.0],[28602.6423,0.0],[28801.6428,0.0]],"DV_US06":[[0.0,-0.218758],[9.9,-7.454514],[19.9,-22.68775],[29.8003,-12.10175],[39.8003,3.599663],[49.7002,-5.947189],[59.7004,-39.24007],[69.5999,-6.177727],[79.6006,-6.145744],[89.5003,-46.09116],[99.5004,13.94864],[109.3999,12.87386],[119.3005,15.23349],[129.3007,-0.389236],[139.2001,-36.67398],[149.2003,-23.37608],[159.1002,-26.99706],[169.1002,-5.545425],[179.0,-5.636177],[188.9999,-25.79208],[198.9002,-3.460625],[208.8002,-16.88595],[218.8005,-6.931274],[228.7003,-15.50383],[238.6999,1.375725],[248.6002,-13.61972],[258.6003,-8.776001],[268.5001,-14.04144],[278.4999,-13.20109],[288.4004,-24.54884],[298.4001,-45.67594],[308.3,-3.552673],[318.2,-42.59234],[328.2005,-44.50522],[338.1001,-13.05395],[348.1012,-4.366753],[358.0004,-13.08875],[368.0002,-28.04633],[377.9,-28.40189],[387.8999,-6.336777],[397.7999,-15.3775],[407.7002,-30.98826],[417.7008,-1.423523],[427.6005,-5.375793],[437.6005,-9.697968],[447.5002,-3.870918],[457.5,-15.67326],[467.4002,-12.49978],[477.4004,10.70895],[487.3001,15.45059],[497.3002,-0.44696],[507.2005,-17.66888],[517.0999,-18.31781],[527.1,9.111954],[536.9999,-16.83247],[547.0,-10.21964],[556.9,14.59019],[566.9004,-0.447319],[576.8,-53.33709],[586.8004,26.81518],[596.7002,-0.449234],[606.5343,-0.456932],[616.434,-32.5918],[626.334,12.60294],[636.334,8.241783],[646.2339,-0.428314],[656.2342,-28.61177],[666.1342,-29.13526],[676.1339,1.163536],[686.034,-41.18707],[696.0341,-19.59335],[705.9343,13.44044],[715.834,7.765106],[725.8345,1.652969],[735.734,-1.630585],[745.7341,-25.35812],[755.6344,-16.18087],[765.6345,5.807594],[775.5342,-9.210152],[785.5343,-12.43661],[795.4339,-20.78835],[805.4339,-23.81221],[815.3341,15.31326],[825.2341,-20.96759],[835.234,-22.3076],[845.1343,-14.02856],[855.1339,-13.71397],[865.0339,-4.342461],[875.0344,-12.19346],[884.934,-25.98241],[894.934,-24.50062],[904.834,-25.46332],[914.834,-20.1648],[924.7343,15.53731],[934.6342,-27.58656],[944.6345,22.12097],[954.5339,-24.99924],[964.5341,-20.33524],[974.4343,-19.03473],[984.434,-9.39743],[994.3339,-21.71394],[1004.3342,-12.20266],[1014.2342,-30.76651],[1024.1345,-29.58706],[1034.1347,-18.59229],[1044.0341,-17.73837],[1054.034,-19.08045],[1063.9342,-8.098015],[1073.9341,7.748146],[1083.8342,12.73632],[1093.8341,0.140457],[1103.7341,-18.40488],[1113.7339,11.35152],[1123.6341,17.10624],[1133.5348,-17.59809],[1143.5341,11.83512],[1153.4339,8.317268],[1163.4345,-0.450211],[1173.3339,-42.52472],[1183.3345,19.76417],[1193.2341,4.472404],[1203.0682,-0.428268],[1212.9679,-39.82129],[1222.8681,-15.45802],[1232.8679,9.355049],[1242.7682,-0.406952],[1252.7679,-22.22652],[1262.6677,-33.72526],[1272.6678,-2.715202],[1282.5678,-11.65382],[1292.5677,-49.82035],[1302.4676,7.909538],[1312.4677,13.4702],[1322.3678,13.03767],[1332.2677,-0.424721],[1342.2684,-56.94635],[1352.1677,-14.324],[1362.168,-16.86448],[1372.068,-13.05558],[1382.0677,3.927757],[1391.9676,-23.39449],[1401.9681,-9.359261],[1411.868,-25.52914],[1421.8676,-10.45145],[1431.768,-18.93888],[1441.6678,-12.78646],[1451.668,-15.03992],[1461.5677,-12.62141],[1471.5677,-6.812141],[1481.468,-15.04576],[1491.4676,-19.25605],[1501.3677,-11.82475],[1511.3676,-16.28739],[1521.2679,-58.98657],[1531.1677,-32.8264],[1541.1682,2.926163],[1551.0677,-13.72602],[1561.0677,-0.461136],[1570.9681,-21.65047],[1580.968,-22.16309],[1590.8676,-17.23505],[1600.868,-18.48254],[1610.7685,-15.02059],[1620.7683,-13.20509],[1630.6677,-15.70307],[1640.5678,-14.67406],[1650.5679,-12.19106],[1660.4682,-18.52602],[1670.4679,8.288689],[1680.3683,23.79218],[1690.3679,10.08026],[1700.2682,-0.448395],[1710.2684,8.811378],[1720.168,-25.05696],[1730.168,1.380531],[1740.0681,11.94298],[1749.9676,-25.3487],[1759.9679,2.867523],[1769.8677,-12.6367],[1779.8682,-27.45983],[1789.7677,23.58807],[1799.7679,-0.448418],[1809.5014,-2.00782],[1819.5014,-23.57541],[1829.4011,-5.73909],[1839.3012,6.944839],[1849.3011,-1.072166],[1859.2013,-46.77342],[1869.2012,-9.761421],[1879.101,-4.517578],[1889.1014,-44.2918],[1899.0014,16.49739],[1909.001,12.77803],[1918.9014,12.23153],[1928.9015,-0.305405],[1938.801,-27.395],[1948.7016,-21.61657],[1958.7012,-23.90269],[1968.6014,-5.434334],[1978.6015,-6.254196],[1988.5015,-29.95435],[1998.5016,-12.05405],[2008.401,-16.80663],[2018.4012,-16.37678],[2028.3013,-11.82742],[2038.2013,-13.8829],[2048.2015,-16.23014],[2058.1014,-12.73904],[2068.1013,-5.68544],[2078.0012,-16.72974],[2088.0014,-26.66826],[2097.9014,-35.28548],[2107.9011,-6.400169],[2117.801,-34.8967],[2127.801,-43.68232],[2137.7015,-18.48263],[2147.6012,-14.43124],[2157.6011,-7.848083],[2167.5013,-21.48043],[2177.5016,-18.47112],[2187.4017,-19.03339],[2197.401,-30.51048],[2207.3014,-22.86753],[2217.3012,1.873444],[2227.2011,2.187531],[2237.201,-8.139145],[2247.101,-3.399452],[2257.0012,-12.1052],[2267.0015,-17.27217],[2276.9011,23.18345],[2286.9014,25.62402],[2296.8013,-0.449829],[2306.8014,-26.22766],[2316.7016,-11.93414],[2326.7012,14.7179],[2336.6016,-26.68329],[2346.5013,-1.927208],[2356.5014,20.39521],[2366.401,-0.450699],[2376.4018,-49.95443],[2386.3012,26.79553],[2396.3013,-0.449898],[2406.0349,-0.436379],[2416.0347,-32.4221],[2425.9347,9.274437],[2435.9347,8.703491],[2445.835,-0.429352],[2455.7349,-34.93304],[2465.7351,-32.33937],[2475.6352,-6.761063],[2485.6348,-34.2324],[2495.5349,-21.51858],[2505.5349,13.41138],[2515.4345,15.14911],[2525.4347,2.918648],[2535.3348,-0.427521],[2545.3348,-29.40972],[2555.2346,-8.766365],[2565.1346,-4.413223],[2575.1345,-6.733047],[2585.0347,7.479042],[2595.0345,-19.68349],[2604.9346,-24.28894],[2614.9348,1.089851],[2624.8345,-8.990746],[2634.8351,-19.22927],[2644.7347,-6.863449],[2654.6346,-4.231659],[2664.6348,-11.42269],[2674.5349,-16.77717],[2684.5351,-32.28764],[2694.4345,-15.68602],[2704.4349,-15.19465],[2714.3347,-17.80959],[2724.335,-3.639908],[2734.2345,-30.76204],[2744.2348,15.05566],[2754.1346,-29.64734],[2764.0346,-14.72377],[2774.0349,-15.6618],[2783.9351,-16.6245],[2793.9354,-23.88554],[2803.8349,-14.27409],[2813.8351,-22.36356],[2823.7351,-11.53146],[2833.7345,-10.03056],[2843.6346,-7.345154],[2853.5349,-12.98353],[2863.5348,-18.23916],[2873.4346,18.42828],[2883.4348,19.27495],[2893.3347,1.828751],[2903.335,-11.21871],[2913.2348,18.84998],[2923.2345,11.41988],[2933.1345,-11.45321],[2943.1345,17.82662],[2953.0348,-13.73619],[2962.9345,-0.452759],[2972.9348,-36.69233],[2982.8348,7.437317],[2992.8347,9.464973],[3002.5683,-0.433144],[3012.5683,-29.10555],[3022.4681,-26.63395],[3032.4682,-2.39772],[3042.3682,-0.288879],[3052.3683,-19.97032],[3062.2681,-31.30044],[3072.1682,0.90699],[3082.1681,-8.966141],[3092.068,-52.35888],[3102.0684,7.635414],[3111.9686,11.97742],[3121.9684,13.39505],[3131.8683,-0.433556],[3141.8682,-51.51899],[3151.7679,-15.84441],[3161.6682,-29.97064],[3171.6683,-0.162254],[3181.5684,-7.92231],[3191.5684,-32.79534],[3201.4679,-20.37741],[3211.468,-20.89777],[3221.3679,-15.23845],[3231.3681,-11.78465],[3241.2679,-8.5457],[3251.2682,-8.454231],[3261.1682,-18.7793],[3271.0682,-6.42868],[3281.0684,-12.36315],[3290.9684,-26.87328],[3300.9684,-26.6882],[3310.8682,-11.90573],[3320.8683,-47.6283],[3330.7683,-45.42723],[3340.7682,1.574287],[3350.6679,-18.677],[3360.6679,0.704948],[3370.568,-23.92478],[3380.4684,-23.05446],[3390.4684,-26.34578],[3400.3682,-13.48369],[3410.3679,-16.29939],[3420.268,-5.271904],[3430.2681,-12.52191],[3440.1685,-12.42343],[3450.1679,-12.36752],[3460.068,-11.71608],[3469.9679,-0.716675],[3479.968,14.07895],[3489.8681,10.84177],[3499.8684,-0.441063],[3509.7683,5.870102],[3519.768,-28.57116],[3529.6685,2.321968],[3539.668,4.811966],[3549.5684,-18.72851],[3559.568,6.623505],[3569.4682,-6.107765],[3579.3685,-48.0497],[3589.3681,25.38988],[3599.2682,-0.447372],[3609.1017,-0.582794],[3619.0018,-24.00888],[3629.0019,1.77002],[3638.9016,7.358688],[3648.902,-0.565781],[3658.802,-46.65289],[3668.7021,-4.965874],[3678.7018,-1.677864],[3688.6015,-44.83966],[3698.6015,18.15157],[3708.5023,12.50123],[3718.502,6.565437],[3728.4016,-0.157349],[3738.4017,-19.35576],[3748.3016,-21.90985],[3758.3024,-26.80101],[3768.2017,-6.063889],[3778.1015,-10.34973],[3788.1017,-28.19479],[3798.0018,-12.95871],[3808.0023,-16.61648],[3817.9018,-18.0508],[3827.9019,-12.81601],[3837.8021,3.647362],[3847.8018,-17.80629],[3857.7015,-11.27983],[3867.7015,-13.79733],[3877.6021,-11.22262],[3887.502,-21.48818],[3897.5016,-22.25206],[3907.4018,-19.14532],[3917.4015,-30.92386],[3927.3021,-26.475],[3937.3018,-14.88481],[3947.2015,-6.315643],[3957.2024,-13.75864],[3967.1015,-11.91751],[3977.0018,-16.167],[3987.0018,-20.18211],[3996.902,-19.64954],[4006.9016,-26.09688],[4016.8021,-24.08253],[4026.8015,-16.07471],[4036.7017,-15.88704],[4046.7017,25.57433],[4056.6016,-12.1106],[4066.6015,-13.24277],[4076.5019,22.18988],[4086.4018,25.3393],[4096.4018,-0.450699],[4106.3017,-29.57607],[4116.3016,-5.300529],[4126.2019,18.02434],[4136.2019,-29.25415],[4146.102,2.257568],[4156.1021,22.45802],[4166.0018,-0.449287],[4176.0018,-48.61898],[4185.9019,26.94797],[4195.8018,-0.197945],[4205.635,-0.434761],[4215.5349,-17.74608],[4225.5355,2.639603],[4235.4349,9.41259],[4245.4352,-0.436928],[4255.3353,-37.34201],[4265.335,-34.05612],[4275.2354,-9.867111],[4285.1353,-24.83356],[4295.1353,-33.51409],[4305.0348,13.09],[4315.0353,15.90786],[4324.9351,7.86544],[4334.9352,-0.43943],[4344.8352,-50.88086],[4354.8348,-8.992599],[4364.735,-16.46892],[4374.7357,-7.226646],[4384.6348,-11.80875],[4394.5349,-22.71778],[4404.5352,-14.73489],[4414.4352,-18.7496],[4424.4351,-7.08062],[4434.3349,-15.94086],[4444.335,-6.574493],[4454.2348,-7.186562],[4464.2353,-12.54469],[4474.1348,-11.79994],[4484.0348,-15.45798],[4494.0357,-28.16929],[4503.9348,-17.21238],[4513.9358,-18.67435],[4523.8352,-47.12389],[4533.8354,-23.22382],[4543.7348,15.06087],[4553.7353,-22.56134],[4563.6351,-7.633591],[4573.635,-23.27602],[4583.5354,-16.94575],[4593.4349,-19.39096],[4603.4349,-20.47811],[4613.3351,-14.97842],[4623.3354,-13.53567],[4633.2348,-5.77459],[4643.2351,-12.44156],[4653.1348,-15.50792],[4663.1348,-9.546799],[4673.0351,4.188774],[4683.035,25.44463],[4692.9353,4.513847],[4702.8352,-1.837761],[4712.8349,22.66463],[4722.7351,-1.657455],[4732.735,-5.600105],[4742.6352,19.35941],[4752.6351,-31.87957],[4762.5353,-0.372513],[4772.5352,-31.49368],[4782.4348,0.845512],[4792.3357,16.73518],[4802.1688,-0.426674],[4812.0687,-18.97376],[4822.0689,-30.40571],[4831.9689,-0.380692],[4841.9694,-0.010918],[4851.8687,-16.89988],[4861.8688,-26.80997],[4871.769,-0.528214],[4881.7692,-7.912956],[4891.6687,-52.48355],[4901.5687,10.30494],[4911.5687,12.30872],[4921.4691,13.90963],[4931.4688,-0.436295],[4941.3689,-47.26978],[4951.3687,-17.80673],[4961.2693,-20.63123],[4971.2689,-8.557877],[4981.1694,-6.762215],[4991.1692,-16.42632],[5001.0693,-17.74743],[5010.9687,-19.05035],[5020.9687,-23.57035],[5030.8689,-3.141357],[5040.8687,-20.44972],[5050.7693,-2.205322],[5060.7691,-16.63779],[5070.6689,-10.9943],[5080.6691,-10.12627],[5090.569,-27.26605],[5100.4691,-41.75371],[5110.4688,-9.353233],[5120.3688,-45.19176],[5130.3692,-38.344],[5140.269,-8.57547],[5150.2687,-12.83927],[5160.1687,-10.3906],[5170.1691,-26.02254],[5180.0687,-24.93254],[5190.0689,-10.15732],[5199.9687,-16.01112],[5209.8692,-14.32684],[5219.8688,-4.537521],[5229.7689,-5.297119],[5239.7688,-3.059311],[5249.6687,-4.828896],[5259.6687,-9.189598],[5269.5687,-5.46405],[5279.569,4.40451],[5289.4693,5.638535],[5299.3689,-0.44561],[5309.3692,-1.898346],[5319.2689,-24.93438],[5329.2687,2.120201],[5339.1692,-3.381424],[5349.1687,-15.98136],[5359.0692,9.601822],[5369.0688,-1.456505],[5378.9692,-48.93457],[5388.9687,26.98322],[5398.8688,-0.447769],[5408.6031,-0.506462],[5418.6031,-24.95338],[5428.5029,5.686958],[5438.5036,7.699966],[5448.4028,-0.437195],[5458.403,-41.11919],[5468.3029,-19.8904],[5478.303,5.143761],[5488.2029,-43.99817],[5498.2035,-5.525291],[5508.103,12.57899],[5518.0028,5.915131],[5528.0031,0.12632],[5537.9028,-10.69059],[5547.903,-25.76722],[5557.803,-32.24888],[5567.8031,-1.412086],[5577.7033,-12.55209],[5587.7032,-34.82272],[5597.6033,-17.19299],[5607.503,-12.31589],[5617.503,-10.18789],[5627.4032,-12.3495],[5637.4037,-12.88184],[5647.3029,-13.45746],[5657.3031,-12.57006],[5667.2032,-27.04193],[5677.2034,-12.0071],[5687.1033,-23.63148],[5697.1033,-23.49402],[5707.0029,-26.69294],[5716.9032,-32.23717],[5726.9032,-3.859497],[5736.803,-10.15604],[5746.8029,12.7134],[5756.703,-19.85474],[5766.7032,-12.43127],[5776.6029,-24.19241],[5786.6034,-13.56771],[5796.503,-16.99826],[5806.5031,-25.81989],[5816.4028,-23.93235],[5826.303,-3.847359],[5836.3039,-17.51982],[5846.2028,-0.165451],[5856.203,-12.16677],[5866.1029,-19.353],[5876.1032,12.07858],[5886.003,23.06542],[5896.0029,-0.424149],[5905.9032,-27.29795],[5915.8028,2.162811],[5925.8033,18.83279],[5935.7028,-25.48833],[5945.7028,4.863876],[5955.6035,22.69595],[5965.6032,-0.4487],[5975.5029,-48.42765],[5985.5032,26.92357],[5995.403,1.5896],[6005.2374,-0.426407],[6015.137,-4.156052],[6025.0369,-1.263367],[6035.0368,10.91553],[6044.9369,-0.434425],[6054.937,-32.18663],[6064.8371,-34.28169],[6074.8371,-9.088318],[6084.737,-18.26256],[6094.7369,-44.00837],[6104.6371,11.03783],[6114.5373,16.63097],[6124.5368,11.45975],[6134.4372,-0.427017],[6144.4368,-52.93522],[6154.3372,-19.37064],[6164.337,-16.35445],[6174.2372,-3.493813],[6184.2371,0.112335],[6194.1372,-29.94083],[6204.1369,-12.87734],[6214.0369,-16.85069],[6223.9373,-15.68188],[6233.9371,-17.06776],[6243.837,-15.01093],[6253.8368,-13.58276],[6263.7372,-7.880844],[6273.7371,-8.629372],[6283.637,-14.6071],[6293.6369,-24.42552],[6303.537,-12.454],[6313.5368,-15.88757],[6323.437,-49.38121],[6333.3373,-31.69137],[6343.3372,21.98371],[6353.2374,-34.14523],[6363.2374,-8.425156],[6373.1373,-21.44543],[6383.1373,-6.221352],[6393.0369,-12.13808],[6403.0369,-21.92848],[6412.9368,-14.23695],[6422.8369,-22.14729],[6432.8371,-9.375351],[6442.737,-12.17217],[6452.737,-11.81215],[6462.637,-13.90218],[6472.6375,8.204605],[6482.5371,25.74941],[6492.5373,7.266136],[6502.4372,-0.728134],[6512.4378,13.19421],[6522.3369,-12.43474],[6532.237,-0.325996],[6542.237,19.28255],[6552.1372,-28.78847],[6562.137,0.03006],[6572.0371,-24.59395],[6582.0372,-3.566772],[6591.937,21.56734],[6601.7706,-0.287315],[6611.6705,-10.57236],[6621.6707,-25.14727],[6631.5707,-10.394],[6641.4707,2.90593],[6651.4708,-8.244843],[6661.3712,-37.35172],[6671.3709,-4.412697],[6681.2711,-6.408188],[6691.2711,-47.07913],[6701.1706,13.7557],[6711.1709,12.84956],[6721.0708,14.73043],[6730.9711,-0.407181],[6740.9709,-40.71495],[6750.871,-22.08852],[6760.8706,-22.87185],[6770.7707,-7.373238],[6780.7717,-5.98288],[6790.6711,-22.79987],[6800.671,-7.647919],[6810.5709,-17.33161],[6820.571,-9.312012],[6830.4708,-14.94912],[6840.3707,5.735985],[6850.3711,-12.58636],[6860.2716,-7.441879],[6870.2714,-19.23782],[6880.1706,-11.22316],[6890.1708,-21.80492],[6900.0705,-46.26826],[6910.071,-6.212318],[6919.9705,-44.52245],[6929.8708,-40.79843],[6939.871,-12.95054],[6949.7709,-5.795547],[6959.7709,-13.12792],[6969.671,-27.71736],[6979.6718,-27.42979],[6989.5708,-6.693787],[6999.5707,-13.99441],[7009.4709,-30.94428],[7019.4706,-2.501732],[7029.3705,-9.594238],[7039.2706,-10.39386],[7049.2708,-0.480102],[7059.1705,-16.86718],[7069.1707,-8.422035],[7079.0706,6.131805],[7089.071,7.871536],[7098.971,-0.452545],[7108.9706,-12.9338],[7118.8706,-20.07483],[7128.8706,6.441109],[7138.7714,-12.95427],[7148.6705,-11.34739],[7158.6711,13.17583],[7168.5711,-0.537178],[7178.5706,-52.79856],[7188.4705,26.82978],[7198.4707,-0.450775],[7208.2042,-0.461586],[7218.2038,-29.19976],[7228.1038,9.938545],[7238.0039,8.132713],[7248.0041,-0.434731],[7257.9037,-31.14856],[7267.9037,-27.29536],[7277.804,2.425148],[7287.8042,-41.99684],[7297.7037,-17.37574],[7307.7042,13.27505],[7317.6042,5.917999],[7327.6041,1.203491],[7337.5041,-2.148804],[7347.404,-24.8765],[7357.4041,-19.91743],[7367.3038,7.495384],[7377.3039,-10.92958],[7387.2039,-26.34097],[7397.204,-21.37852],[7407.1039,-19.04675],[7417.1042,6.666107],[7427.0045,-17.62244],[7437.0043,-21.78477],[7446.9039,-13.45795],[7456.8044,-13.52984],[7466.8038,-11.59123],[7476.7041,-12.18122],[7486.7038,-24.87822],[7496.604,-25.28548],[7506.6039,-27.88003],[7516.504,-20.78497],[7526.5038,21.68163],[7536.4037,-25.05383],[7546.3041,24.40078],[7556.3038,-20.06223],[7566.2042,-20.63218],[7576.2037,-25.59266],[7586.1043,-8.614883],[7596.1042,-19.84614],[7606.004,-15.88743],[7616.0043,-27.718],[7625.9042,-19.79572],[7635.9038,-18.37],[7645.804,-13.31907],[7655.7042,-17.70103],[7665.7042,-9.33506],[7675.604,7.111786],[7685.6042,12.42818],[7695.5041,-0.19841],[7705.5043,-21.03507],[7715.4037,9.483627],[7725.4038,18.4802],[7735.3037,-19.93192],[7745.204,9.711365],[7755.2041,15.42485],[7765.1038,-0.452469],[7775.1042,-45.11201],[7785.0041,21.79411],[7795.0042,3.677994],[7804.738,-0.426331],[7814.7378,-38.24047],[7824.6378,-10.8697],[7834.6381,14.4942],[7844.5377,-0.42807],[7854.4378,-22.81722],[7864.438,-33.72239],[7874.3382,-4.290024],[7884.3379,-13.31628],[7894.2386,-49.70272],[7904.2381,8.685966],[7914.1381,14.4378],[7924.1383,12.92859],[7934.038,-0.426781],[7944.0382,-55.77943],[7953.9377,-16.18195],[7963.8377,-16.76261],[7973.8377,-12.43344],[7983.7377,4.727455],[7993.7377,-22.03574],[8003.6381,-6.51915],[8013.6384,-27.42292],[8023.5381,-9.673767],[8033.5379,-21.2505],[8043.4378,-19.14139],[8053.3382,-16.15762],[8063.3384,-8.141083],[8073.2382,-7.146652],[8083.2381,-15.87472],[8093.138,-19.42347],[8103.1377,-11.2617],[8113.0383,-15.87665],[8123.0383,-55.97329],[8132.9385,-32.76736],[8142.9384,8.900612],[8152.8378,-17.3189],[8162.7382,-1.393311],[8172.7378,-21.11959],[8182.6385,-21.8407],[8192.6377,-12.46123],[8202.5383,-20.08883],[8212.5382,-13.87693],[8222.4382,-15.77612],[8232.4381,-15.48021],[8242.3377,-10.72096],[8252.3379,-9.467255],[8262.2381,-19.0091],[8272.1381,9.701431],[8282.138,24.3297],[8292.038,9.635399],[8302.0378,-0.449364],[8311.9383,9.257751],[8321.9382,-21.68037],[8331.838,1.038712],[8341.8382,14.12568],[8351.738,-27.20414],[8361.6381,1.92971],[8371.638,-15.18118],[8381.5382,-21.64246],[8391.5382,22.88119],[8401.4379,-0.450562],[8411.2719,-4.051842],[8421.1713,-23.35561],[8431.1713,-8.124939],[8441.0713,5.830894],[8451.0718,-2.90123],[8460.9715,-44.9023],[8470.8716,-9.70565],[8480.8713,-5.357086],[8490.7717,-44.12038],[8500.7715,14.52179],[8510.6715,12.85922],[8520.6716,14.98531],[8530.5717,-0.329399],[8540.5712,-30.53515],[8550.4714,-23.47044],[8560.3717,-25.85078],[8570.3713,-4.699203],[8580.2712,-6.049644],[8590.2718,-28.95494],[8600.1714,-9.902992],[8610.1712,-16.83412],[8620.0713,-14.01624],[8630.0714,-13.20686],[8639.9721,-11.70872],[8649.9713,-15.34181],[8659.8714,-12.48412],[8669.7715,-3.656319],[8679.7715,-19.13083],[8689.6718,-28.30556],[8699.6712,-41.96493],[8709.5717,-3.206825],[8719.5712,-38.35609],[8729.4712,-46.25101],[8739.4715,-15.80334],[8749.3716,-9.507385],[8759.3717,-10.09217],[8769.2716,-24.01052],[8779.1716,-20.95722],[8789.1714,-14.80229],[8799.0712,-26.72718],[8809.0713,-25.91578],[8818.9715,1.048302],[8828.9716,1.657829],[8838.8713,-7.624741],[8848.8713,-9.514908],[8858.772,-12.5555],[8868.6717,-18.61886],[8878.6712,22.40998],[8888.5712,25.59019],[8898.5714,-0.447594],[8908.4717,-24.69582],[8918.4714,-14.54086],[8928.3712,13.44155],[8938.3717,-23.01775],[8948.2714,-4.827942],[8958.2712,18.21845],[8968.1712,-0.448212],[8978.0718,-50.80109],[8988.0718,26.80554],[8997.9714,-0.450356],[9007.8045,-0.438988],[9017.7044,-34.7734],[9027.7044,12.87299],[9037.6048,8.579773],[9047.6044,-0.431206],[9057.5046,-31.14218],[9067.5041,-31.23335],[9077.4041,-4.029556],[9087.3044,-35.96883],[9097.3041,-20.8839],[9107.2044,13.41843],[9117.2042,12.377],[9127.1045,2.597115],[9137.1047,-0.768936],[9147.0043,-26.79028],[9157.0042,-9.958237],[9166.9043,0.755684],[9176.8046,-6.469635],[9186.8046,18.61156],[9196.7042,-19.84409],[9206.7042,-29.7216],[9216.6046,10.24305],[9226.6041,-16.09494],[9236.5044,-20.37306],[9246.5047,-10.01977],[9256.4046,-7.82032],[9266.4046,-8.766617],[9276.3046,-15.25616],[9286.2046,-30.71688],[9296.2046,-18.62759],[9306.1042,-17.76366],[9316.1045,-18.3175],[9326.0045,3.240959],[9336.0049,-31.80518],[9345.9045,15.26877],[9355.9044,-33.22989],[9365.8042,-18.36794],[9375.7043,-12.97808],[9385.7043,-13.22327],[9395.6041,-23.78956],[9405.6047,-10.48059],[9415.5042,-25.84503],[9425.5045,-20.66894],[9435.4041,-12.49913],[9445.4043,-11.24052],[9455.3042,-15.01746],[9465.3042,-14.43295],[9475.2045,14.86842],[9485.1045,17.63895],[9495.1046,1.15419],[9505.0046,-13.14891],[9515.0042,16.96385],[9524.9044,14.35356],[9534.9045,-13.71122],[9544.8044,17.38213],[9554.8041,-4.298752],[9564.7043,-0.449272],[9574.7041,-38.63688],[9584.6044,12.07471],[9594.5041,7.980446],[9604.3386,-0.43753],[9614.238,-31.77966],[9624.2375,-23.10281],[9634.1377,-0.91304],[9644.1377,-0.368439],[9654.0378,-20.47154],[9664.038,-33.73222],[9673.9378,1.139229],[9683.8377,-9.204041],[9693.8375,-50.98904],[9703.7374,7.435661],[9713.7375,12.00108],[9723.6379,13.29837],[9733.6379,-0.428719],[9743.5376,-53.18057],[9753.5378,-15.27441],[9763.4378,-25.59942],[9773.4374,-4.998329],[9783.3374,-3.971512],[9793.2377,-30.4445],[9803.2375,-17.87234],[9813.1378,-21.73493],[9823.1375,-12.76713],[9833.0375,-14.31274],[9843.0378,-2.195763],[9852.938,-10.97916],[9862.9377,-18.64565],[9872.8376,-6.25956],[9882.8375,-13.47549],[9892.7378,-22.9366],[9902.6374,-21.85651],[9912.6378,-13.95866],[9922.5377,-51.15881],[9932.538,-40.70737],[9942.4377,1.914886],[9952.4381,-16.81952],[9962.3379,0.411369],[9972.338,-23.07387],[9982.2374,-22.6544],[9992.1375,-26.77623],[10002.138,-13.65167],[10012.0377,-17.30886],[10022.0379,-5.477264],[10031.938,-14.89313],[10041.9374,-18.06203],[10051.8378,-14.09665],[10061.8377,-15.51202],[10071.7377,2.717674],[10081.7374,18.75587],[10091.6384,10.70782],[10101.5375,-0.445496],[10111.5376,6.886238],[10121.4377,-27.69527],[10131.4374,2.010864],[10141.3377,6.599731],[10151.3374,-21.20449],[10161.2378,5.679214],[10171.2374,-8.387642],[10181.1379,-44.92175],[10191.0378,24.99433],[10201.0382,-0.451416],[10210.771,-0.60038],[10220.7714,-23.91997],[10230.6713,-0.152962],[10240.6719,7.203918],[10250.5712,-0.692154],[10260.571,-46.70333],[10270.4713,-6.563736],[10280.4715,-2.743805],[10290.3714,-44.77828],[10300.2714,20.45029],[10310.2715,12.52514],[10320.1714,6.726959],[10330.1716,-0.218048],[10340.0711,-21.22784],[10350.071,-19.83968],[10359.9714,-23.40265],[10369.9712,-6.130569],[10379.8714,-8.458405],[10389.8712,-29.40534],[10399.7712,-13.49015],[10409.6716,-16.6898],[10419.671,-17.86687],[10429.5714,-12.56901],[10439.5712,-2.924934],[10449.471,-17.40791],[10459.4714,-11.82841],[10469.3712,-11.767],[10479.3715,-12.72542],[10489.271,-21.77106],[10499.1712,-21.94109],[10509.1713,-15.97586],[10519.0715,-29.72643],[10529.071,-34.58929],[10538.9715,-18.47475],[10548.971,-14.13837],[10558.8716,-10.49853],[10568.8712,-15.85435],[10578.7716,-16.09009],[10588.7713,-20.2991],[10598.6715,-24.43292],[10608.5712,-25.29183],[10618.5714,-15.43066],[10628.471,-11.50941],[10638.4713,-13.30385],[10648.371,18.33014],[10658.3719,-12.10326],[10668.2716,-13.23719],[10678.2713,24.46427],[10688.171,25.7424],[10698.1716,-0.446045],[10708.0712,-29.93192],[10717.9716,-6.877365],[10727.9712,17.57129],[10737.8713,-29.69091],[10747.8711,1.132645],[10757.7713,22.25822],[10767.771,-0.448402],[10777.6711,-48.87604],[10787.6716,26.89378],[10797.571,-0.282181],[10807.3049,-0.435509],[10817.3053,-25.39707],[10827.205,3.068939],[10837.2048,9.110825],[10847.1052,-0.438248],[10857.1049,-38.17395],[10867.0048,-33.81345],[10877.0051,-9.227577],[10886.9052,-28.1167],[10896.9053,-28.46226],[10906.8052,13.20492],[10916.7049,15.71922],[10926.705,6.214996],[10936.6051,-0.436264],[10946.6052,-43.72189],[10956.5051,-8.937675],[10966.5048,-13.03645],[10976.4051,-7.508728],[10986.4048,-11.07527],[10996.3049,-19.20174],[11006.205,-15.06744],[11016.2054,-21.02417],[11026.1049,-3.299095],[11036.1049,-16.54525],[11046.0049,-5.430038],[11056.0049,-4.510094],[11065.9054,-12.76345],[11075.9051,-14.15152],[11085.8049,-22.07034],[11095.805,-23.48594],[11105.7055,-16.54196],[11115.6048,-18.45715],[11125.6053,-32.62711],[11135.5054,-25.11003],[11145.5049,14.40678],[11155.4055,-22.47253],[11165.4051,-8.654037],[11175.3053,-23.72311],[11185.3054,-22.28761],[11195.2054,-23.05144],[11205.2051,-19.62798],[11215.105,-15.23361],[11225.005,-9.076454],[11235.0054,-6.055145],[11244.9054,-9.8778],[11254.9051,-14.13331],[11264.8054,-12.3902],[11274.805,9.525955],[11284.7051,23.90321],[11294.7052,3.506729],[11304.6048,-4.965492],[11314.505,21.71095],[11324.5054,2.620613],[11334.405,-6.935204],[11344.4059,19.15363],[11354.3048,-32.60852],[11364.3051,-0.445778],[11374.2053,-32.79472],[11412.0407,0.0],[11511.0407,0.0],[11611.0407,0.0],[11710.0406,0.0],[11809.0407,0.0],[11909.0405,0.0],[12008.0411,0.0],[12108.0407,0.0],[12207.0409,0.0],[12307.0405,0.0],[12406.0406,0.0],[12506.0411,0.0],[12605.0412,0.0],[12705.0405,0.0],[12804.0407,0.0],[12903.0411,0.0],[13003.0408,0.0],[13102.0407,0.0],[13202.0408,0.0],[13301.0408,0.0],[13401.041,0.0],[13500.0407,0.0],[13600.0406,0.0],[13699.0407,0.0],[13798.0409,0.0],[13898.0409,0.0],[13997.0407,0.0],[14097.0409,0.0],[14196.0405,0.0],[14296.041,0.0],[14395.0408,0.0],[14495.0406,0.0],[14594.0408,0.0],[14694.0407,0.0],[14793.0406,0.0],[14892.0409,0.0],[14992.0409,0.0],[15091.0408,0.0],[15191.041,0.0],[15290.0405,0.0],[15390.0407,0.0],[15489.0408,0.0],[15589.0411,0.0],[15688.0408,0.0],[15787.0411,0.0],[15887.041,0.0],[15986.0408,0.0],[16086.041,0.0],[16185.0408,0.0],[16285.041,0.0],[16384.0406,0.0],[16484.041,0.0],[16583.0407,0.0],[16683.0406,0.0],[16781.0413,0.0]]},"eis":{"3.631 V":[[1.421652,0.378983],[1.35396,0.304601],[1.31298,0.259097],[1.283533,0.206888],[1.26077,0.170149],[1.236059,0.134913],[1.225082,0.109879],[1.210643,0.08887],[1.205429,0.068967],[1.190888,0.061991],[1.182373,0.051633],[1.173021,0.039918],[1.171668,0.038485],[1.170521,0.033477],[1.163571,0.035101],[1.151967,0.038194],[1.154388,0.030844],[1.151882,0.031045],[1.146411,0.03348],[1.144198,0.040095],[1.137335,0.051485],[1.133692,0.05235],[1.116946,0.06777],[1.100332,0.079501],[1.078266,0.088603],[1.053358,0.105223],[1.02542,0.113664],[0.994749,0.121156],[0.95882,0.124742],[0.925997,0.118908],[0.893309,0.111979],[0.860411,0.097341],[0.820572,0.07617],[0.769916,0.040872],[0.733863,-0.028093],[0.704982,-0.098287],[0.709382,-0.186152],[0.712379,-0.28534],[0.700892,-0.421945],[0.712599,-0.600844]],"3.722 V":[[1.424963,0.425379],[1.359047,0.350433],[1.318874,0.290554],[1.269195,0.231308],[1.243956,0.184064],[1.22327,0.141271],[1.203875,0.119591],[1.192845,0.104341],[1.182944,0.080789],[1.17221,0.068332],[1.166231,0.056527],[1.159968,0.046504],[1.147904,0.042749],[1.136063,0.043606],[1.143271,0.037945],[1.138596,0.033875],[1.133504,0.033538],[1.127062,0.027592],[1.119898,0.033526],[1.121975,0.040328],[1.116926,0.038821],[1.113543,0.050774],[1.100105,0.059261],[1.076682,0.073683],[1.060594,0.082534],[1.034139,0.093971],[1.006924,0.107066],[0.984571,0.110922],[0.947709,0.118592],[0.917857,0.113921],[0.882703,0.108121],[0.843053,0.091466],[0.814813,0.073258],[0.752813,0.038552],[0.731517,-0.020343],[0.706798,-0.111894],[0.709382,-0.191593],[0.708023,-0.281957],[0.700362,-0.410503],[0.719711,-0.614256]],"3.959 V":[[1.495521,0.501292],[1.41534,0.41561],[1.348448,0.338969],[1.311308,0.279673],[1.274932,0.224806],[1.244624,0.187713],[1.222387,0.159889],[1.198254,0.126376],[1.186533,0.105341],[1.177554,0.087489],[1.15854,0.077058],[1.152596,0.067998],[1.145785,0.060863],[1.132975,0.052705],[1.116785,0.037081],[1.106219,0.041585],[1.114935,0.035512],[1.105644,0.040897],[1.103605,0.041887],[1.093839,0.040819],[1.088843,0.045675],[1.080584,0.05726],[1.066862,0.062651],[1.051807,0.070995],[1.029395,0.082559],[1.00882,0.097282],[0.980426,0.099881],[0.952979,0.107296],[0.925934,0.11297],[0.898377,0.108454],[0.867559,0.105088],[0.821388,0.089963],[0.795325,0.064058],[0.741852,0.022739],[0.717598,-0.029405],[0.691712,-0.088889],[0.700466,-0.192363],[0.69501,-0.284275],[0.695627,-0.425802],[0.68945,-0.612614]]}};
+    const colors = { DV_WLTP: "#136f63", DV_UDDS: "#285c9c", DV_US06: "#a23b33" };
+    const eisColors = ["#136f63", "#285c9c", "#a23b33", "#926b12"];
+
+    function bounds(seriesList) {
+      const xs = [];
+      const ys = [];
+      seriesList.forEach(series => series.forEach(point => { xs.push(point[0]); ys.push(point[1]); }));
+      return {
+        xmin: Math.min(...xs), xmax: Math.max(...xs),
+        ymin: Math.min(...ys), ymax: Math.max(...ys)
+      };
+    }
+
+    function drawAxes(svg, b, labels) {
+      const width = svg.clientWidth || 640;
+      const height = svg.clientHeight || 320;
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = "";
+      const m = { left: 54, right: 18, top: 18, bottom: 42 };
+      const innerW = width - m.left - m.right;
+      const innerH = height - m.top - m.bottom;
+      const xScale = x => m.left + ((x - b.xmin) / (b.xmax - b.xmin || 1)) * innerW;
+      const yScale = y => m.top + innerH - ((y - b.ymin) / (b.ymax - b.ymin || 1)) * innerH;
+      const ns = "http://www.w3.org/2000/svg";
+      function line(x1, y1, x2, y2, stroke="#d9ded6", width=1) {
+        const el = document.createElementNS(ns, "line");
+        el.setAttribute("x1", x1); el.setAttribute("y1", y1);
+        el.setAttribute("x2", x2); el.setAttribute("y2", y2);
+        el.setAttribute("stroke", stroke); el.setAttribute("stroke-width", width);
+        svg.appendChild(el);
+      }
+      function text(x, y, value, anchor="middle") {
+        const el = document.createElementNS(ns, "text");
+        el.setAttribute("x", x); el.setAttribute("y", y);
+        el.setAttribute("text-anchor", anchor);
+        el.setAttribute("font-size", "12");
+        el.setAttribute("fill", "#5d6a61");
+        el.textContent = value;
+        svg.appendChild(el);
+      }
+      for (let i = 0; i <= 4; i++) {
+        const x = m.left + i * innerW / 4;
+        const y = m.top + i * innerH / 4;
+        line(x, m.top, x, m.top + innerH);
+        line(m.left, y, m.left + innerW, y);
+      }
+      line(m.left, m.top + innerH, m.left + innerW, m.top + innerH, "#879289", 1.4);
+      line(m.left, m.top, m.left, m.top + innerH, "#879289", 1.4);
+      text(m.left + innerW / 2, height - 10, labels.x);
+      const yLabel = document.createElementNS(ns, "text");
+      yLabel.setAttribute("x", 14); yLabel.setAttribute("y", m.top + innerH / 2);
+      yLabel.setAttribute("transform", `rotate(-90 14 ${m.top + innerH / 2})`);
+      yLabel.setAttribute("text-anchor", "middle");
+      yLabel.setAttribute("font-size", "12");
+      yLabel.setAttribute("fill", "#5d6a61");
+      yLabel.textContent = labels.y;
+      svg.appendChild(yLabel);
+      text(m.left, height - 26, b.xmin.toFixed(1));
+      text(m.left + innerW, height - 26, b.xmax.toFixed(1));
+      text(m.left - 8, m.top + innerH, b.ymin.toFixed(1), "end");
+      text(m.left - 8, m.top + 5, b.ymax.toFixed(1), "end");
+      return { xScale, yScale };
+    }
+
+    function drawLineChart() {
+      const svg = document.getElementById("currentChart");
+      const keys = ["DV_WLTP", "DV_UDDS", "DV_US06"];
+      const seriesList = keys.map(k => DATA.current[k]);
+      const b = bounds(seriesList);
+      const scales = drawAxes(svg, b, { x: "time since start, s", y: "current, A" });
+      const ns = "http://www.w3.org/2000/svg";
+      keys.forEach(key => {
+        const path = document.createElementNS(ns, "path");
+        const d = DATA.current[key].map((p, i) => `${i === 0 ? "M" : "L"}${scales.xScale(p[0]).toFixed(2)},${scales.yScale(p[1]).toFixed(2)}`).join(" ");
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", colors[key]);
+        path.setAttribute("stroke-width", "1.6");
+        path.setAttribute("opacity", "0.9");
+        svg.appendChild(path);
+      });
+    }
+
+    function drawEisChart() {
+      const svg = document.getElementById("eisChart");
+      const labels = Object.keys(DATA.eis);
+      const seriesList = labels.map(k => DATA.eis[k]);
+      const b = bounds(seriesList);
+      const padY = (b.ymax - b.ymin) * 0.1 || 0.01;
+      b.ymin -= padY; b.ymax += padY;
+      const scales = drawAxes(svg, b, { x: "Zreal, mOhm", y: "-Zimg, mOhm" });
+      const ns = "http://www.w3.org/2000/svg";
+      labels.forEach((label, idx) => {
+        const points = DATA.eis[label];
+        const path = document.createElementNS(ns, "path");
+        const d = points.map((p, i) => `${i === 0 ? "M" : "L"}${scales.xScale(p[0]).toFixed(2)},${scales.yScale(p[1]).toFixed(2)}`).join(" ");
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", eisColors[idx % eisColors.length]);
+        path.setAttribute("stroke-width", "2");
+        svg.appendChild(path);
+      });
+    }
+
+    window.addEventListener("resize", () => { drawLineChart(); drawEisChart(); });
+    drawLineChart();
+    drawEisChart();
+  </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

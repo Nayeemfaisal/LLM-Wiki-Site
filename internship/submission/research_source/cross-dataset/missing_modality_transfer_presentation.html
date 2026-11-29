@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting Missing Battery Measurements From Partial Test Data</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --sidebar-width: 280px;
+      --ink: #17212b;
+      --muted: #586673;
+      --paper: #f5f7f9;
+      --panel: #ffffff;
+      --panel-strong: #ffffff;
+      --note-bg: #fff8f0;
+      --line: #d8e0e7;
+      --table-head: #edf3f8;
+      --teal: #147a73;
+      --blue: #225f9f;
+      --green: #2f7d4a;
+      --amber: #b85f17;
+      --red: #a33a2d;
+      --code: #eef2f5;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e6edf3;
+      --muted: #a7b3bf;
+      --paper: #0f141a;
+      --panel: #151c24;
+      --panel-strong: #10161d;
+      --note-bg: #241b12;
+      --line: #2d3844;
+      --table-head: #1c2a36;
+      --teal: #58d0c7;
+      --blue: #78b7ff;
+      --green: #58d39d;
+      --amber: #f0a35a;
+      --red: #f08490;
+      --code: #1f2a35;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; }
+    .site-shell { min-height: 100vh; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); transition: grid-template-columns 180ms ease; }
+    .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 18px 14px; background: var(--panel-strong); border-right: 1px solid var(--line); transform: translateX(0); transition: transform 180ms ease, opacity 180ms ease; }
+    [data-sidebar="collapsed"] .site-shell { grid-template-columns: 0 minmax(0, 1fr); }
+    [data-sidebar="collapsed"] .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); opacity: 0; pointer-events: none; }
+    .sidebar-floating-toggle { position: fixed; z-index: 40; top: 12px; left: calc(var(--sidebar-width) + 10px); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: 0 8px 24px rgba(0,0,0,.12); cursor: pointer; transition: left 180ms ease, background 180ms ease; }
+    .sidebar-floating-toggle:hover { background: var(--paper); }
+    [data-sidebar="collapsed"] .sidebar-floating-toggle { left: 12px; }
+    .brand { display: block; margin-bottom: 18px; color: var(--ink); text-decoration: none; }
+    .brand strong { display: block; font-size: 18px; line-height: 1.15; }
+    .brand span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .side-section { margin: 18px 0 8px; color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .side-link { display: flex; align-items: center; min-height: 34px; margin: 6px 0; padding: 7px 9px; color: var(--ink); text-decoration: none; border: 1px solid transparent; border-radius: 6px; font-size: 14px; }
+    .side-link:hover { border-color: var(--line); background: var(--paper); }
+    .theme-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 38px; margin: 14px 0 8px; padding: 8px 10px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font: inherit; font-size: 14px; cursor: pointer; }
+    .theme-toggle .toggle-state { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .page-content { min-width: 0; }
+    header { padding: 38px min(6vw, 64px) 24px; background: var(--panel-strong); border-bottom: 1px solid var(--line); }
+    main { max-width: 1320px; margin: 0 auto; padding: 28px min(4vw, 42px) 80px; }
+    section { margin: 22px 0; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; scroll-margin-top: 24px; }
+    h1 { font-size: clamp(38px, 6vw, 70px); line-height: 1.05; margin: 0 0 14px; max-width: 1080px; }
+    h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.12; margin: 0 0 14px; }
+    h3 { font-size: 23px; margin: 16px 0 8px; }
+    p, li { font-size: 18px; }
+    a { color: var(--blue); }
+    code { background: var(--code); padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; overflow-x: auto; background: var(--code); padding: 14px 16px; border-radius: 6px; border: 1px solid var(--line); max-height: 620px; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--panel); }
+    th, td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; font-size: 14px; }
+    th { background: var(--table-head); }
+    .table-scroll table { margin: 0; min-width: 760px; }
+    .metric-table td:first-child { width: 220px; font-weight: 700; }
+    .button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    .button { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 12px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: 14px; }
+    .button:hover { background: var(--paper); }
+    .lead { color: var(--muted); font-size: 22px; max-width: 980px; }
+    .kicker { color: var(--teal); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .vertical-flow { display: grid; gap: 18px; }
+    .flow-item { border-left: 5px solid var(--teal); padding: 4px 0 4px 18px; }
+    .flow-item h3 { margin-top: 0; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .metric { font-size: 38px; font-weight: 800; line-height: 1; display: block; margin-bottom: 8px; }
+    .good { color: var(--green); }
+    .warn { color: var(--amber); }
+    .bad { color: var(--red); }
+    .muted { color: var(--muted); }
+    .note { border-left: 5px solid var(--amber); background: var(--note-bg); }
+    .equation { font-family: Consolas, Monaco, monospace; font-size: 18px; background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin: 12px 0; overflow-x: auto; }
+    .bar { display: grid; gap: 8px; margin-top: 10px; }
+    .bar-row { display: grid; grid-template-columns: 190px 1fr 92px; gap: 12px; align-items: center; }
+    .track { height: 22px; background: var(--code); border-radius: 999px; border: 1px solid var(--line); overflow: hidden; }
+    .fill { height: 100%; background: var(--teal); border-radius: 999px; }
+    .fill.good { background: var(--green); }
+    .fill.warn { background: var(--amber); }
+    .step-list { counter-reset: step; display: grid; gap: 14px; }
+    .step { counter-increment: step; padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    .step strong::before { content: counter(step) ". "; color: var(--teal); }
+    .step strong { display: block; font-size: 19px; margin-bottom: 6px; }
+    .small { font-size: 14px; color: var(--muted); }
+    .chart { margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow-x: auto; }
+    .chart figcaption { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .chart-analysis { color: var(--muted); font-size: 16px; max-width: 980px; }
+    .plot-image { display: block; width: 100%; max-width: 1280px; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+    .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+    .reader-path { display: grid; gap: 12px; margin: 16px 0 6px; }
+    .reader-card { padding: 14px 16px; border: 1px solid var(--line); border-left: 5px solid var(--teal); border-radius: 8px; background: var(--panel); }
+    .reader-card strong { display: block; margin-bottom: 4px; font-size: 18px; }
+    .reader-card p { margin: 0; color: var(--muted); }
+    .plain-callout { border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: 8px; padding: 14px 16px; background: var(--note-bg); margin: 14px 0; }
+    .plain-callout p { margin: 6px 0 0; }
+    .mini-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0 24px; }
+    .mini-card { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    .mini-card p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+    details { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin: 14px 0; }
+    summary { cursor: pointer; padding: 12px 14px; font-weight: 800; }
+    details pre { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+    .math { overflow-x: auto; padding: 8px 0; }
+    svg { display: block; max-width: 100%; height: auto; color: var(--ink); }
+    svg text { fill: var(--muted); font-size: 13px; }
+    @media (max-width: 880px) {
+      .site-shell { display: block; }
+      .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      [data-sidebar="collapsed"] .sidebar { display: none; }
+      .sidebar-floating-toggle { left: 12px; }
+      .bar-row { grid-template-columns: 1fr; }
+      section { padding: 18px; }
+    }
+  </style>
+
+  <meta name="description" content="Frozen V5 missing-measurement result with no external support, retained as a negative validation outcome.">
+  <link rel="canonical" href="https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/missing_modality_transfer_presentation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Missing-measurement V5 external-test result | Battery DRT Research Outputs">
+  <meta property="og:description" content="Frozen V5 missing-measurement result with no external support, retained as a negative validation outcome.">
+  <meta property="og:url" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/missing_modality_transfer_presentation.html">
+  <meta property="og:image" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/sources/downloads/plot/40-outputs-experiments-calb-l148n58a-01-graphs-section-11-time-series-vs-eis-2d-comparison-section-11-time-series-vs-eis-2d-comparison-png.png">
+  <meta property="og:image:alt" content="CALB time-series and measured EIS DRT comparison figure">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+<button class="sidebar-floating-toggle" type="button" data-sidebar-toggle aria-controls="site-navigation" aria-expanded="true" aria-label="Close menu" title="Close menu"><span data-sidebar-icon aria-hidden="true">&times;</span><span data-sidebar-label>Close</span></button>
+<div class="site-shell">
+  <aside class="sidebar" id="site-navigation" aria-label="Site navigation"><a class="brand" href="../index.html"><strong>Battery DRT Research Outputs</strong><span>Battery studies, results, limits, and sources</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><span>Dark mode</span><span class="toggle-state" data-theme-label>Off</span></button><div class="side-section">Start here</div>
+<a class="side-link" href="../index.html#project-summary">Project summary</a>
+<div class="side-section">Main study</div>
+<a class="side-link" href="../cross-dataset/">Cross-dataset study overview</a>
+<a class="side-link" href="../cross-dataset/early-versions/">Versions 1 to 3: early attempts</a>
+<a class="side-link" href="../cross-dataset/missing-measurement-v4/">Version 4</a>
+<a class="side-link" href="../cross-dataset/missing-measurement-v5/">Version 5</a>
+<a class="side-link" href="../cross-dataset/missing-measurement-v6/">Version 6</a>
+<a class="side-link" href="../cross-dataset/version-comparison/">Compare versions 1 to 6</a>
+<div class="side-section">Results and limitations</div>
+<a class="side-link" href="../cross-dataset/version-comparison/">Version results and limits</a>
+<a class="side-link" href="../external-validation/">External validation status</a>
+<a class="side-link" href="../datasets/">Dataset status map</a>
+<div class="side-section">Datasets and sources</div>
+<a class="side-link" href="../presentations/index.html#cambridge-molicell-eis">Cross-dataset evidence and figures</a>
+<a class="side-link" href="../cross-dataset/demo_pipeline_presentation.html#methodology">Cross-dataset methods and downloads</a>
+<a class="side-link" href="../sources/">Papers, data, and sources</a>
+<a class="side-link" href="../external-validation/dataset-exploration/">Dataset screening evidence</a>
+<div class="side-section">Backup study</div>
+<a class="side-link" href="../calb/">CALB project overview</a>
+<a class="side-link" href="../presentations/index.html#calb-study">CALB evidence and figures</a>
+<a class="side-link" href="../calb/manual/">CALB methods guide</a>
+<div class="side-section">Other studies</div>
+<a class="side-link" href="../presentations/index.html#lg-m50t-expt4">LG M50T Expt 4 health-feature study</a>
+<a class="side-link" href="../presentations/index.html#drt-pipeline">DIB time-domain DRT pilot</a>
+<div class="side-section">Glossary</div>
+<a class="side-link" href="../glossary/">Plain-language glossary</a></aside>
+  <div class="page-content">
+    <header>
+      <div class="kicker">Incomplete battery test data, professor-facing roadmap</div>
+      <h1>Predicting Missing Battery Measurements From Partial Test Data</h1>
+      <p class="lead">A frozen V5 research method for estimating a current EIS spectrum and SOH from a fresh reference spectrum plus a matched pulse-resistance change. Its external test failed, so it is not a generally validated method.</p>
+      <div class="button-row">
+        <a class="button" href="data/missing_modality_v5_chain_development_results.json" download>Development results</a>
+        <a class="button" href="data/missing_modality_v5_sicwell_one_shot_results.json" download>SiCWell result</a>
+        <a class="button" href="data/missing_modality_v5_sicwell_domain_failure_diagnostic.json" download>Domain diagnostic</a>
+      </div>
+    </header>
+<main><section class="skim-first-note"><strong>How to skim this page</strong><span>Read the result, physical meaning, limit, and next step first. Open implementation details only when needed.</span></section>
+  <section id="summary" class="note">
+    <h2>Bottom line</h2>
+    <p>V5 passed its internal development gate on eight held-out Leonardi cells. It then failed its frozen external test on SiCWell: the domain guard accepted 0 of 892 rows, so no external predictive score was released. Current verdict: <code>external_validation_failed</code>, <code>no support</code>.</p>
+    <p><strong>Blunt boundary:</strong> V5 is not generally validated. A prediction is an estimate, not an observed battery measurement.</p>
+    <div class="reader-path">
+      <div class="reader-card"><strong>Inputs</strong><p>A fresh EIS reference spectrum, a matched pulse-resistance change, and state of charge.</p></div>
+      <div class="reader-card"><strong>Outputs</strong><p>Estimated current EIS, chained SOH, uncertainty intervals, and a refusal status.</p></div>
+      <div class="reader-card"><strong>Internal result</strong><p>All 8 held-out Leonardi cells passed the chained SOH development gate.</p></div>
+      <div class="reader-card"><strong>External result</strong><p>SiCWell was outside the frozen domain, so every row was refused.</p></div>
+    </div>
+  </section>
+
+  <section id="inputs">
+    <h2>Inputs and outputs</h2>
+    <p>For each battery row, V5 needs a fresh same-cell EIS spectrum at 0.1 to 40 Hz, state of charge, and the percentage change in pulse resistance from a matched 5 to 10 second test. The pulse direction, duration, state of charge, and temperature must match.</p>
+    <div class="step-list">
+      <div class="step"><strong>Estimate current EIS</strong><p>The method estimates the real and imaginary parts of the later EIS spectrum on that fixed grid.</p></div>
+      <div class="step"><strong>Estimate SOH</strong><p>It feeds the estimated EIS, not measured current EIS, into its chained SOH model.</p></div>
+      <div class="step"><strong>State uncertainty or refuse</strong><p>Each output includes a development-calibrated 90% interval. Inputs outside the frozen domain are refused.</p></div>
+    </div>
+    <p>If a complete current EIS spectrum is supplied, V5 can also run a separate measured-EIS-to-SOH comparison. A partial current spectrum is refused.</p>
+  </section>
+
+  <section id="v5">
+    <h2>What V5 improved</h2>
+    <p>Earlier versions could use a measured current EIS spectrum when estimating SOH. That does not match the intended missing-measurement use case. V5 fixes this development mismatch: it trains the SOH chain using predicted EIS from other cells, adds 90% uncertainty intervals, freezes its inputs and model, and refuses out-of-domain rows instead of guessing.</p>
+  </section>
+
+  <section id="development">
+    <h2>What internal development showed</h2>
+    <p>On a nested leave-one-cell-out test, V5 trained on other Leonardi cells and kept one complete cell out at a time. The chained predicted-EIS-to-SOH path passed all 8 held-out cells. Its mean relative improvement over the baseline was 83.3%; its weakest held-out cell still improved by 71.4%.</p>
+    <p>This is useful development evidence because the SOH model did not receive measured current EIS. It is still evidence from one development family, not proof that the method transfers to other batteries.</p>
+  </section>
+
+  <section id="sicwell" class="note">
+    <h2>What the SiCWell external test showed</h2>
+    <p>V5 was frozen before SiCWell was inspected. The test joined 892 rows from 223 checkups across 26 cells. The unchanged domain guard accepted 0 rows and abstained from 892. With no accepted rows, there is no released external accuracy score.</p>
+    <p>The fresh SiCWell EIS shapes were far outside the frozen development domain, especially the normalized real impedance from 0.5 to 20 Hz. The frozen distance threshold was 0.406; even the nearest SiCWell row was outside it. The guard did its job by refusing to pretend that an out-of-domain prediction was trustworthy.</p>
+  </section>
+
+  <section id="boundary">
+    <h2>What this does not prove</h2>
+    <ul><li>It does not show that V5 works on SiCWell or on batteries in general.</li><li>It does not turn estimated EIS or SOH into observed measurements.</li><li>It does not justify widening the guard after seeing SiCWell.</li><li>It does not make SiCWell reusable as a clean V5 validation set.</li></ul>
+  </section>
+
+  <section id="next">
+    <h2>What would be needed next</h2>
+    <p>A future V6 could use SiCWell as development data, but it would need a different untouched external dataset. That kept-back test must link the same cell across fresh and later EIS, matched pulse resistance, and measured capacity or SOH. The V6 model, baseline, acceptance gates, and domain guard must be frozen before it is scored.</p>
+  </section>
+
+  <section id="terms">
+    <h2>Terms</h2>
+    <div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>EIS</td><td>A frequency-by-frequency electrical response measurement of a battery.</td></tr><tr><td>SOH</td><td>State of health, here a measured health or capacity target.</td></tr><tr><td>Domain guard</td><td>A fixed check that refuses inputs too unlike the development data.</td></tr><tr><td>Chained prediction</td><td>Predict EIS first, then use that predicted EIS to estimate SOH.</td></tr><tr><td>Abstain</td><td>Return no prediction because the input is outside the method&#x27;s defined domain.</td></tr></tbody></table></div>
+  </section>
+</main>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f5f7f6;
+  --paper: #ffffff;
+  --ink: #182026;
+  --muted: #5a6975;
+  --line: #d8dfdf;
+  --accent: #0d766d;
+  --warn: #a5481a;
+  --code: #edf2f1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.58;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 34px 22px 70px;
+}
+
+article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 34px;
+  box-shadow: 0 14px 34px rgba(31, 47, 52, 0.08);
+}
+
+h1 {
+  margin: 0 0 18px;
+  color: #102326;
+  font-size: 34px;
+  line-height: 1.14;
+}
+
+h2 {
+  margin: 32px 0 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: #153134;
+  font-size: 23px;
+}
+
+h3 {
+  margin: 24px 0 8px;
+  color: var(--warn);
+  font-size: 18px;
+}
+
+p { margin: 10px 0; }
+a { color: var(--accent); }
+ul, ol { padding-left: 24px; }
+li { margin: 5px 0; }
+
+code {
+  background: var(--code);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 0.94em;
+}
+
+pre {
+  overflow-x: auto;
+  background: #132025;
+  color: #eff8f5;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 22px;
+  font-size: 0.95em;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { background: #edf2f1; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.meta {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 18px 0 28px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  background: #fbfcfb;
+}
+
+.card h3 { margin-top: 0; }
+
+@media (max-width: 720px) {
+  main { padding: 16px 10px 40px; }
+  article { padding: 22px 16px; }
+  h1 { font-size: 28px; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+<script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../../../../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+  <main><section class="skim-first-note"><strong>How to skim this page</strong><span>Read the result, physical meaning, limit, and next step first. Open implementation details only when needed.</span></section>
+    <article>
+      <h1>LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline</h1>
+      <p class="meta">Browser entry point for the generated report package. Markdown remains the source of truth.</p>
+      <h2>Blunt Verdict</h2>
+      <p>The analysis chain runs on processed LG M50T 21700 Expt 4 drive-cycle aging GITT, discharge-curve, and hybrid-pulse data.</p>
+      <p>GITT is the DRT-like feature track. Discharge and hybrid traces are health-feature tracks, not DRT proof.</p>
+      <p>It still does not provide EIS-derived DRT validation. Do not sell it as validated physics.</p>
+      <h2>Read First</h2>
+      <ul><li><a href="00_Docs/README.html">Documentation map</a></li></ul>
+      <ul><li><a href="00_Docs/METHOD_AND_LIMITS.html">Method and limits</a></li></ul>
+      <ul><li><a href="00_Docs/VIABILITY_REPORT.html">Viability report</a></li></ul>
+      <ul><li><a href="00_Docs/REPORT_INDEX.html">Report index</a></li></ul>
+      <ul><li><a href="00_Docs/REPRODUCIBILITY.html">Reproducibility</a></li></ul>
+      <h2>Section Reports</h2>
+      <div class="grid">
+<section class="card">
+<h3>first-slice protocol inventory</h3>
+<p><a href="02_Section_Results/Section_01_Data_Audit/section_1_data_audit_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, first-slice protocol inventory</a></p>
+<p><a href="02_Section_Results/Section_01_Data_Audit/section_1_data_audit_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_1_data_audit.png"><img src="01_Graphs/section_1_data_audit.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, first-slice protocol inventory graph"></a>
+</section>
+<section class="card">
+<h3>file and protocol screen</h3>
+<p><a href="02_Section_Results/Section_02_File_Screen/section_2_file_screen_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, file and protocol screen</a></p>
+<p><a href="02_Section_Results/Section_02_File_Screen/section_2_file_screen_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_2_file_screen.png"><img src="01_Graphs/section_2_file_screen.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, file and protocol screen graph"></a>
+</section>
+<section class="card">
+<h3>HPPC window finder</h3>
+<p><a href="02_Section_Results/Section_03_GITT_Window_Finder/section_3_gitt_window_finder_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, HPPC window finder</a></p>
+<p><a href="02_Section_Results/Section_03_GITT_Window_Finder/section_3_gitt_window_finder_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_3_gitt_window_plot.png"><img src="01_Graphs/section_3_gitt_window_plot.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, HPPC window finder graph"></a>
+</section>
+<section class="card">
+<h3>HPPC candidate fit</h3>
+<p><a href="02_Section_Results/Section_04_GITT_Candidate_Fit/section_4_gitt_candidate_fit_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, HPPC candidate fit</a></p>
+<p><a href="02_Section_Results/Section_04_GITT_Candidate_Fit/section_4_gitt_candidate_fit_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_4_gitt_candidate_fit_plot.png"><img src="01_Graphs/section_4_gitt_candidate_fit_plot.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, HPPC candidate fit graph"></a>
+</section>
+<section class="card">
+<h3>EIS DRT baseline</h3>
+<p><a href="02_Section_Results/Section_05_GITT_Batch/section_5_gitt_batch_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, EIS DRT baseline</a></p>
+<p><a href="02_Section_Results/Section_05_GITT_Batch/section_5_gitt_batch_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_5_gitt_batch_summary.png"><img src="01_Graphs/section_5_gitt_batch_summary.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, EIS DRT baseline graph"></a>
+</section>
+<section class="card">
+<h3>time-domain versus EIS bridge comparison</h3>
+<p><a href="02_Section_Results/Section_06_Model_Sensitivity/section_6_model_sensitivity_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, time-domain versus EIS bridge comparison</a></p>
+<p><a href="02_Section_Results/Section_06_Model_Sensitivity/section_6_model_sensitivity_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_6_model_sensitivity.png"><img src="01_Graphs/section_6_model_sensitivity.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, time-domain versus EIS bridge comparison graph"></a>
+</section>
+<section class="card">
+<h3>lambda sensitivity check</h3>
+<p><a href="02_Section_Results/Section_07_Raw_Conversion_Check/section_7_raw_conversion_check_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, lambda sensitivity check</a></p>
+<p><a href="02_Section_Results/Section_07_Raw_Conversion_Check/section_7_raw_conversion_check_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_7_raw_window_plot.png"><img src="01_Graphs/section_7_raw_window_plot.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, lambda sensitivity check graph"></a>
+</section>
+<section class="card">
+<h3>combined EIS and time-domain DRT prototype</h3>
+<p><a href="02_Section_Results/Section_08_Health_Label_Join/section_8_health_label_join_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, combined EIS and time-domain DRT prototype</a></p>
+<p><a href="02_Section_Results/Section_08_Health_Label_Join/section_8_health_label_join_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_8_health_label_join.png"><img src="01_Graphs/section_8_health_label_join.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, combined EIS and time-domain DRT prototype graph"></a>
+</section>
+<section class="card">
+<h3>time-series 2D DRT surface</h3>
+<p><a href="02_Section_Results/Section_09_Held_Out_Cell_Validation/section_9_held_out_cell_validation_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, time-series 2D DRT surface</a></p>
+<p><a href="02_Section_Results/Section_09_Held_Out_Cell_Validation/section_9_held_out_cell_validation_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_9_held_out_cell_validation.png"><img src="01_Graphs/section_9_held_out_cell_validation.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, time-series 2D DRT surface graph"></a>
+</section>
+<section class="card">
+<h3>EIS 2D DRT surface</h3>
+<p><a href="02_Section_Results/Section_10_Trend_Consistency/section_10_trend_consistency_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, EIS 2D DRT surface</a></p>
+<p><a href="02_Section_Results/Section_10_Trend_Consistency/section_10_trend_consistency_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_10_trend_consistency.png"><img src="01_Graphs/section_10_trend_consistency.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, EIS 2D DRT surface graph"></a>
+</section>
+<section class="card">
+<h3>time-series versus EIS 2D comparison</h3>
+<p><a href="02_Section_Results/Section_11_Discharge_Curve_Features/section_11_discharge_curve_features_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, time-series versus EIS 2D comparison</a></p>
+<p><a href="02_Section_Results/Section_11_Discharge_Curve_Features/section_11_discharge_curve_features_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_11_discharge_curve_features.png"><img src="01_Graphs/section_11_discharge_curve_features.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, time-series versus EIS 2D comparison graph"></a>
+</section>
+<section class="card">
+<h3>multi-cell 2D batch check</h3>
+<p><a href="02_Section_Results/Section_12_Hybrid_Pulse_Features/section_12_hybrid_pulse_features_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, multi-cell 2D batch check</a></p>
+<p><a href="02_Section_Results/Section_12_Hybrid_Pulse_Features/section_12_hybrid_pulse_features_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_12_hybrid_pulse_features.png"><img src="01_Graphs/section_12_hybrid_pulse_features.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, multi-cell 2D batch check graph"></a>
+</section>
+<section class="card">
+<h3>multi-temperature 2D batch check</h3>
+<p><a href="02_Section_Results/Section_13_Multi_Protocol_Validation/section_13_multi_protocol_validation_report.html">LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, multi-temperature 2D batch check</a></p>
+<p><a href="02_Section_Results/Section_13_Multi_Protocol_Validation/section_13_multi_protocol_validation_report.md">Markdown source</a></p>
+<a href="01_Graphs/section_13_multi_protocol_validation.png"><img src="01_Graphs/section_13_multi_protocol_validation.png" alt="LG M50T 21700 Expt 4 drive-cycle aging Time-Series DRT Pipeline, multi-temperature 2D batch check graph"></a>
+</section>
+      </div>
+      <h2>Run Summary</h2>
+      <details class="implementation-details"><summary>Show implementation details</summary><pre><code>{
+  &quot;section_1_data_audit&quot;: {
+    &quot;converted_root&quot;: &quot;[local path redacted]
+    &quot;raw_root&quot;: &quot;[local path redacted]
+    &quot;conversion_manifest_rows&quot;: 305,
+    &quot;converted_status_counts&quot;: {
+      &quot;converted_existing&quot;: 305
+    },
+    &quot;converted_extension_counts&quot;: {
+      &quot;.mpt&quot;: 304,
+      &quot;.csv&quot;: 1
+    },
+    &quot;processed_timeseries_files&quot;: 280,
+    &quot;processed_family_counts&quot;: {
+      &quot;0.1C Voltage Curves&quot;: 80,
+      &quot;GITT Voltage Curves&quot;: 80,
+      &quot;Hybrid CC-Pulse Voltage Curves&quot;: 80,
+      &quot;0.5C Voltage Curves&quot;: 40
+    },
+    &quot;performance_summary_rows&quot;: 80,
+    &quot;raw_performance_check_file_count&quot;: 666
+  },
+  &quot;section_2_file_screen&quot;: {
+    &quot;files_screened&quot;: 5,
+    &quot;files_completed&quot;: 5,
+    &quot;files_errored&quot;: 0
+  },
+  &quot;section_3_gitt_window_finder&quot;: {
+    &quot;input_path&quot;: &quot;[local path redacted]
+    &quot;relative_path&quot;: &quot;[local path redacted]
+    &quot;columns&quot;: {
+      &quot;time_s&quot;: &quot;Time (s)&quot;,
+      &quot;current_a&quot;: &quot;Current (mA)&quot;,
+      &quot;voltage_v&quot;: &quot;Voltage (V)&quot;,
+      &quot;temperature_c&quot;: &quot;Temperature (degC)&quot;
+    },
+    &quot;rows_loaded_after_cleaning&quot;: 176270,
+    &quot;time_start_s&quot;: 0.0,
+    &quot;time_stop_s&quot;: 116442.71814585019,
+    &quot;duration_s&quot;: 116442.71814585019,
+    &quot;median_dt_s&quot;: 1.0000001042790245,
+    &quot;rest_current_threshold_a&quot;: 0.05,
+    &quot;step_current_threshold_a&quot;: 0.12496340499999999,
+    &quot;current_min_a&quot;: -2.5004492,
+    &quot;current_max_a&quot;: 0.0,
+    &quot;voltage_min_v&quot;: 2.4999781,
+    &quot;voltage_max_v&quot;: 4.1849165,
+    &quot;candidate_count&quot;: 25,
+    &quot;accepted_count&quot;: 25
+  },
+  &quot;section_4_gitt_candidate_fit&quot;: {
+    &quot;input_path&quot;: &quot;[local path redacted]
+    &quot;relative_path&quot;: &quot;[local path redacted]
+    &quot;column_mapping&quot;: {
+      &quot;time_s&quot;: &quot;Time (s)&quot;,
+      &quot;current_a&quot;: &quot;Current (mA)&quot;,
+      &quot;voltage_v&quot;: &quot;Voltage (V)&quot;,
+      &quot;temperature_c&quot;: &quot;Temperature (degC)&quot;
+    },
+    &quot;candidate&quot;: {
+      &quot;candidate_id&quot;: 13,
+      &quot;accepted&quot;: true,
+      &quot;start_idx&quot;: 85218,
+      &quot;end_idx&quot;: 88101,
+      &quot;start_time_s&quot;: 47400.016944171,
+      &quot;end_time_s&quot;: 47688.196974228194,
+      &quot;pulse_duration_s&quot;: 288.1800300571995,
+      &quot;pre_rest_s&quot;: 3660.084381773202,
+      &quot;post_rest_s&quot;: 3659.8223817484095,
+      &quot;median_current_a&quot;: -2.4984810000000004,
+      &quot;current_step_a&quot;: -2.4992681,
+      &quot;max_abs_step_a&quot;: 2.4992681,
+      &quot;voltage_span_v&quot;: 0.0882582000000002,
+      &quot;temperature_drift_c&quot;: 2.3799680000000016,
+      &quot;median_dt_s&quot;: 1.0000001042790243,
+      &quot;tau_min_s&quot;: 2.000000208558049,
+      &quot;tau_max_s&quot;: 1316.0008039352033,
+      &quot;excitation_score&quot;: 77.24067149793954
+    },
+    &quot;include_pre_s&quot;: 120.0,
+    &quot;include_post_s&quot;: 900.0,
+    &quot;lambda_value&quot;: 0.001,
+    &quot;baseline_mode&quot;: &quot;charge&quot;,
+    &quot;fit_rows&quot;: 4444,
+    &quot;trend_info&quot;: {
+      &quot;offset_v&quot;: 3.642289425091754,
+      &quot;drift_v_per_as&quot;: 5.3574392947077525e-05
+    },
+    &quot;r0_ohm&quot;: 0.027539871739480894,
+    &quot;rmse_v&quot;: 0.0002815649580452951,
+    &quot;rmse_mv&quot;: 0.2815649580452951,
+    &quot;tau_min_s&quot;: 0.2000000211846782,
+    &quot;tau_max_s&quot;: 435.44804541954124,
+    &quot;n_tau&quot;: 72,
+    &quot;top_recovered_peaks&quot;: [
+      {
+        &quot;tau_s&quot;: 44.84027669205974,
+        &quot;gamma_ohm&quot;: 0.007962807989804309
+      },
+      {
+        &quot;tau_s&quot;: 227.43628686742406,
+        &quot;gamma_ohm&quot;: 0.004507490977217634
+      },
+      {
+        &quot;tau_s&quot;: 253.43846018505087,
+        &quot;gamma_ohm&quot;: 0.004421721893289679
+      },
+      {
+        &quot;tau_s&quot;: 40.2397727065717,
+        &quot;gamma_ohm&quot;: 0.003975629172133104
+      },
+      {
+        &quot;tau_s&quot;: 4.143691908066363,
+        &quot;gamma_ohm&quot;: 0.0011254117430638318
+      },
+      {
+        &quot;tau_s&quot;: 0.6579160101623993,
+        &quot;gamma_ohm&quot;: 0.0009518749025284338
+      }
+    ],
+    &quot;broad_band_summary&quot;: [
+      {
+        &quot;band&quot;: &quot;fast_band_4_to_16_s&quot;,
+        &quot;tau_start_s&quot;: 4.0,
+        &quot;tau_stop_s&quot;: 16.0,
+        &quot;gamma_sum_ohm&quot;: 0.00200597151971256
+      },
+      {
+        &quot;band&quot;: &quot;mid_band_25_to_90_s&quot;,
+        &quot;tau_start_s&quot;: 25.0,
+        &quot;tau_stop_s&quot;: 90.0,
+        &quot;gamma_sum_ohm&quot;: 0.011938437161937413
+      },
+      {
+        &quot;band&quot;: &quot;slow_band_90_to_450_s&quot;,
+        &quot;tau_start_s&quot;: 90.0,
+        &quot;tau_stop_s&quot;: 450.0,
+        &quot;gamma_sum_ohm&quot;: 0.008929212870507314
+      }
+    ]
+  },
+  &quot;section_5_gitt_batch&quot;: {
+    &quot;files_requested&quot;: 40,
+    &quot;files_completed&quot;: 40,
+    &quot;files_errored&quot;: 0,
+    &quot;median_rmse_mv&quot;: 1.307120059971468,
+    &quot;median_r0_ohm&quot;: 0.02901738837426835
+  },
+  &quot;section_6_model_sensitivity&quot;: {
+    &quot;settings_tested&quot;: 12,
+    &quot;rmse_min_mv&quot;: 0.24348731932838874,
+    &quot;rmse_max_mv&quot;: 6.052494669656816,
+    &quot;main_peak_tau_min_s&quot;: 44.84027669205974,
+    &quot;main_peak_tau_max_s&quot;: 435.44804541954124
+  },
+  &quot;section_7_raw_conversion_check&quot;: {
+    &quot;input_path&quot;: &quot;[local path redacted]
+    &quot;relative_path&quot;: &quot;[local converted data not published]&quot;,
+    &quot;columns&quot;: {
+      &quot;time_s&quot;: &quot;time/s&quot;,
+      &quot;current_a&quot;: &quot;I/mA&quot;,
+      &quot;voltage_v&quot;: &quot;Ecell/V&quot;,
+      &quot;temperature_c&quot;: &quot;Temperature/\u00b0C&quot;
+    },
+    &quot;rows_loaded_after_cleaning&quot;: 78183,
+    &quot;time_start_s&quot;: 0.0,
+    &quot;time_stop_s&quot;: 104736.1930842283,
+    &quot;duration_s&quot;: 104736.1930842283,
+    &quot;median_dt_s&quot;: 1.0000000475047273,
+    &quot;rest_current_threshold_a&quot;: 0.05,
+    &quot;step_current_threshold_a&quot;: 0.100038545,
+    &quot;current_min_a&quot;: -0.50021991,
+    &quot;current_max_a&quot;: 1.5074998,
+    &quot;voltage_min_v&quot;: 2.4999781,
+    &quot;voltage_max_v&quot;: 4.2002296,
+    &quot;candidate_count&quot;: 3,
+    &quot;accepted_count&quot;: 3
+  },
+  &quot;section_8_health_label_join&quot;: {
+    &quot;rows&quot;: 40,
+    &quot;cells&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;,
+      &quot;D&quot;,
+      &quot;E&quot;,
+      &quot;F&quot;,
+      &quot;G&quot;,
+      &quot;H&quot;
+    ],
+    &quot;rpts&quot;: [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    &quot;temperature_groups_c&quot;: [
+      10.0,
+      25.0,
+      40.0
+    ],
+    &quot;correlations_computed&quot;: 63,
+    &quot;strongest_abs_spearman&quot;: [
+      {
+        &quot;feature&quot;: &quot;r0_ohm&quot;,
+        &quot;label&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;n&quot;: 40,
+        &quot;pearson_r&quot;: 0.972369609316321,
+        &quot;spearman_r&quot;: 0.9705440900562854
+      },
+      {
+        &quot;feature&quot;: &quot;r0_ohm&quot;,
+        &quot;label&quot;: &quot;soh&quot;,
+        &quot;n&quot;: 40,
+        &quot;pearson_r&quot;: -0.7877936360070606,
+        &quot;spearman_r&quot;: -0.8773849012591797
+      },
+      {
+        &quot;feature&quot;: &quot;r0_ohm&quot;,
+        &quot;label&quot;: &quot;charge_throughput_ah&quot;,
+        &quot;n&quot;: 40,
+        &quot;pearson_r&quot;: 0.7415176595716029,
+        &quot;spearman_r&quot;: 0.8602440626987277
+      },
+      {
+        &quot;feature&quot;: &quot;r0_ohm&quot;,
+        &quot;label&quot;: &quot;energy_throughput_wh&quot;,
+        &quot;n&quot;: 40,
+        &quot;pearson_r&quot;: 0.741785557947841,
+        &quot;spearman_r&quot;: 0.859490619245521
+      },
+      {
+        &quot;feature&quot;: &quot;r0_ohm&quot;,
+        &quot;label&quot;: &quot;days_degradation&quot;,
+        &quot;n&quot;: 40,
+        &quot;pearson_r&quot;: 0.7466538568904338,
+        &quot;spearman_r&quot;: 0.8526309607265051
+      },
+      {
+        &quot;feature&quot;: &quot;r0_ohm&quot;,
+        &quot;label&quot;: &quot;c2_capacity_mah&quot;,
+        &quot;n&quot;: 40,
+        &quot;pearson_r&quot;: -0.7625064692926606,
+        &quot;spearman_r&quot;: -0.8467166979362103
+      },
+      {
+        &quot;feature&quot;: &quot;r0_ohm&quot;,
+        &quot;label&quot;: &quot;c10_capacity_mah&quot;,
+        &quot;n&quot;: 40,
+        &quot;pearson_r&quot;: -0.7761201171423007,
+        &quot;spearman_r&quot;: -0.8463414634146341
+      },
+      {
+        &quot;feature&quot;: &quot;rmse_mv&quot;,
+        &quot;label&quot;: &quot;days_degradation&quot;,
+        &quot;n&quot;: 40,
+        &quot;pearson_r&quot;: 0.42968003789852177,
+        &quot;spearman_r&quot;: 0.5224704689481778
+      }
+    ]
+  },
+  &quot;section_9_held_out_cell_validation&quot;: {
+    &quot;input_rows&quot;: 40,
+    &quot;prediction_rows&quot;: 1260,
+    &quot;metric_rows&quot;: 36,
+    &quot;incremental_value_rows&quot;: 18,
+    &quot;drt_increment_positive_rows&quot;: 2,
+    &quot;best_skill_rows&quot;: [
+      {
+        &quot;n&quot;: 30,
+        &quot;mae&quot;: 0.0003941186895813733,
+        &quot;rmse&quot;: 0.0005243616532040845,
+        &quot;baseline_mae&quot;: 0.0020566307296713124,
+        &quot;skill_vs_baseline_mae&quot;: 0.8083668186537499,
+        &quot;validation_scope&quot;: &quot;within_temperature&quot;,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;r0_only&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.0004248195400360027,
+        &quot;rmse&quot;: 0.00059751521680821,
+        &quot;baseline_mae&quot;: 0.001851219321297414,
+        &quot;skill_vs_baseline_mae&quot;: 0.7705190653810425,
+        &quot;validation_scope&quot;: &quot;global&quot;,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;drt_plus_r0_voltage&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.00046443503587959933,
+        &quot;rmse&quot;: 0.0006753409680029884,
+        &quot;baseline_mae&quot;: 0.001851219321297414,
+        &quot;skill_vs_baseline_mae&quot;: 0.7491193882126818,
+        &quot;validation_scope&quot;: &quot;global&quot;,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;r0_only&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.0004699134558686157,
+        &quot;rmse&quot;: 0.0007278553496397069,
+        &quot;baseline_mae&quot;: 0.001851219321297414,
+        &quot;skill_vs_baseline_mae&quot;: 0.7461600306011931,
+        &quot;validation_scope&quot;: &quot;global&quot;,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;r0_plus_voltage&quot;
+      },
+      {
+        &quot;n&quot;: 30,
+        &quot;mae&quot;: 0.0005231097591477729,
+        &quot;rmse&quot;: 0.0007921142194088795,
+        &quot;baseline_mae&quot;: 0.0020566307296713124,
+        &quot;skill_vs_baseline_mae&quot;: 0.7456472124038643,
+        &quot;validation_scope&quot;: &quot;within_temperature&quot;,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;drt_plus_r0&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.0005212062949559277,
+        &quot;rmse&quot;: 0.0007437069748530873,
+        &quot;baseline_mae&quot;: 0.001851219321297414,
+        &quot;skill_vs_baseline_mae&quot;: 0.7184524335070985,
+        &quot;validation_scope&quot;: &quot;global&quot;,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;drt_plus_r0&quot;
+      },
+      {
+        &quot;n&quot;: 30,
+        &quot;mae&quot;: 0.0010761549407767306,
+        &quot;rmse&quot;: 0.0019197751078375632,
+        &quot;baseline_mae&quot;: 0.0020566307296713124,
+        &quot;skill_vs_baseline_mae&quot;: 0.47673885970345287,
+        &quot;validation_scope&quot;: &quot;within_temperature&quot;,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;drt_plus_r0_voltage&quot;
+      },
+      {
+        &quot;n&quot;: 30,
+        &quot;mae&quot;: 147.43836372675528,
+        &quot;rmse&quot;: 183.20429890355965,
+        &quot;baseline_mae&quot;: 277.3071962062775,
+        &quot;skill_vs_baseline_mae&quot;: 0.4683211768616279,
+        &quot;validation_scope&quot;: &quot;within_temperature&quot;,
+        &quot;target&quot;: &quot;c10_capacity_mah&quot;,
+        &quot;feature_set&quot;: &quot;drt_plus_r0&quot;
+      }
+    ]
+  },
+  &quot;section_10_trend_consistency&quot;: {
+    &quot;input_rows&quot;: 40,
+    &quot;correlation_rows&quot;: 160,
+    &quot;expected_direction_checks&quot;: 32,
+    &quot;expected_direction_pass&quot;: 28,
+    &quot;expected_direction_pass_ratio&quot;: 0.875
+  },
+  &quot;section_11_discharge_curve_features&quot;: {
+    &quot;files_requested&quot;: 120,
+    &quot;files_completed&quot;: 120,
+    &quot;files_errored&quot;: 0,
+    &quot;family_counts&quot;: {
+      &quot;0.1C Voltage Curves&quot;: 80,
+      &quot;0.5C Voltage Curves&quot;: 40
+    }
+  },
+  &quot;section_12_hybrid_pulse_features&quot;: {
+    &quot;files_requested&quot;: 80,
+    &quot;files_completed&quot;: 80,
+    &quot;files_errored&quot;: 0,
+    &quot;rate_counts&quot;: {
+      &quot;0p5c&quot;: 40,
+      &quot;1c&quot;: 40
+    }
+  },
+  &quot;section_13_multi_protocol_validation&quot;: {
+    &quot;feature_table_rows&quot;: 80,
+    &quot;prediction_rows&quot;: 600,
+    &quot;metric_rows&quot;: 11,
+    &quot;feature_counts&quot;: {
+      &quot;discharge_only&quot;: 10,
+      &quot;hybrid_only&quot;: 10,
+      &quot;gitt_only&quot;: 6,
+      &quot;all_protocols&quot;: 26
+    },
+    &quot;leakage_audit_rows&quot;: 156,
+    &quot;excluded_target_proxy_features&quot;: 16,
+    &quot;best_skill_rows&quot;: [
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 25.557902173964827,
+        &quot;rmse&quot;: 35.59900870531325,
+        &quot;baseline_mae&quot;: 248.66738596206355,
+        &quot;skill_vs_baseline_mae&quot;: 0.8972205298451807,
+        &quot;target&quot;: &quot;c10_capacity_mah&quot;,
+        &quot;feature_set&quot;: &quot;hybrid_only&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.006115478363409236,
+        &quot;rmse&quot;: 0.008797741865084831,
+        &quot;baseline_mae&quot;: 0.05018015767251797,
+        &quot;skill_vs_baseline_mae&quot;: 0.878129550661845,
+        &quot;target&quot;: &quot;soh&quot;,
+        &quot;feature_set&quot;: &quot;hybrid_only&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.0005195353105595518,
+        &quot;rmse&quot;: 0.0007387346964850724,
+        &quot;baseline_mae&quot;: 0.0018512193212974156,
+        &quot;skill_vs_baseline_mae&quot;: 0.7193550733926877,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;gitt_only&quot;
+      },
+      {
+        &quot;n&quot;: 80,
+        &quot;mae&quot;: 0.017547621735121813,
+        &quot;rmse&quot;: 0.042774619671119764,
+        &quot;baseline_mae&quot;: 0.049466686789073344,
+        &quot;skill_vs_baseline_mae&quot;: 0.645263855856263,
+        &quot;target&quot;: &quot;soh&quot;,
+        &quot;feature_set&quot;: &quot;all_protocols&quot;
+      },
+      {
+        &quot;n&quot;: 80,
+        &quot;mae&quot;: 88.00491015398875,
+        &quot;rmse&quot;: 194.4335689319517,
+        &quot;baseline_mae&quot;: 244.71141392915052,
+        &quot;skill_vs_baseline_mae&quot;: 0.6403726792266904,
+        &quot;target&quot;: &quot;c10_capacity_mah&quot;,
+        &quot;feature_set&quot;: &quot;all_protocols&quot;
+      },
+      {
+        &quot;n&quot;: 80,
+        &quot;mae&quot;: 130.43841789535657,
+        &quot;rmse&quot;: 272.4271773754325,
+        &quot;baseline_mae&quot;: 244.71141392915052,
+        &quot;skill_vs_baseline_mae&quot;: 0.466970437541089,
+        &quot;target&quot;: &quot;c10_capacity_mah&quot;,
+        &quot;feature_set&quot;: &quot;discharge_only&quot;
+      },
+      {
+        &quot;n&quot;: 80,
+        &quot;mae&quot;: 0.026668795968955033,
+        &quot;rmse&quot;: 0.0584750187767346,
+        &quot;baseline_mae&quot;: 0.049466686789073344,
+        &quot;skill_vs_baseline_mae&quot;: 0.46087361616371925,
+        &quot;target&quot;: &quot;soh&quot;,
+        &quot;feature_set&quot;: &quot;discharge_only&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.001012132792978033,
+        &quot;rmse&quot;: 0.0021971727739351988,
+        &quot;baseline_mae&quot;: 0.0018512193212974156,
+        &quot;skill_vs_baseline_mae&quot;: 0.45326154425144716,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;all_protocols&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.02840071168477169,
+        &quot;rmse&quot;: 0.04239079471043588,
+        &quot;baseline_mae&quot;: 0.04925979949220335,
+        &quot;skill_vs_baseline_mae&quot;: 0.42345052197650856,
+        &quot;target&quot;: &quot;soh&quot;,
+        &quot;feature_set&quot;: &quot;gitt_only&quot;
+      },
+      {
+        &quot;n&quot;: 40,
+        &quot;mae&quot;: 0.001081053795835112,
+        &quot;rmse&quot;: 0.0018608897746645906,
+        &quot;baseline_mae&quot;: 0.0018512193212974156,
+        &quot;skill_vs_baseline_mae&quot;: 0.41603148616801267,
+        &quot;target&quot;: &quot;resistance_0p1s_ohm&quot;,
+        &quot;feature_set&quot;: &quot;discharge_only&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+      <p>HTML files exported: 33</p>
+    </article>
+  </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

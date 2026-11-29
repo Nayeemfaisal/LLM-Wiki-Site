@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Optional authoring source for the submitted editable presentation",
+  "dependencies": {
+    "@oai/artifact-tool": "2.8.188"
+  }
+}

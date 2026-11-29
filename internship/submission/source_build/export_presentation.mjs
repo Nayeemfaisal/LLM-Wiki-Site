@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {Presentation,PresentationFile,registerPdfFontFace} from '@oai/artifact-tool';
+import {buildBatch} from './presentation_builder.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const p=Presentation.create({slideSize:{width:1600,height:900}});p.slides.keep([]);
+const defs=JSON.parse(await fs.readFile(root+'/source_build/slides.json','utf8'));
+await buildBatch({presentation:p,input:{start:0,end:defs.length}});
+await fs.mkdir(root+'/documents',{recursive:true});
+await (await PresentationFile.exportPptx(p)).save(root+'/documents/THA_Internship_Scientific_Presentation.pptx');
+console.log('Exported '+p.slides.items.length+' editable slides.');

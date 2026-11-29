@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CALB L148N58A Meeting Progress Brief</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5f6b76;
+      --line: #d9e0e6;
+      --paper: #f6f8fa;
+      --panel: #ffffff;
+      --panel-strong: #ffffff;
+      --note-bg: #fff8f0;
+      --code-bg: #eef2f5;
+      --table-head: #edf3f8;
+      --blue: #225f9f;
+      --green: #137458;
+      --orange: #b85f17;
+      --red: #a83d4a;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e6edf3;
+      --muted: #a7b3bf;
+      --line: #2d3844;
+      --paper: #0f141a;
+      --panel: #151c24;
+      --panel-strong: #10161d;
+      --note-bg: #241b12;
+      --code-bg: #1f2a35;
+      --table-head: #1c2a36;
+      --blue: #78b7ff;
+      --green: #58d39d;
+      --orange: #f0a35a;
+      --red: #f08490;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-left: 260px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+    .deck-nav {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 260px;
+      overflow-y: auto;
+      padding: 18px 16px;
+      background: var(--panel-strong);
+      border-right: 1px solid var(--line);
+    }
+    .brand {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+    .brand span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .side-section {
+      margin: 18px 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .deck-nav a {
+      display: block;
+      min-height: 34px;
+      padding: 8px 10px;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .deck-nav a:hover {
+      border-color: var(--line);
+      background: var(--paper);
+    }
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 36px;
+      margin: 14px 0 8px;
+      padding: 8px 9px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .theme-toggle .toggle-state {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    header, main, footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-right: min(5vw, 48px);
+      padding-left: min(5vw, 48px);
+    }
+    header {
+      padding-top: 46px;
+      padding-bottom: 28px;
+      background: var(--panel-strong);
+      border-bottom: 1px solid var(--line);
+    }
+    main {
+      padding-top: 28px;
+      padding-bottom: 58px;
+    }
+    footer {
+      padding-top: 20px;
+      padding-bottom: 26px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    h1 {
+      max-width: 980px;
+      font-size: clamp(38px, 6vw, 72px);
+    }
+    h2 {
+      margin-top: 34px;
+      margin-bottom: 14px;
+      font-size: clamp(26px, 3.4vw, 40px);
+    }
+    h3 {
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 21px;
+    }
+    p, li {
+      max-width: 930px;
+      font-size: 18px;
+    }
+    code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      font-family: Consolas, Monaco, monospace;
+    }
+    .kicker {
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .lead {
+      max-width: 980px;
+      color: var(--muted);
+      font-size: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    .metric {
+      display: block;
+      margin: 8px 0;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1;
+      font-weight: 800;
+    }
+    .good { color: var(--green); }
+    .warn { color: var(--orange); }
+    .bad { color: var(--red); }
+    .label {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .note {
+      margin: 22px 0;
+      padding: 15px 17px;
+      border-left: 5px solid var(--orange);
+      background: var(--note-bg);
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      margin: 4px 6px 4px 0;
+      padding: 8px 12px;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      font-size: 14px;
+    }
+    .button:hover {
+      border-color: var(--blue);
+    }
+    table {
+      width: 100%;
+      margin: 20px 0;
+      border-collapse: collapse;
+      background: var(--panel);
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+    th { background: var(--table-head); }
+    figure {
+      margin: 26px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+    figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    @media (max-width: 850px) {
+      body { padding-left: 0; }
+      .deck-nav {
+        position: static;
+        width: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .grid, .grid.two { grid-template-columns: 1fr; }
+      p, li { font-size: 17px; }
+    }
+  </style>
+  <script>
+    (function () {
+      var key = "llm-wiki-theme";
+      function preferredTheme() {
+        try {
+          var saved = localStorage.getItem(key);
+          if (saved === "dark" || saved === "light") return saved;
+        } catch (error) {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        var label = document.querySelector("[data-theme-label]");
+        if (label) label.textContent = theme === "dark" ? "On" : "Off";
+      }
+      var initialTheme = preferredTheme();
+      applyTheme(initialTheme);
+      window.addEventListener("DOMContentLoaded", function () {
+        applyTheme(document.documentElement.dataset.theme || initialTheme);
+        var toggle = document.querySelector("[data-theme-toggle]");
+        if (!toggle) return;
+        toggle.addEventListener("click", function () {
+          var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          try { localStorage.setItem(key, next); } catch (error) {}
+          applyTheme(next);
+        });
+      });
+    })();
+  </script>
+
+  <meta name="description" content="Project progress, evidence development, unresolved questions, and external-validation boundary for the CALB study.">
+  <link rel="canonical" href="https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/03_Professor_Report/calb_l148n58a_meeting_progress_presentation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CALB project progress brief | Battery DRT Research Outputs">
+  <meta property="og:description" content="Project progress, evidence development, unresolved questions, and external-validation boundary for the CALB study.">
+  <meta property="og:url" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/03_Professor_Report/calb_l148n58a_meeting_progress_presentation.html">
+  <meta property="og:image" content="https://nayeemfaisal.github.io/LLM-Wiki-Site/sources/downloads/plot/40-outputs-experiments-calb-l148n58a-01-graphs-section-11-time-series-vs-eis-2d-comparison-section-11-time-series-vs-eis-2d-comparison-png.png">
+  <meta property="og:image:alt" content="CALB time-series and measured EIS DRT comparison figure">
+<script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+  <nav class="deck-nav" aria-label="Meeting brief sections">
+    <a class="brand" href="../../index.html"><strong>Battery DRT Research Outputs</strong><span>CALB meeting progress brief</span></a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><span>Dark mode</span><span class="toggle-state" data-theme-label>Off</span></button>
+    <div class="side-section">This Page</div>
+    <a href="#message">Meeting Message</a>
+    <a href="#one-minute">One-Minute Version</a>
+    <a href="#progress">Current Progress</a>
+    <a href="#method">What We Built</a>
+    <a href="#evidence">Evidence To Show</a>
+    <a href="#external">External Checks</a>
+    <a href="#limits">Limits</a>
+    <a href="#meeting-script">Meeting Script</a>
+    <a href="#questions">Questions To Ask</a>
+    <div class="side-section">Public Site</div>
+    <a href="../../presentations/">Presentation Index</a>
+    <a href="../data/">CALB L148N58A comprehensive characterization study data</a>
+    <a href="../manual/">CALB Manual</a>
+    <a href="../../external-validation/">External Dataset Checks</a>
+  </nav>
+
+  <header id="message">
+    <div class="kicker">Meeting brief</div>
+    <h1>CALB L148N58A Progress Update</h1>
+    <p class="lead">This is the meeting version of the project. The honest story is not "the method is validated." The honest story is stronger: we built the analysis chain, found a strong internal pulse-to-EIS bridge, then stress-tested the claim until the weak parts were visible.</p>
+  </header>
+
+  <main><section class="skim-first-note"><strong>How to skim this page</strong><span>Read the result, physical meaning, limit, and next step first. Open implementation details only when needed.</span></section>
+    <section class="note">
+      <strong>Use this framing:</strong> this is a research progress update, not a victory lap. The project has a defensible internal result on CALB. The external-validation story is still open and partly negative. That is not failure. That is the exact thing a serious project has to expose before writing claims.
+    </section>
+
+    <h2 id="one-minute">One-Minute Version</h2>
+    <p>We started with a rough idea: estimate DRT-like relaxation behavior from time-domain current and voltage data, then compare it with EIS-derived DRT. The early broad 2D comparisons were weak. Voltage fits could look decent while the gamma-shape agreement stayed poor. That was a warning sign.</p>
+    <p>The useful turn came when the work narrowed from broad "time-series DRT works" claims to a stricter pulse-to-EIS bridge on matched CALB HPPC and EIS records. The final frozen pulse-to-EIS rule adaptive tau-constrained rule passes all internal CALB rows across 10, 25, and 40 C. That is the strongest result.</p>
+    <p>The weak spot is transfer. Drive-cycle transfer does not beat a stronger ECM baseline, and the external dataset checks do not yet validate the fixed CALB rule. So the meeting line is simple: internal bridge evidence is strong, external validation is not solved, and the next decision is what evidence standard the professor wants before this becomes write-up material.</p>
+
+    <h2 id="progress">Current Progress Snapshot</h2>
+    <section class="grid">
+      <article class="card">
+        <div class="kicker">Internal CALB bridge</div>
+        <span class="metric good">246 / 246</span>
+        <p>frozen pulse-to-EIS rule quality-pass rows across 10, 25, and 40 C. Median bridge correlation is <code>0.928</code>, median OCV delta is about <code>3.3 mV</code>, and median time fit typical prediction error is about <code>3.1 mV</code>.</p>
+      </article>
+      <article class="card">
+        <div class="kicker">Drive-cycle transfer</div>
+        <span class="metric bad">12.1%</span>
+        <p>Fixed DRT wins against the stronger drive-cycle ECM baseline check ECM baseline on only <code>0.121</code> of drive-cycle rows. drive-cycle transfer test looked better, but drive-cycle ECM baseline check is the harder and fairer test.</p>
+      </article>
+      <article class="card">
+        <div class="kicker">External validation</div>
+        <span class="metric warn">Not solved</span>
+        <p>CALCE is blocked, RADAR4KIT returns <code>no support</code>, and Panasonic returns <code>no support</code>. Do not call this externally validated.</p>
+      </article>
+    </section>
+
+    <h2 id="method">What We Built</h2>
+    <section class="grid two">
+      <article class="card">
+        <h3>Pipeline</h3>
+        <p>The CALB package now parses the dataset, screens protocols, finds HPPC pulse/rest windows, fits a time-domain relaxation model, computes EIS-derived comparison targets, and writes section-by-section plots, CSVs, JSON summaries, and reports.</p>
+        <p>The point is traceability. A meeting reviewer can open a plot, then open the matching rows and summary file. That matters because vague plots are cheap. Reproducible evidence is not.</p>
+      </article>
+      <article class="card">
+        <h3>Scientific Claim</h3>
+        <p>The narrow claim is that matched CALB pulse windows can reproduce an EIS-aligned relaxation signature under the final frozen pulse-to-EIS rule. The broad claim, that this transfers cleanly to drive cycles or external datasets, is not supported yet.</p>
+        <p>This distinction is the whole project right now. If you blur it, the work sounds better for ten seconds and then collapses under questions.</p>
+      </article>
+    </section>
+
+    <h2>How The Result Evolved</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>What happened</th>
+          <th>What it taught us</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Early HPPC and EIS runs</td>
+          <td>The files loaded and the first pulse/EIS comparisons could be generated.</td>
+          <td>The analysis chain was technically viable, but early gamma-shape agreement was weak.</td>
+        </tr>
+        <tr>
+          <td>Broad 2D comparisons</td>
+          <td>Multi-cell and multi-temperature 2D surfaces ran, but median correlations were near zero or negative.</td>
+          <td>Good OCV matching and good voltage reconstruction are not enough. The DRT shape has to agree too.</td>
+        </tr>
+        <tr>
+          <td>Tau-constrained bridge</td>
+          <td>Constraining the time and EIS comparison to a defensible tau window produced the first strong bridge result.</td>
+          <td>The useful problem is narrower than the original ambition. Narrow is fine if it is true.</td>
+        </tr>
+        <tr>
+          <td>Final adaptive frozen pulse-to-EIS rule</td>
+          <td>The final rule passes all 246 internal CALB rows, with only 2 fallback rows.</td>
+          <td>This is the current best internal result and the one worth showing first.</td>
+        </tr>
+        <tr>
+          <td>Drive-cycle and external checks</td>
+          <td>Drive-cycle transfer loses to a stronger ECM baseline. External test analysis procedure checks do not validate the rule.</td>
+          <td>The honest next step is validation design, not more internal polish.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="evidence">Evidence To Show</h2>
+    <figure>
+      <img src="../01_Graphs/Section_33_Final_Rule_Adaptive_MultiTemp/section_33_adaptive_final_rule_multitemp.png" alt="frozen pulse-to-EIS rule adaptive final rule multi-temperature result">
+      <figcaption>Show this first. This is the strongest result: the adaptive final internal CALB pulse bridge passes all 246 rows across the temperature grid. Explain that this is internal CALB evidence, not external validation.</figcaption>
+    </figure>
+    <figure>
+      <img src="../01_Graphs/Section_36_Drive_Cycle_ECM_Baseline/section_36_drive_cycle_ecm_baseline.png" alt="drive-cycle ECM baseline check drive-cycle ECM baseline audit">
+      <figcaption>Show this before someone asks. drive-cycle transfer test looked supportive, but drive-cycle ECM baseline check compares against a stronger drive-cycle-fitted ECM baseline. The fixed DRT method loses that harder comparison.</figcaption>
+    </figure>
+    <figure>
+      <img src="../01_Graphs/Section_37_SOC_Alignment_Audit/section_37_soc_alignment_audit.png" alt="SOC alignment audit SOC alignment audit">
+      <figcaption>This explains the failure mode. The pulse bridge rows are tightly state-aligned, while the drive-cycle rows have much worse SOC alignment. That makes broad transfer claims risky.</figcaption>
+    </figure>
+
+    <h2 id="external">External Dataset Checks</h2>
+    <p>The external work is dataset check plus frozen-rule test analysis procedure testing. The important guardrail is that the frozen pulse-to-EIS rule should not be tuned after looking at external data. If we tune on the validation dataset, the result becomes self-deception with nicer plots.</p>
+    <section class="grid">
+      <article class="card">
+        <h3>CALCE Storage 25 C</h3>
+        <p><strong>Verdict:</strong> <code>blocked/inconclusive</code></p>
+        <p>CALCE has 24 same-join rows using frozen join keys, but 0 rows are runnable by frozen pulse-to-EIS rule in the current inputs. The missing piece is HPPC-compatible pulse windows tied to the same cell, temperature, storage period, and SOC evidence.</p>
+      </article>
+      <article class="card">
+        <h3>KIT/RADAR4KIT</h3>
+        <p><strong>Verdict:</strong> <code>no support</code></p>
+        <p>The corrected EIS addendum makes the test run possible. The run produces 456 frozen-rule rows and 411 quality-pass rows, but it does not beat the voltage-only baseline. That is useful negative evidence.</p>
+      </article>
+      <article class="card">
+        <h3>Panasonic 18650PF</h3>
+        <p><strong>Verdict:</strong> <code>no support</code></p>
+        <p>Panasonic is a smoke-test test analysis procedure case. It produced 33 frozen-rule rows and 0 quality-pass rows. It should not be sold as validation or aging support.</p>
+      </article>
+    </section>
+
+    <h2 id="limits">Claim Boundary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Allowed claim</th>
+          <th>Do not claim</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CALB internal bridge</td>
+          <td>The frozen pulse-to-EIS rule adaptive tau-constrained rule passes the internal CALB pulse-to-EIS bridge gate across the processed 10, 25, and 40 C grid.</td>
+          <td>That this proves external validity, SOH prediction, or aging prediction.</td>
+        </tr>
+        <tr>
+          <td>Drive cycles</td>
+          <td>Drive-cycle transfer was tested and then downgraded after the stronger ECM baseline audit.</td>
+          <td>That drive-cycle transfer test proves drive-cycle superiority. drive-cycle ECM baseline check says it does not.</td>
+        </tr>
+        <tr>
+          <td>CALCE</td>
+          <td>CALCE Storage 25 C has 24 same-join rows, but 0 frozen pulse-to-EIS rule-runnable rows in current inputs.</td>
+          <td>That CALCE validates the fixed rule.</td>
+        </tr>
+        <tr>
+          <td>RADAR4KIT</td>
+          <td>The corrected EIS addendum is locally usable, but the frozen test run gives <code>no support</code> because it fails to beat the voltage-only baseline.</td>
+          <td>That RADAR4KIT currently validates the fixed CALB rule.</td>
+        </tr>
+        <tr>
+          <td>Panasonic</td>
+          <td>Panasonic is a smoke-test test run, not support for the claim.</td>
+          <td>That it is aging validation or a successful repeat test on outside data.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="meeting-script">Meeting Script</h2>
+    <section class="grid two">
+      <article class="card">
+        <h3>Say This</h3>
+        <p>"The strongest result is the internal CALB pulse-to-EIS bridge. The final frozen pulse-to-EIS rule passes 246 of 246 rows across all three temperatures. But I am not claiming external validation yet. The drive-cycle and external checks are exactly where the claim gets weaker."</p>
+        <p>"The next decision is not whether we can make another plot. It is what validation standard we want: which dataset, which baseline, and which limit of the evidence."</p>
+      </article>
+      <article class="card">
+        <h3>Do Not Say This</h3>
+        <p>"The method is validated." It is not.</p>
+        <p>"This predicts SOH." It does not, at least not from the current CALB evidence.</p>
+        <p>"Drive-cycle transfer works." drive-cycle ECM baseline check says the stronger ECM baseline beats fixed DRT on most rows.</p>
+      </article>
+    </section>
+
+    <h2>Likely Questions And Better Answers</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>If they ask</th>
+          <th>Answer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>What is the actual contribution?</td>
+          <td>A reproducible CALB analysis chain plus a strong internal pulse-to-EIS bridge result, with explicit failure audits instead of vague success claims.</td>
+        </tr>
+        <tr>
+          <td>Why not claim validation?</td>
+          <td>Because external datasets have not passed the fixed rule. CALCE is blocked, RADAR4KIT gives no support, and Panasonic gives no support.</td>
+        </tr>
+        <tr>
+          <td>Why did the drive-cycle result weaken?</td>
+          <td>The fixed DRT method looked good against a weaker baseline, but it loses to a stronger ECM baseline. SOC alignment is also much worse in drive-cycle rows.</td>
+        </tr>
+        <tr>
+          <td>What do you need next?</td>
+          <td>A defensible external dataset with same-cell EIS plus pulse/rest evidence, a declared baseline, and permission to keep the frozen pulse-to-EIS rule frozen.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="questions">Questions To Ask In The Meeting</h2>
+    <ol>
+      <li>Is internal same-cell CALB pulse-to-EIS bridge evidence enough for the current milestone, or do we need external validation before writing this up?</li>
+      <li>Which external dataset should count as acceptable validation: CALCE, RADAR4KIT, or another dataset with same-cell EIS plus pulse/rest windows?</li>
+      <li>What baseline must the method beat: voltage-only, ECM, or a published method?</li>
+      <li>If drive-cycle transfer is still required, what SOC alignment rule should be treated as acceptable?</li>
+      <li>If external validation keeps failing, should the paper/report be framed as a negative/constraint-finding result rather than a method-success result?</li>
+    </ol>
+
+    <h2>Open The Supporting Pages</h2>
+    <p>
+      <a class="button" href="calb_l148n58a_viability_presentation.html">Viability presentation</a>
+      <a class="button" href="calb_l148n58a_professor_report.html">Dataset validation brief</a>
+      <a class="button" href="../../external-validation/">External dataset checks</a>
+      <a class="button" href="../data/">CALB data explorer</a>
+    </p>
+  </main>
+
+  <footer>
+    Source-grounded meeting page built from the CALB section summaries and external dataset check outputs.
+  </footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

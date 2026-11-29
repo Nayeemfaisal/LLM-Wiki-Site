@@ -1,0 +1,67 @@
+TH AUGSBURG INTERNSHIP SUBMISSION PACKAGE
+Nayeem Faisal
+Prepared 24 November 2026
+Scheduled internship period 16 June to 30 November 2026
+
+PRINTING AND MOODLE
+1. Review documents/THA_Final_Internship_Report.pdf (21 pages).
+2. Print the report and obtain Prof. Dr. Fiorentino Valerio Conte's review,
+   date and signature on the final page. The signature space is blank.
+   A student signature line is also provided.
+3. Scan the signed report as THA_Final_Internship_Report_Signed.pdf.
+4. Submit that signed PDF separately from this unchanged source archive,
+   following the Moodle assignment's required file types and size limit.
+   The PDF in this archive is the unsigned source version.
+5. The presentation PDF and editable PPTX are in documents/.
+
+CONTENTS
+- documents/: final report PDF and editable DOCX, scientific presentation
+  PDF and editable 39-slide PPTX with speaking notes, complete evidence catalog.
+- research_source/: all 827 tracked files of the preserved public research
+  snapshot, including the 824 indexed reports, figures, data, documents and code.
+- EVIDENCE_INDEX.csv: each indexed file, source URL, Git blob hash and SHA-256.
+- reproduction/: a runnable check script and recorded synthetic test outputs.
+- source_build/: report/presentation builders, slide content, weekly allocation,
+  evidence manifest, and an inspection snapshot of the saved editable deck.
+- assets/: THA logo, website QR code and report figures with PDF originals.
+- CHECKSUMS.sha256 and verify_package.py: archive integrity verification.
+
+SOURCE AND ATTRIBUTION
+Repository: https://github.com/Nayeemfaisal/LLM-Wiki-Site
+Snapshot commit: 4937f0dd4047d061ce1ea8367e8fd27e6dc23817
+Snapshot date: 28 October 2026
+Original source files and attribution are preserved. Shared project analyses
+are distinct from the internship implementation and documentation contribution.
+Weekly ranges are original work-package allocations. Completion was confirmed
+by the author on 13 November 2026; they are not certified working-hours records.
+The source archive contains the available public record. External raw laboratory
+acquisitions, private datasets and remote HPC environments are not included.
+Redacted local paths in original records remain redacted.
+
+REPRODUCING THE LOCAL SOFTWARE CHECKS
+From the extracted directory, run:
+  python3 reproduction/run_checks.py
+This uses only Python's standard library and the two preserved source modules.
+It checks four synthetic EIS inputs and the six-row battery CSV worker output.
+These are software checks, not new experimental battery validation results.
+
+EDITABLE SOURCES
+Open the DOCX in Word and the PPTX in PowerPoint or compatible software.
+The presentation contains native editable text and charts with embedded images.
+No personal portrait is part of the presentation or final report.
+For report and PDF generation, install source_build/requirements.txt, then run:
+  python3 source_build/build_report.py
+  python3 source_build/build_presentation_pdf.py
+The first command rebuilds the DOCX and figure assets. Export the DOCX to PDF
+with Word or LibreOffice. It does not alter a separately scanned signed report.
+The PDF builder uses standard Helvetica metrics; wrapping may differ slightly
+from the reviewed PPTX PDF included in documents/.
+The optional editable PPTX generator is source_build/export_presentation.mjs.
+It targets @oai/artifact-tool 2.8.188 from the Codex bundled runtime. That SDK
+is not included. Opening or editing the supplied PPTX does not require the SDK.
+The inspection snapshot retains model IDs for reference; the generators use
+relative asset paths. System font binaries and node_modules are not distributed.
+
+VERIFYING THE ARCHIVE
+Run python3 verify_package.py before rebuilding files. The checksums describe
+the delivered unsigned archive; rebuilding documents changes generated hashes.

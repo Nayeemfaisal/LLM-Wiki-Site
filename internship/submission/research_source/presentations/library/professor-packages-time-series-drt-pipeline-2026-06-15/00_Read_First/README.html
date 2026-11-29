@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Domain DRT Pilot</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f6f7f2;
+  --paper: #ffffff;
+  --ink: #1d2329;
+  --muted: #60717f;
+  --line: #d9e0df;
+  --accent: #007c78;
+  --accent-2: #9b4d18;
+  --code-bg: #eef3f1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.58;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 36px;
+  box-shadow: 0 16px 36px rgba(31, 47, 52, 0.08);
+}
+
+h1 {
+  margin: 0 0 18px;
+  color: #102326;
+  font-size: 34px;
+  line-height: 1.12;
+}
+
+h2 {
+  margin: 34px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: #153134;
+  font-size: 23px;
+}
+
+h3 {
+  margin: 26px 0 8px;
+  color: var(--accent-2);
+  font-size: 18px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); }
+
+ul, ol { padding-left: 24px; }
+
+li { margin: 5px 0; }
+
+code {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 0.94em;
+}
+
+pre {
+  overflow-x: auto;
+  background: #132025;
+  color: #eff8f5;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 22px;
+  font-size: 0.96em;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eef3f1;
+  color: #142c2f;
+}
+
+.meta {
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.math-display {
+  margin: 18px 0 22px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: #fbfcfa;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  main { padding: 16px 10px 40px; }
+  article { padding: 22px 16px; }
+  h1 { font-size: 28px; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+<script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../../../../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+  <main><section class="skim-first-note"><strong>How to skim this page</strong><span>Read the result, physical meaning, limit, and next step first. Open implementation details only when needed.</span></section>
+    <article>
+      <div class="meta">Generated HTML mirror from 40 Outputs/Professor Packages/Time-Series DRT Pipeline - 2026-06-15/00_Read_First/README.md. Edit the Markdown source, then rerun the exporter.</div>
+<h1>Time Domain DRT Pilot</h1>
+<h2>Purpose</h2>
+<p>This folder tracks the time-series-to-DRT prototype section by section.</p>
+<p>The current goal is not to train a model. The current goal is to prove that the data analysis chain can estimate a DRT-like relaxation spectrum from current-voltage-time data in a controlled setting, then compare it against EIS-derived DRT when real matched data is available.</p>
+<p>If you only read three files, read these first:</p>
+<p>1. <code>PLAIN_ENGLISH_OVERVIEW.md</code> 2. <code>DRIVE_CYCLE_DATASET_RECOMMENDATION.md</code> 3. <code>../01_Method_And_Math/CODE_WALKTHROUGH_FOR_PROFESSOR.md</code></p>
+<p>The professor&#x27;s drive-cycle criticism is valid. DIB is useful for pulse/rest and EIS comparison, but it should not be presented as the main drive-cycle dataset.</p>
+<h2>One-Command Rough Prototype</h2>
+<p>Status: complete for first pass.</p>
+<h2>Local Data Configuration</h2>
+<p>The DIB dataset is not stored in this repo. Set these environment variables before running the DIB-dependent sections:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>$env:DIB_DATA_ROOT = &quot;path\to\Rashid and Faraji-Niri DIB battery SOH estimation dataset&quot;
+$env:DIB_CAPACITY_ROOT = &quot;path\to\Rashid and Faraji-Niri DIB battery SOH estimation dataset\.csvfiles\Capacity_Check&quot;
+$env:DIB_EIS_WORKBOOK = &quot;path\to\Rashid and Faraji-Niri DIB battery SOH estimation dataset\WholeDataRealSOH.xlsx&quot;</code></pre></details>
+<p><code>DIB_DATA_ROOT</code> is enough when the extracted dataset keeps the original DIB folder structure. Use the narrower variables only when your files live somewhere else.</p>
+<p>Runner:</p>
+<p><code>scripts/experiments/run_time_domain_rough_prototype.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\run_time_domain_rough_prototype.py&quot;</code></pre></details>
+<p>Plotting scripts now use Matplotlib with the headless <code>Agg</code> backend. Use a Python environment with <code>numpy</code>, <code>pandas</code>, and <code>matplotlib</code> installed. On this Windows machine, the tested interpreter is:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;[local path redacted]</code></pre></details>
+<p>Use <code>--synthetic-only</code> if the local DIB folder is not available.</p>
+<p>Main handoff:</p>
+<ul><li><code>ROUGH_PROTOTYPE_HANDOFF.md</code></li></ul>
+<ul><li><code>rough_prototype_runner_log.md</code></li></ul>
+<p>The runner rebuilds the synthetic checks and DIB-format basic test everywhere. When local DIB data is available, it also rebuilds Cell28 time-domain DRT fits, EIS comparisons, regularization diagnostics, SOC-alignment diagnostics, generalized batch checks, SOC-mapping sensitivity, model sensitivity, the pre-declared model rule, readiness reporting, HTML doc mirrors, and the final handoff summary.</p>
+<p>Key orientation docs:</p>
+<ul><li><code>ASSUMPTIONS.md</code></li></ul>
+<ul><li><code>CODE_NOTES.md</code></li></ul>
+<ul><li><code>TIME_DOMAIN_DRT_MATH.md</code></li></ul>
+<ul><li><code>VIABILITY_REPORT.md</code></li></ul>
+<ul><li><code>Model Rule/model_rule_report.md</code></li></ul>
+<h2>Section Status</h2>
+<h3>first-slice protocol inventory: Synthetic inverse sanity check</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_drt_pilot.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_drt_pilot.py&quot;</code></pre></details>
+<p>Outputs:</p>
+<ul><li><code>section_1_synthetic_report.md</code></li></ul>
+<ul><li><code>synthetic_section_1_timeseries.csv</code></li></ul>
+<ul><li><code>synthetic_section_1_drt.csv</code></li></ul>
+<ul><li><code>synthetic_section_1_summary.json</code></li></ul>
+<ul><li><code>synthetic_section_1_plots.png</code></li></ul>
+<p>Result:</p>
+<ul><li>Synthetic truth: R0 = 0.002 ohm, RC branches at 8 s, 45 s, and 180 s.</li></ul>
+<ul><li>Recovered R0: about 0.00181 ohm.</li></ul>
+<ul><li>Voltage reconstruction typical prediction error: about 0.801 mV, close to the injected 0.8 mV noise.</li></ul>
+<ul><li>Fast and mid relaxation bands are recovered reasonably.</li></ul>
+<ul><li>The slow branch is smeared and shifted, which is a warning that exact DRT peak location is fragile in pulse-based time-domain fitting.</li></ul>
+<p>Interpretation:</p>
+<p>first-slice protocol inventory passes the basic math sanity check. It does not prove the method works on real data.</p>
+<h3>file and protocol screen: Real-data input contract and window finder</h3>
+<p>Status: complete for first pass using the synthetic first-slice protocol inventory CSV.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_window_finder.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_window_finder.py&quot;</code></pre></details>
+<p>Outputs:</p>
+<ul><li><code>section_2_window_finder_report.md</code></li></ul>
+<ul><li><code>section_2_window_candidates.csv</code></li></ul>
+<ul><li><code>section_2_summary.json</code></li></ul>
+<ul><li><code>section_2_window_plot.png</code></li></ul>
+<p>Result:</p>
+<ul><li>Loaded 1401 finite rows from <code>synthetic_section_1_timeseries.csv</code>.</li></ul>
+<ul><li>Detected 5 pulse/rest candidate windows.</li></ul>
+<ul><li>Accepted all 5 synthetic pulse windows.</li></ul>
+<ul><li>Estimated usable tau ranges per window based on sampling interval and pulse/rest duration.</li></ul>
+<p>Interpretation:</p>
+<p>file and protocol screen passes the mechanics check. It correctly finds pulse/rest regions on clean synthetic data and exports candidate windows for downstream DRT fitting.</p>
+<p>Limits:</p>
+<ul><li>The detector currently assumes step-like current pulses and rests.</li></ul>
+<ul><li>It reports temperature drift but does not reject windows based on it yet.</li></ul>
+<ul><li>Real battery data may need protocol-specific rules and current sign checks.</li></ul>
+<h2>Next Section</h2>
+<h3>HPPC window finder: Candidate-window DRT fit</h3>
+<p>Status: complete for first pass using the best synthetic file and protocol screen candidate.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_candidate_fit.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_candidate_fit.py&quot;</code></pre></details>
+<p>Outputs:</p>
+<ul><li><code>section_3_candidate_fit_report.md</code></li></ul>
+<ul><li><code>section_3_selected_window.csv</code></li></ul>
+<ul><li><code>section_3_window_drt.csv</code></li></ul>
+<ul><li><code>section_3_summary.json</code></li></ul>
+<ul><li><code>section_3_candidate_fit_plot.png</code></li></ul>
+<p>Result:</p>
+<ul><li>Selected candidate id 5, the highest excitation-score synthetic pulse.</li></ul>
+<ul><li>Fit rows: 245 after including 30 seconds before the pulse and 180 seconds after it.</li></ul>
+<ul><li>Estimated tau range: 2 s to about 81.33 s.</li></ul>
+<ul><li>Recovered R0: about 0.00175 ohm.</li></ul>
+<ul><li>Voltage reconstruction typical prediction error: about 0.803 mV, close to the injected 0.8 mV noise.</li></ul>
+<ul><li>Recovered fast-band resistance around 10 s and mid-band resistance around 60 s.</li></ul>
+<ul><li>Did not recover the true 180 s branch because this selected window cannot support tau above about 81 s. That is the correct limitation, not a bug.</li></ul>
+<p>Interpretation:</p>
+<p>HPPC window finder passes the synthetic integration test. The window finder and DRT solver work together on one accepted window.</p>
+<p>The important lesson is tau visibility. A single pulse/rest window only supports a bounded tau range. If the window is too short, slow processes are invisible no matter how good the solver is.</p>
+<h3>HPPC candidate fit: Real CSV pilot</h3>
+<p>Status: blocked on real professor/dataset CSV, but complete for DIB-style format basic test.</p>
+<p>Smoke-test script:</p>
+<p><code>scripts/experiments/time_domain_real_csv_smoke_test.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_real_csv_smoke_test.py&quot;</code></pre></details>
+<p>Smoke-test outputs:</p>
+<ul><li><code>section_4_real_csv_smoke_test_report.md</code></li></ul>
+<ul><li><code>section_4_synthetic_dib_like_timeseries.csv</code></li></ul>
+<ul><li><code>section_4_window_candidates.csv</code></li></ul>
+<ul><li><code>section_4_window_summary.json</code></li></ul>
+<ul><li><code>section_4_window_plot.png</code></li></ul>
+<ul><li><code>section_4_selected_window.csv</code></li></ul>
+<ul><li><code>section_4_window_drt.csv</code></li></ul>
+<ul><li><code>section_4_fit_summary.json</code></li></ul>
+<ul><li><code>section_4_candidate_fit_plot.png</code></li></ul>
+<p>Smoke-test result:</p>
+<ul><li>Rewrote the synthetic first-slice protocol inventory signal with DIB-style columns: <code>Step Time</code>, <code>Current</code>, <code>Voltage</code>, <code>LogTemp001</code>.</li></ul>
+<ul><li>Loader correctly mapped those columns to <code>time_s</code>, <code>current_a</code>, <code>voltage_v</code>, and <code>temperature_c</code>.</li></ul>
+<ul><li>Window finder detected 5 candidates and accepted all 5.</li></ul>
+<ul><li>Candidate-window fit produced the same result family as HPPC window finder: R0 about 0.00175 ohm and voltage typical prediction error about 0.803 mV.</li></ul>
+<p>Interpretation:</p>
+<p>HPPC candidate fit proves column compatibility and end-to-end mechanics for a realistic CSV layout. It does not prove real-data performance.</p>
+<p>Real CSV pilot:</p>
+<p>Use the same file and protocol screen and HPPC window finder scripts on one real battery time-series CSV.</p>
+<p>Expected command pattern:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_window_finder.py&quot; --input &quot;path\to\real_timeseries.csv&quot;
+&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_candidate_fit.py&quot; --input &quot;path\to\real_timeseries.csv&quot;</code></pre></details>
+<p>Expected checks:</p>
+<ul><li>Does the loader map the real columns correctly?</li></ul>
+<ul><li>Are pulse/rest windows detected?</li></ul>
+<ul><li>Are temperature drift and sampling interval acceptable?</li></ul>
+<ul><li>Does voltage reconstruction look physically sane?</li></ul>
+<ul><li>Is the tau range compatible with the EIS-derived DRT comparison target?</li></ul>
+<p>Minimum professor/dataset handoff:</p>
+<ul><li>exact time-series file path or dataset download link</li></ul>
+<ul><li>exact column meanings and units</li></ul>
+<ul><li>current sign convention</li></ul>
+<ul><li>time format and sampling rate</li></ul>
+<ul><li>cell id and cycle/test id</li></ul>
+<ul><li>SOC, SOH, and temperature metadata if available</li></ul>
+<ul><li>matching EIS file or table for the same cell/SOC/temp/SOH condition</li></ul>
+<h3>EIS DRT baseline: Real DIB capacity-file pilot</h3>
+<p>Status: complete for first pass on local DIB time-series data.</p>
+<p>Input:</p>
+<p><code>$DIB_CAPACITY_ROOT\100per_Cells_Capacity_Check_09112021_000cycle\Cell27_100SOH_Capacity_Check_25degC_000cycle.csv</code></p>
+<p>Key fix:</p>
+<p>The DIB CSV has metadata rows before the data table, and both <code>Step Time</code> and <code>Prog Time</code>. <code>Step Time</code> resets at each protocol step, so the loader must use <code>Prog Time</code> as the continuous time axis.</p>
+<p>Commands:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_window_finder.py&quot; --input &quot;$DIB_CAPACITY_ROOT\100per_Cells_Capacity_Check_09112021_000cycle\Cell27_100SOH_Capacity_Check_25degC_000cycle.csv&quot; --output-prefix section_5_dib
+&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_candidate_fit.py&quot; --input &quot;$DIB_CAPACITY_ROOT\100per_Cells_Capacity_Check_09112021_000cycle\Cell27_100SOH_Capacity_Check_25degC_000cycle.csv&quot; --candidates &quot;40 Outputs\Experiments\Time Domain DRT Pilot\section_5_dib_window_candidates.csv&quot; --candidate-id 12 --include-pre-s 120 --include-post-s 1200 --output-prefix section_5_dib</code></pre></details>
+<p>Window finder result:</p>
+<ul><li>Loaded 112531 finite rows.</li></ul>
+<ul><li>Continuous duration: about 103879 s.</li></ul>
+<ul><li>Median sample interval: about 0.998 s.</li></ul>
+<ul><li>Found 27 active-current candidates.</li></ul>
+<ul><li>Accepted 26 candidates.</li></ul>
+<p>Candidate fit result:</p>
+<ul><li>Selected candidate id 12, a roughly 30 s, -10 A pulse with long rest before and after.</li></ul>
+<ul><li>Fit rows: 2163.</li></ul>
+<ul><li>Candidate tau range from window finder: about 2 s to 410 s.</li></ul>
+<ul><li>Fit tau range: about 1.95 s to 449 s.</li></ul>
+<ul><li>R0 estimate: about 0.02697 ohm.</li></ul>
+<ul><li>Voltage reconstruction typical prediction error: about 5.77 mV.</li></ul>
+<ul><li>Main recovered DRT peak: about 113 s.</li></ul>
+<ul><li>Temperature drift inside the pulse candidate: about 0.9 C.</li></ul>
+<p>Interpretation:</p>
+<p>The local DIB data is usable now. The real-data analysis chain runs end to end on one capacity-check file.</p>
+<p>But this is not yet matched-pair validation. The selected pulse has noticeable temperature drift, and we have not compared the time-domain DRT against the matching EIS-derived DRT. This is a real-data basic test, not proof.</p>
+<p>Follow-up:</p>
+<p>Cell27 is useful as a real-data basic test, but it is a bad matched-validation target in the local DIB folder because the matching Cell27 EIS files are not present. Do not spend time forcing Cell27 into the validation story.</p>
+<h3>time-domain versus EIS bridge comparison: Cell28 matched-data target</h3>
+<p>Status: complete for first pass.</p>
+<p>Reason for switching from Cell27 to Cell28:</p>
+<p>Cell28 has both capacity-check time-series data and matching EIS conditions in the local DIB folder. That makes it a real matched-pair candidate instead of just a pulse-fitting example.</p>
+<p>Inputs:</p>
+<ul><li>Capacity time series: <code>$DIB_CAPACITY_ROOT\100per_Cells_Capacity_Check_09112021_000cycle\Cell28_100SOH_Capacity_Check_25degC_000cycle.csv</code></li></ul>
+<ul><li>EIS workbook: <code>$DIB_EIS_WORKBOOK</code></li></ul>
+<ul><li>Matching EIS conditions found for Cell28: 100 SOH, 25 C, SOC 5, 20, 50, 70, and 95 percent.</li></ul>
+<p>Window-finder command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_window_finder.py&quot; --input &quot;$DIB_CAPACITY_ROOT\100per_Cells_Capacity_Check_09112021_000cycle\Cell28_100SOH_Capacity_Check_25degC_000cycle.csv&quot; --output-prefix section_6_cell28</code></pre></details>
+<p>Result:</p>
+<ul><li>Loaded 112932 finite rows.</li></ul>
+<ul><li>Continuous duration: about 104275 s.</li></ul>
+<ul><li>Median sample interval: about 0.998 s.</li></ul>
+<ul><li>Found 27 active-current candidates.</li></ul>
+<ul><li>Accepted 26 candidates.</li></ul>
+<p>Best first matched candidate:</p>
+<p>Candidate id 10 is the cleaner first target because it has a roughly 30 s, -2.5 A pulse, no measured temperature drift in the pulse, and pre-pulse voltage near 4.01 V, which lines up with the 70 percent SOC EIS condition better than the colder-smoke-test Cell27 window.</p>
+<p>Candidate-fit command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_candidate_fit.py&quot; --input &quot;$DIB_CAPACITY_ROOT\100per_Cells_Capacity_Check_09112021_000cycle\Cell28_100SOH_Capacity_Check_25degC_000cycle.csv&quot; --candidates &quot;40 Outputs\Experiments\Time Domain DRT Pilot\section_6_cell28_window_candidates.csv&quot; --candidate-id 10 --include-pre-s 120 --include-post-s 1200 --output-prefix section_6_cell28_70soc_lowtempdrift</code></pre></details>
+<p>Fit result:</p>
+<ul><li>Fit rows: 2163.</li></ul>
+<ul><li>R0 estimate: about 0.02726 ohm.</li></ul>
+<ul><li>Voltage reconstruction typical prediction error: about 1.44 mV.</li></ul>
+<ul><li>Fit tau range: about 1.94 s to 449 s.</li></ul>
+<ul><li>Main recovered structures: about 45 s, 90 s, and a boundary peak near 449 s.</li></ul>
+<p>Interpretation:</p>
+<p>This is the strongest real-data time-domain DRT result so far. It reconstructs voltage well and uses a lower-drift pulse near a known EIS SOC point. But the slow boundary peak is not automatically trustworthy. Boundary peaks often mean the selected window is not long enough to resolve the slow process cleanly.</p>
+<h3>lambda sensitivity check: Matched Cell28 time-domain DRT versus EIS-derived DRT</h3>
+<p>Status: complete for first pass, not validated yet.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_eis_compare.py</code></p>
+<p>Comparison target:</p>
+<ul><li>Cell: 28</li></ul>
+<ul><li>SOH: 100</li></ul>
+<ul><li>Temperature: 25 C</li></ul>
+<ul><li>SOC: 70 percent</li></ul>
+<ul><li>Time-domain DRT: <code>section_6_cell28_70soc_lowtempdrift_window_drt.csv</code></li></ul>
+<ul><li>EIS source: <code>WholeDataRealSOH.xlsx</code></li></ul>
+<p>pyDRTtools comparison command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_eis_compare.py&quot; --time-drt &quot;40 Outputs\Experiments\Time Domain DRT Pilot\section_6_cell28_70soc_lowtempdrift_window_drt.csv&quot; --cell 28 --soh 100 --temp 25 --soc 70 --eis-method pydrttools --output-prefix section_7_cell28_70soc_compare_pydrttools</code></pre></details>
+<p>Outputs:</p>
+<ul><li><code>section_7_cell28_70soc_compare_pydrttools_comparison_report.md</code></li></ul>
+<ul><li><code>section_7_cell28_70soc_compare_pydrttools_comparison_summary.json</code></li></ul>
+<ul><li><code>section_7_cell28_70soc_compare_pydrttools_comparison_plot.png</code></li></ul>
+<ul><li><code>section_7_cell28_70soc_compare_pydrttools_eis_drt.csv</code></li></ul>
+<ul><li><code>section_7_cell28_70soc_compare_pydrttools_overlap_comparison.csv</code></li></ul>
+<p>Result:</p>
+<ul><li>EIS points used: 46 out of 61.</li></ul>
+<ul><li>EIS tau range: about 0.001 s to 316 s.</li></ul>
+<ul><li>Overlap tau range: about 1.94 s to 316 s.</li></ul>
+<ul><li>Overlap correlation: about 0.12.</li></ul>
+<ul><li>Time-domain overlap area: about 0.00191.</li></ul>
+<ul><li>EIS overlap area: about 0.01705.</li></ul>
+<p>Interpretation:</p>
+<p>This does not validate the time-domain DRT yet. The two DRTs have weak shape agreement and very different area. That could mean the time-domain inverse is underestimating polarization resistance, the EIS DRT settings are not comparable, the selected pulse does not excite the same processes, or the SOC match is approximate.</p>
+<p>The next serious step is repeatability:</p>
+<ul><li>run the same comparison for Cell28 at SOC 95, 50, 20, and 5 percent where suitable pulse windows exist</li></ul>
+<ul><li>compare band areas instead of exact peak positions</li></ul>
+<ul><li>tune the time-domain regularization and EIS DRT regularization as a pair</li></ul>
+<ul><li>check whether repeated pulses at the same approximate SOC give similar band areas</li></ul>
+<p>Blunt takeaway:</p>
+<p>One matched-pair plot is not evidence. A small table across SOC points is evidence. If the trend is not repeatable, the analysis chain is still a curve generator, not a measurement analysis chain.</p>
+<h3>combined EIS and time-domain DRT prototype: Cell28 SOC sweep</h3>
+<p>Status: complete for first pass, not validated yet.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_cell28_soc_sweep.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_cell28_soc_sweep.py&quot;</code></pre></details>
+<p>Purpose:</p>
+<p>combined EIS and time-domain DRT prototype repeats the Cell28 matched comparison across SOC points using the lower-current pulse windows. This is the first useful validation table.</p>
+<p>Cases:</p>
+<table>
+<tr><th>SOC percent</th><th>Candidate</th><th>Pre-rest V</th><th>Temp drift C</th><th>Time typical prediction error mV</th><th>Corr</th><th>Time overlap area</th><th>EIS overlap area</th></tr>
+<tr><td>95</td><td>6</td><td>4.16472</td><td>0.0</td><td>1.492</td><td>-0.0417</td><td>0.00139</td><td>0.01220</td></tr>
+<tr><td>70</td><td>10</td><td>4.01062</td><td>0.0</td><td>1.437</td><td>0.1209</td><td>0.00191</td><td>0.01705</td></tr>
+<tr><td>50</td><td>14</td><td>3.70286</td><td>0.0</td><td>1.427</td><td>0.0848</td><td>0.00128</td><td>0.01233</td></tr>
+<tr><td>20</td><td>20</td><td>3.46115</td><td>0.1</td><td>1.493</td><td>0.1907</td><td>0.00105</td><td>0.04803</td></tr>
+<tr><td>5</td><td>24</td><td>3.18030</td><td>0.2</td><td>2.277</td><td>0.1092</td><td>0.00185</td><td>0.07002</td></tr>
+</table>
+<p>Outputs:</p>
+<ul><li><code>section_8_cell28_soc_sweep_report.md</code></li></ul>
+<ul><li><code>section_8_cell28_soc_sweep_summary.csv</code></li></ul>
+<ul><li><code>section_8_cell28_soc_sweep_summary.json</code></li></ul>
+<ul><li><code>section_8_cell28_soc_sweep_summary.png</code></li></ul>
+<ul><li>per-SOC time-domain fit files: <code>section_8_cell28_*soc_*</code></li></ul>
+<ul><li>per-SOC EIS comparison files: <code>section_8_cell28_*soc_compare_pydrttools_*</code></li></ul>
+<p>Interpretation:</p>
+<p>The time-domain voltage fits are good across SOC, roughly 1.4 mV to 2.3 mV typical prediction error. That means the model can explain the local voltage window.</p>
+<p>But the matched EIS comparison is weak. Correlations stay low, and the EIS overlap area grows strongly at low SOC while the time-domain overlap area stays small. That means the present time-domain DRT analysis chain is not yet a validated substitute for EIS-derived DRT.</p>
+<p>This is still progress. We now have a repeatable validation harness instead of one cherry-picked plot.</p>
+<p>Next technical questions:</p>
+<ul><li>Is the time-domain solver underestimating gamma because of scaling, regularization, or baseline drift handling?</li></ul>
+<ul><li>Does a 30 s pulse with 1200 s post-rest actually excite the same tau content as the EIS spectrum?</li></ul>
+<ul><li>Should validation compare broad band areas after normalization instead of raw gamma magnitude?</li></ul>
+<ul><li>Should SOC be assigned by integrated capacity rather than pre-rest voltage?</li></ul>
+<p>Blunt takeaway:</p>
+<p>The analysis chain is mechanically real now. Scientifically, it is not proven. The next job is to find out whether the mismatch is a bug, a modeling assumption, or a real limitation of pulse-only time-domain data.</p>
+<h3>time-series 2D DRT surface: Validation diagnostics</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_validation_diagnostics.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_validation_diagnostics.py&quot;</code></pre></details>
+<p>Purpose:</p>
+<p>time-series 2D DRT surface checks whether the combined EIS and time-domain DRT prototype mismatch is mostly a scale problem or a shape problem. This matters because a constant scale problem could be fixed by units or normalization. A shape problem means the time-domain inverse is not measuring the same thing as EIS under the current assumptions.</p>
+<p>Outputs:</p>
+<ul><li><code>section_9_validation_diagnostics_report.md</code></li></ul>
+<ul><li><code>section_9_scale_diagnostics.csv</code></li></ul>
+<ul><li><code>section_9_lambda_sweep_70soc.csv</code></li></ul>
+<ul><li><code>section_9_validation_diagnostics.json</code></li></ul>
+<ul><li><code>section_9_validation_diagnostics.png</code></li></ul>
+<p>Scale diagnostic result:</p>
+<table>
+<tr><th>SOC percent</th><th>Corr</th><th>EIS/time area ratio</th><th>Best scale time to EIS</th><th>Normalized typical prediction error</th></tr>
+<tr><td>95</td><td>-0.0417</td><td>8.79</td><td>0.412</td><td>0.861</td></tr>
+<tr><td>70</td><td>0.1209</td><td>8.91</td><td>0.626</td><td>0.875</td></tr>
+<tr><td>50</td><td>0.0848</td><td>9.63</td><td>0.608</td><td>0.891</td></tr>
+<tr><td>20</td><td>0.1907</td><td>45.66</td><td>3.598</td><td>0.904</td></tr>
+<tr><td>5</td><td>0.1092</td><td>37.79</td><td>1.978</td><td>1.091</td></tr>
+</table>
+<p>Interpretation:</p>
+<p>This is not just a constant unit-conversion problem. The best scale factor varies by SOC, and the low-SOC EIS/time area ratio is much larger than the high-SOC ratio.</p>
+<p>70 percent SOC lambda sweep result:</p>
+<ul><li>Default lambda 0.001 gives correlation about 0.121 and normalized typical prediction error about 0.875.</li></ul>
+<ul><li>Lambda 0.3 gives the best correlation in the tested range, about 0.353.</li></ul>
+<ul><li>Lambda 3.0 gives the best normalized typical prediction error in the tested range, about 0.259, but correlation drops to about 0.281.</li></ul>
+<ul><li>Voltage typical prediction error barely changes across the sweep, staying around 1.437 mV.</li></ul>
+<p>Interpretation:</p>
+<p>The default time-domain regularization was probably too weak for EIS comparison. Stronger smoothing makes the time-domain curve less spiky and more EIS-like.</p>
+<p>But this does not validate the method. Heavier smoothing can make curves look more similar while destroying interpretability. If the regularization has to be tuned against EIS, then it must be selected by a transparent rule, not by eyeballing the best plot.</p>
+<p>Next serious target:</p>
+<p>Validate the metadata and baseline before changing the model:</p>
+<ul><li>compute SOC from capacity integration in the capacity-check file</li></ul>
+<ul><li>verify that candidate windows actually correspond to the EIS SOC labels</li></ul>
+<ul><li>estimate and subtract OCV/baseline from rest periods more carefully</li></ul>
+<ul><li>compare discharge and charge pulses separately</li></ul>
+<ul><li>rerun combined EIS and time-domain DRT prototype with a pre-declared lambda rule</li></ul>
+<p>Blunt takeaway:</p>
+<p>The mismatch survived scale diagnostics. Regularization helps one case, but it is not a clean fix. The weak point is now experimental alignment and baseline modeling, not whether Python can draw a DRT curve.</p>
+<h3>EIS 2D DRT surface: SOC alignment diagnostic</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_soc_alignment.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_soc_alignment.py&quot;</code></pre></details>
+<p>Purpose:</p>
+<p>EIS 2D DRT surface checks whether the pulse windows used for matched EIS validation line up with the intended EIS SOC labels. Earlier matching mostly used pre-rest voltage. This section adds coulomb counting from the measured current.</p>
+<p>Capacity clues from the raw Cell28 CSV:</p>
+<ul><li><code>AhAccu</code> max absolute value: about 4.956 Ah</li></ul>
+<ul><li><code>AhPrev</code> max absolute value: about 4.962 Ah</li></ul>
+<ul><li>endpoint capacity implied by the 95 to 5 percent matched cases: about 5.112 Ah</li></ul>
+<p>Matched-case result using candidate 6 as the 95 percent SOC anchor and 4.962 Ah capacity:</p>
+<table>
+<tr><th>EIS SOC label</th><th>Candidate</th><th>Pre-rest V</th><th>Coulomb-count SOC</th><th>Error</th></tr>
+<tr><td>95</td><td>6</td><td>4.16472</td><td>95.00</td><td>0.00</td></tr>
+<tr><td>70</td><td>10</td><td>4.01062</td><td>76.07</td><td>+6.07</td></tr>
+<tr><td>50</td><td>14</td><td>3.70286</td><td>46.55</td><td>-3.45</td></tr>
+<tr><td>20</td><td>20</td><td>3.46115</td><td>17.03</td><td>-2.97</td></tr>
+<tr><td>5</td><td>24</td><td>3.18030</td><td>2.28</td><td>-2.72</td></tr>
+</table>
+<p>Outputs:</p>
+<ul><li><code>section_10_soc_alignment_report.md</code></li></ul>
+<ul><li><code>section_10_matched_soc_alignment.csv</code></li></ul>
+<ul><li><code>section_10_all_candidate_soc_alignment.csv</code></li></ul>
+<ul><li><code>section_10_soc_alignment_summary.json</code></li></ul>
+<ul><li><code>section_10_soc_alignment.png</code></li></ul>
+<p>Interpretation:</p>
+<p>The SOC labels are plausible but not exact under simple coulomb counting. The 70 percent case is the biggest problem: it looks closer to 75 to 77 percent SOC depending on the capacity rule.</p>
+<p>This weakens the clean &quot;matched-pair validation&quot; story. It does not prove the time-domain DRT is wrong, and it does not prove EIS comparison is wrong. It proves the matching metadata is not tight enough yet.</p>
+<p>Next serious target:</p>
+<ul><li>ask for exact protocol annotations that say which pulse windows correspond to which SOC targets</li></ul>
+<ul><li>compute SOC by protocol-aware capacity integration, not just a single anchor</li></ul>
+<ul><li>rerun combined EIS and time-domain DRT prototype using windows whose integrated SOC is closest to the EIS SOC label</li></ul>
+<ul><li>compare candidate 10 against interpolated EIS DRT between 70 and 95 SOC if exact SOC is unavailable</li></ul>
+<p>Blunt takeaway:</p>
+<p>The current validation is contaminated by SOC uncertainty. Do not present the 70 percent comparison as exact. Present it as an approximate matched case and say the next task is protocol-aware SOC reconstruction.</p>
+<h3>time-series versus EIS 2D comparison: Generalized DIB batch runner</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_dib_batch.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_dib_batch.py&quot; --max-cases 3 --soc-selection coulomb</code></pre></details>
+<p>Purpose:</p>
+<p>time-series versus EIS 2D comparison tests whether the prototype can run on multiple DIB cells instead of only the hand-picked Cell28 case.</p>
+<p>What it does:</p>
+<ul><li>discovers DIB capacity-check CSV files</li></ul>
+<ul><li>discovers matching EIS rows from <code>WholeDataRealSOH.xlsx</code></li></ul>
+<ul><li>restricts the first generalized comparison to 25 C, because DIB capacity CSVs are 25 C</li></ul>
+<ul><li>selects the earliest cycle per cell/SOH/temp by default, because those files have the pulse-rich RPT pattern</li></ul>
+<ul><li>chooses likely SOC pulse windows with anchored coulomb counting by default</li></ul>
+<ul><li>also supports <code>--soc-selection voltage</code>, <code>--soc-selection endpoint</code>, and <code>--soc-selection linear</code> for assumption testing</li></ul>
+<ul><li>fits time-domain DRT for each selected pulse window</li></ul>
+<ul><li>compares each fitted time-domain DRT against pyDRTtools-derived EIS DRT</li></ul>
+<p>Outputs:</p>
+<ul><li><code>DIB Batch/dib_batch_results.csv</code></li></ul>
+<ul><li><code>DIB Batch/dib_batch_errors.csv</code></li></ul>
+<ul><li><code>DIB Batch/dib_batch_selected_cases.csv</code></li></ul>
+<ul><li><code>DIB Batch/dib_batch_case_summaries.json</code></li></ul>
+<ul><li><code>DIB Batch/dib_batch_summary.png</code></li></ul>
+<ul><li><code>DIB Batch/dib_batch_report.md</code></li></ul>
+<p>First generalized run:</p>
+<ul><li>Selected capacity cases: 3</li></ul>
+<ul><li>Cells processed: 15, 18, and 20</li></ul>
+<ul><li>SOH labels processed: 80 and 85</li></ul>
+<ul><li>SOC comparisons produced: 15</li></ul>
+<ul><li>Errors: 0</li></ul>
+<ul><li>Median voltage typical prediction error: about 1.586 mV</li></ul>
+<ul><li>Median EIS correlation: about 0.105</li></ul>
+<ul><li>Quality-pass comparisons: 15 of 15</li></ul>
+<ul><li>Quality flag counts: none in this small run</li></ul>
+<ul><li>Median absolute SOC selection error: about 3.004 percentage points</li></ul>
+<ul><li>Max absolute SOC selection error: about 6.069 percentage points</li></ul>
+<p>New batch result columns:</p>
+<ul><li><code>soc_selection_method</code>: whether the row came from anchored coulomb counting or voltage sorting.</li></ul>
+<ul><li><code>estimated_soc</code>: SOC estimated from integrated current and the raw capacity column.</li></ul>
+<ul><li><code>soc_error_percent</code>: <code>estimated_soc</code> minus the target EIS SOC label.</li></ul>
+<ul><li><code>capacity_ah_used</code>: capacity estimate pulled from <code>AhPrev</code> or <code>AhAccu</code>.</li></ul>
+<ul><li><code>soc_anchor_candidate_id</code>: high-voltage pulse used as the high-SOC anchor.</li></ul>
+<ul><li><code>cumulative_ah_start</code>: integrated current at the start of the selected pulse.</li></ul>
+<ul><li><code>shape_corr</code>: same value family as overlap correlation, included with the other shape metrics.</li></ul>
+<ul><li><code>area_ratio_eis_over_time</code>: EIS DRT overlap area divided by time-domain DRT overlap area.</li></ul>
+<ul><li><code>best_scale_time_to_eis</code>: least-squares scale factor that best maps time-domain gamma onto EIS gamma over the shared tau grid.</li></ul>
+<ul><li><code>scaled_rmse</code>: typical prediction error after applying the best scale factor.</li></ul>
+<ul><li><code>normalized_rmse</code>: scaled typical prediction error divided by the EIS gamma norm, useful for comparing cases with different absolute DRT size.</li></ul>
+<ul><li><code>quality_pass</code>: basic engineering triage result.</li></ul>
+<ul><li><code>quality_flags</code>: comma-separated reasons when a row fails triage, for example high voltage typical prediction error, high temperature drift, weak current excitation, or too few shared tau points.</li></ul>
+<p>Interpretation:</p>
+<p>The generalized DIB analysis chain works mechanically across multiple cells. It can discover files, load DIB CSVs, find pulse windows, select SOC-like windows, fit time-domain DRT, and compare against matched 25 C EIS rows.</p>
+<p>But the validation remains weak. EIS correlations are still low. The new quality gates only say the selected windows are not obviously broken under simple engineering checks. They do not say the time-domain DRT agrees with EIS in a scientifically strong way.</p>
+<p>The SOC assignment is now better than pure voltage sorting, but it is still anchored coulomb counting. It assumes the highest-voltage selected pulse is the high-SOC anchor and that <code>AhPrev</code> or <code>AhAccu</code> is the right capacity scale. That is defensible for a prototype. It is not enough for a thesis claim without protocol confirmation.</p>
+<p>Important correction:</p>
+<p>Do not use the latest aged-cycle capacity files by default for this prototype. Many latest-cycle files contain only two long charge/discharge segments, which are poor DRT excitation windows. The earliest-cycle files contain the pulse-rich protocol needed by the current solver.</p>
+<p>Blunt takeaway:</p>
+<p>The prototype is now generalized enough to test DIB cells. It is not yet smart enough to choose scientifically perfect windows. The next fix is professor/protocol-confirmed SOC reconstruction and stronger quality gates tied to the experiment protocol, not more plotting.</p>
+<h3>multi-cell 2D batch check: SOC mapping sensitivity</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_soc_mapping_sensitivity.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_soc_mapping_sensitivity.py&quot; --max-cases 3</code></pre></details>
+<p>Purpose:</p>
+<p>multi-cell 2D batch check treats SOC matching as an assumption layer instead of pretending it is known ground truth. It reruns the same three DIB cases under four SOC mapping modes:</p>
+<ul><li><code>voltage</code>: assign SOC by pre-rest voltage order.</li></ul>
+<ul><li><code>coulomb</code>: anchor the highest-voltage pulse at 95 percent SOC, then use integrated current and raw capacity.</li></ul>
+<ul><li><code>endpoint</code>: force the highest-voltage pulse to 95 percent and the lowest-voltage pulse to 5 percent.</li></ul>
+<ul><li><code>linear</code>: fit SOC labels against integrated Ah from voltage-ranked candidates.</li></ul>
+<p>Outputs:</p>
+<ul><li><code>SOC Mapping Sensitivity/soc_mapping_sensitivity_results.csv</code></li></ul>
+<ul><li><code>SOC Mapping Sensitivity/soc_mapping_sensitivity_mode_summary.csv</code></li></ul>
+<ul><li><code>SOC Mapping Sensitivity/soc_mapping_sensitivity_by_target.csv</code></li></ul>
+<ul><li><code>SOC Mapping Sensitivity/soc_mapping_sensitivity_case_summaries.json</code></li></ul>
+<ul><li><code>SOC Mapping Sensitivity/soc_mapping_sensitivity_errors.csv</code></li></ul>
+<ul><li><code>SOC Mapping Sensitivity/soc_mapping_sensitivity_report.md</code></li></ul>
+<p>Result:</p>
+<ul><li>Total comparisons: 60</li></ul>
+<ul><li>Errors: 0</li></ul>
+<ul><li>Unique time-domain fits needed after caching: 15</li></ul>
+<ul><li>Targets with different candidate IDs across modes: 0</li></ul>
+<ul><li>Targets with correlation range above 0.1 across modes: 0</li></ul>
+<ul><li>Median EIS correlation under every mode: about 0.105</li></ul>
+<ul><li>Median normalized typical prediction error under every mode: about 0.866</li></ul>
+<p>Interpretation:</p>
+<p>For these first three DIB cases, SOC mapping assumptions do not change the selected pulse windows. The weak EIS agreement survives all four mapping assumptions.</p>
+<p>That is not proof that the method fails. It means the current mismatch is probably not just an artifact of voltage sorting versus coulomb counting. The next weak points are time-domain model assumptions, EIS/time-domain comparability, baseline handling, and regularization.</p>
+<p>Blunt takeaway:</p>
+<p>Good news: the prototype is less fragile to SOC mapping than expected on this small run. Bad news: the EIS mismatch is still there, so SOC mapping was not the easy excuse.</p>
+<h3>multi-temperature 2D batch check: Model sensitivity</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_model_sensitivity.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_model_sensitivity.py&quot; --max-cases 2</code></pre></details>
+<p>Purpose:</p>
+<p>multi-temperature 2D batch check tests whether EIS agreement changes when the time-domain model assumptions change. It varies:</p>
+<ul><li>baseline mode: <code>offset</code>, <code>charge</code>, and <code>time_charge</code></li></ul>
+<ul><li>DRT smoothness strength: lambda values <code>0.001</code>, <code>0.1</code>, <code>1.0</code>, and <code>3.0</code></li></ul>
+<ul><li>SOC selection fixed at <code>coulomb</code></li></ul>
+<p>Outputs:</p>
+<ul><li><code>Model Sensitivity/model_sensitivity_results.csv</code></li></ul>
+<ul><li><code>Model Sensitivity/model_sensitivity_setting_summary.csv</code></li></ul>
+<ul><li><code>Model Sensitivity/model_sensitivity_by_target.csv</code></li></ul>
+<ul><li><code>Model Sensitivity/model_sensitivity_case_summaries.json</code></li></ul>
+<ul><li><code>Model Sensitivity/model_sensitivity_errors.csv</code></li></ul>
+<ul><li><code>Model Sensitivity/model_sensitivity_report.md</code></li></ul>
+<p>Result:</p>
+<ul><li>Total comparisons: 120</li></ul>
+<ul><li>Errors: 0</li></ul>
+<ul><li>EIS cache entries: 10</li></ul>
+<ul><li>Quality-pass comparisons: 112 of 120</li></ul>
+<ul><li>Main quality flag: 8 high-voltage-typical prediction error rows</li></ul>
+<ul><li>Best median normalized typical prediction error: <code>time_charge</code>, lambda <code>3.0</code>, about <code>0.301</code></li></ul>
+<ul><li>Best median correlation: <code>offset</code>, lambda <code>3.0</code>, about <code>0.374</code></li></ul>
+<ul><li>Targets with correlation range above 0.1 across model settings: 10 of 10</li></ul>
+<p>Interpretation:</p>
+<p>The EIS comparison is highly sensitive to baseline and regularization choices. That is the biggest weak point right now.</p>
+<p>Stronger smoothing often improves normalized shape metrics while barely changing voltage typical prediction error. That does not automatically mean the smoother DRT is more correct. It may just mean the curve became easier to match after removing structure.</p>
+<p>Blunt takeaway:</p>
+<p>SOC mapping was not the easy excuse. Model assumptions are now the main suspect. Do not pick the prettiest baseline/lambda after seeing EIS. Define the rule first, then test it.</p>
+<h3>combined DRT mirror check: Viability report</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_viability_report.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_viability_report.py&quot;</code></pre></details>
+<p>Outputs:</p>
+<ul><li><code>VIABILITY_REPORT.md</code></li></ul>
+<ul><li><code>viability_summary.json</code></li></ul>
+<p>Current verdict:</p>
+<ul><li>Engineering early analysis procedure: <code>research_scaffold_viable</code></li></ul>
+<ul><li>Scientific method: <code>not_validated</code></li></ul>
+<ul><li>Synthetic inverse check: pass, typical prediction error about <code>0.801</code> mV</li></ul>
+<ul><li>DIB batch runner: pass, 15 rows, 0 errors, 15 quality-pass rows</li></ul>
+<ul><li>SOC mapping sensitivity: pass, 4 modes, 0 errors</li></ul>
+<ul><li>Model sensitivity: pass, 120 rows, 0 errors, 112 quality-pass rows</li></ul>
+<ul><li>Pre-declared model rule: pass, 10 selected rows, 0 errors, 10 quality-pass rows</li></ul>
+<ul><li>Batch median EIS correlation: about <code>0.105</code></li></ul>
+<ul><li>Rule-selected median EIS correlation: about <code>0.141</code></li></ul>
+<ul><li>Model-sensitive targets: 10</li></ul>
+<p>Interpretation:</p>
+<p>The code is viable enough to use for research iteration. It is not viable as a training-label generator yet.</p>
+<p>The next required move is to run the pre-declared model rule on more cells after protocol metadata is confirmed. If rule-selected outputs still disagree with EIS, the method is not validated.</p>
+<p>Blunt takeaway:</p>
+<p>The prototype is now useful. It is still not scientifically proven. Training a model now would train on unresolved preprocessing assumptions.</p>
+<h3>failure-mode audit: Pre-declared model rule</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_model_rule.py</code></p>
+<p>Command using existing model-sensitivity outputs:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_model_rule.py&quot; --from-existing-sensitivity</code></pre></details>
+<p>Command from raw DIB files when available:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_model_rule.py&quot; --max-cases 2</code></pre></details>
+<p>Outputs:</p>
+<ul><li><code>Model Rule/model_rule_report.md</code></li></ul>
+<ul><li><code>Model Rule/model_rule_results.csv</code></li></ul>
+<ul><li><code>Model Rule/model_rule_lambda_candidates.csv</code></li></ul>
+<ul><li><code>Model Rule/model_rule_errors.csv</code></li></ul>
+<ul><li><code>Model Rule/model_rule_case_summaries.json</code></li></ul>
+<p>Current result:</p>
+<ul><li>Selected comparisons: 10</li></ul>
+<ul><li>Lambda candidates scored: 40</li></ul>
+<ul><li>Errors: 0</li></ul>
+<ul><li>Quality-pass comparisons: 10 of 10</li></ul>
+<ul><li>Median voltage typical prediction error: about <code>1.711</code> mV</li></ul>
+<ul><li>Median EIS correlation after rule selection: about <code>0.141</code></li></ul>
+<ul><li>Median normalized typical prediction error after rule selection: about <code>0.978</code></li></ul>
+<ul><li>Selected lambda: <code>0.001</code> for every saved target in this first rule run</li></ul>
+<p>Interpretation:</p>
+<p>This makes the analysis chain more honest because lambda is selected without using EIS agreement. It also makes the bad news harder to dodge: the rule-selected EIS comparison is still weak.</p>
+<p>Blunt takeaway:</p>
+<p>The analysis chain is now viable as a research early analysis procedure. It is still not validated as a measurement method.</p>
+<h3>weighting probe: HTML documentation export</h3>
+<p>Status: complete for first pass.</p>
+<p>Script:</p>
+<p><code>scripts/experiments/time_domain_export_html.py</code></p>
+<p>Command:</p>
+<details class="implementation-details"><summary>Show implementation details</summary><pre><code>&amp; &quot;python&quot; &quot;scripts\experiments\time_domain_export_html.py&quot;</code></pre></details>
+<p>Purpose:</p>
+<p>The Markdown files remain the source of truth because this is an Obsidian vault. The HTML files are viewing copies with better spacing, tables, and typography.</p>
+<p>The math HTML uses MathJax to render LaTeX equations. If the browser is offline, the raw TeX will still be visible but may not render prettily.</p>
+<p>Current HTML mirrors:</p>
+<ul><li><code>README.html</code></li></ul>
+<ul><li><code>ROUGH_PROTOTYPE_HANDOFF.html</code></li></ul>
+<ul><li><code>ASSUMPTIONS.html</code></li></ul>
+<ul><li><code>CODE_NOTES.html</code></li></ul>
+<ul><li><code>TIME_DOMAIN_DRT_MATH.html</code></li></ul>
+<ul><li><code>VIABILITY_REPORT.html</code></li></ul>
+<ul><li><code>Model Rule/model_rule_report.html</code></li></ul>
+<h2>Earlier HPPC window finder Implementation Target</h2>
+<p>Use the accepted candidate windows from file and protocol screen and fit time-domain DRT on one selected pulse/rest window.</p>
+<p>Expected inputs:</p>
+<ul><li><code>section_2_window_candidates.csv</code></li></ul>
+<ul><li>real or synthetic time-series CSV</li></ul>
+<p>Expected outputs:</p>
+<ul><li>selected window CSV</li></ul>
+<ul><li>measured versus reconstructed voltage plot</li></ul>
+<ul><li>DRT curve for that window</li></ul>
+<ul><li>residual plot</li></ul>
+<ul><li>fit quality summary</li></ul>
+<p>The first version should run on the synthetic data. After the professor gives the real dataset, the same script should run on a real pulse/rest window.</p>
+<h2>file and protocol screen Implementation Target</h2>
+<p>Build a loader that accepts real battery time-series files with:</p>
+<ul><li>time</li></ul>
+<ul><li>current</li></ul>
+<ul><li>voltage</li></ul>
+<ul><li>temperature</li></ul>
+<ul><li>optional cell, cycle, SOC, SOH metadata</li></ul>
+<p>Then identify pulse/rest windows and compute quality flags:</p>
+<ul><li>median sampling interval</li></ul>
+<ul><li>current step size</li></ul>
+<ul><li>rest duration</li></ul>
+<ul><li>temperature drift</li></ul>
+<ul><li>voltage missingness</li></ul>
+<ul><li>current excitation score</li></ul>
+<ul><li>usable tau range</li></ul>
+<p>This section should not fit DRT yet. Its job is to stop bad windows from entering the solver.</p>
+<h2>Blunt Warning</h2>
+<p>The solver will always return a curve. A curve is not evidence. The evidence comes from reconstruction error, excitation quality, repeatability, and matched EIS comparison.</p>
+    </article>
+  </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

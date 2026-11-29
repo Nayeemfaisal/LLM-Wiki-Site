@@ -1,0 +1,15 @@
+{
+  "included_in": "TH Augsburg internship grading package",
+  "published": "2026-11-29",
+  "original_repository": "https://github.com/Nayeemfaisal/thesis-nayeem-faisal",
+  "original_commit": "7362843f9927629721c915ff3049da2daa6cf3f1",
+  "original_component": "site/app/thesis/prototype",
+  "model_generated": "2026-11-21",
+  "changes": [
+    "Relative asset URLs for GitHub Pages",
+    "Standalone React entry point and esbuild build",
+    "Clarified unverified large-file capacity claim",
+    "Portable model exporter with required --source option"
+  ],
+  "historical_internship_metrics_changed": false
+}

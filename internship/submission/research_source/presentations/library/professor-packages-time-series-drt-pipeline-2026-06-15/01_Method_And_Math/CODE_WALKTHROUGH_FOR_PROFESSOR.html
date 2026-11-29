@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Walkthrough For Professor</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f6f7f2;
+  --paper: #ffffff;
+  --ink: #1d2329;
+  --muted: #60717f;
+  --line: #d9e0df;
+  --accent: #007c78;
+  --accent-2: #9b4d18;
+  --code-bg: #eef3f1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.58;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 36px;
+  box-shadow: 0 16px 36px rgba(31, 47, 52, 0.08);
+}
+
+h1 {
+  margin: 0 0 18px;
+  color: #102326;
+  font-size: 34px;
+  line-height: 1.12;
+}
+
+h2 {
+  margin: 34px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: #153134;
+  font-size: 23px;
+}
+
+h3 {
+  margin: 26px 0 8px;
+  color: var(--accent-2);
+  font-size: 18px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); }
+
+ul, ol { padding-left: 24px; }
+
+li { margin: 5px 0; }
+
+code {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 0.94em;
+}
+
+pre {
+  overflow-x: auto;
+  background: #132025;
+  color: #eff8f5;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 22px;
+  font-size: 0.96em;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eef3f1;
+  color: #142c2f;
+}
+
+.meta {
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.math-display {
+  margin: 18px 0 22px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: #fbfcfa;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  main { padding: 16px 10px 40px; }
+  article { padding: 22px 16px; }
+  h1 { font-size: 28px; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+<script>
+(function () {
+  var key = "llm-wiki-theme";
+  var sidebarKey = "llm-wiki-sidebar";
+  var glossaryEntries = [{"term": "EIS", "expansion": "Electrochemical Impedance Spectroscopy", "definition": "A laboratory test that measures how a battery resists and stores electrical signals across many frequencies.", "aliases": ["EIS"]}, {"term": "SOH", "expansion": "State of Health", "definition": "A measure of how much useful battery health remains, usually compared with the battery when it was new.", "aliases": ["SOH", "state of health"]}, {"term": "SOC", "expansion": "State of Charge", "definition": "How full the battery is at the time of a measurement, usually shown as a percentage.", "aliases": ["SOC", "state of charge"]}, {"term": "DRT", "expansion": "Distribution of Relaxation Times", "definition": "A way to separate a battery response into processes that act over different time scales.", "aliases": ["DRT", "distribution of relaxation times"]}, {"term": "TDM", "expansion": "Time-Domain Measurement", "definition": "Voltage and current recorded over time during a pulse, rest period, or other battery test.", "aliases": ["TDM", "time-domain measurement", "time-domain measurements"]}, {"term": "HPPC", "expansion": "Hybrid Pulse Power Characterization", "definition": "A battery test that uses fixed charge and discharge pulses to measure resistance and power behaviour.", "aliases": ["HPPC"]}, {"term": "OCV", "expansion": "Open-Circuit Voltage", "definition": "Battery voltage measured while no current is flowing after the battery has had time to rest.", "aliases": ["OCV", "open-circuit voltage"]}, {"term": "ECM", "expansion": "Equivalent Circuit Model", "definition": "A simplified electrical circuit used to copy important parts of battery behaviour.", "aliases": ["ECM", "equivalent circuit model", "equivalent circuit models"]}, {"term": "RPT", "expansion": "Reference Performance Test", "definition": "A repeated check-up used to track battery capacity, resistance, and health during ageing.", "aliases": ["RPT", "reference performance test", "reference performance tests"]}, {"term": "Baseline", "expansion": "Simple comparison method", "definition": "A basic prediction that the proposed method must beat to show that its extra complexity is useful.", "aliases": ["baseline", "baselines"]}, {"term": "Internal result", "expansion": "Result from development data", "definition": "A result from the same dataset family used to build the method. It helps development, but it is not independent proof.", "aliases": ["internal result", "internal results", "internal evidence", "internal test", "internal tests", "same-dataset evidence", "same-dataset result", "same-dataset results", "development result", "development results"]}, {"term": "Held-out-cell fold", "expansion": "One repeated left-out-cell check", "definition": "One whole cell is left out of training and tested. The check is repeated with another cell left out each time.", "aliases": ["held-out-cell fold", "held-out-cell folds", "held-cell fold", "held-cell folds", "held-out-cell validation", "held-out-cell", "held-out cell", "held-out cells"]}, {"term": "External test", "expansion": "Test on separate data", "definition": "A test on a different dataset that was not used to build the method or choose its settings.", "aliases": ["external test", "external tests", "external validation", "external holdout", "external result", "external results", "external evidence"]}, {"term": "Untouched", "expansion": "Not used before final scoring", "definition": "The final answers were hidden while features, models, limits, and pass rules were being chosen.", "aliases": ["untouched", "locked evaluation", "locked evaluation data", "locked evaluation cells", "unseen evaluation data"]}, {"term": "Frozen or locked", "expansion": "Fixed before outside answers were viewed", "definition": "The inputs, model, baseline, and pass rules could not be changed after the outside or final data were seen.", "aliases": ["frozen", "locked", "frozen model", "frozen rule", "frozen rules", "frozen contract", "locked model", "locked rules"]}, {"term": "Freeze-ready", "expansion": "Ready to lock for a fair outside test", "definition": "The method was complete and stable enough to lock. This does not mean it had already passed an external test.", "aliases": ["freeze-ready", "externally freeze-ready", "ready to freeze"]}, {"term": "Passed", "expansion": "Met every rule fixed in advance", "definition": "The scored result met every required pass rule. It does not automatically prove that the method works everywhere.", "aliases": ["passed", "passes", "passing result", "pass result"]}, {"term": "Failed", "expansion": "Missed at least one rule fixed in advance", "definition": "The scored result missed a required pass rule. This describes the evidence, not whether the code crashed.", "aliases": ["failed", "fails", "failing result", "failure result"]}, {"term": "Domain guard", "expansion": "Input safety check", "definition": "A rule that rejects data that are too different from the data the model knows.", "aliases": ["domain guard", "domain guards", "applicability guard", "applicability guards"]}, {"term": "Abstain", "expansion": "Refuse to make an unsafe prediction", "definition": "The model gives no prediction because the input is outside its safe or supported range.", "aliases": ["abstain", "abstains", "abstained", "abstention", "rejected before prediction"]}, {"term": "Zero-shot", "expansion": "No target-data calibration", "definition": "The model is tested on a new dataset without learning from any labelled examples from that dataset.", "aliases": ["zero-shot", "zero shot"]}, {"term": "Few-shot calibration", "expansion": "Small target-data adjustment", "definition": "A small number of labelled cells or check-ups from the new dataset are used to adjust the model before evaluation.", "aliases": ["few-shot calibration", "few shot calibration", "small calibration", "target-cell calibration"]}, {"term": "Uncertainty range", "expansion": "Range showing prediction uncertainty", "definition": "An interval around a prediction that shows how uncertain the model is. A useful range must be tested for coverage.", "aliases": ["uncertainty range", "uncertainty ranges", "uncertainty interval", "uncertainty intervals", "prediction interval", "prediction intervals"]}, {"term": "Leave-one-dataset-out", "expansion": "Whole-dataset transfer check", "definition": "The model learns from all but one dataset, then the missing dataset is used as a separate test.", "aliases": ["leave-one-dataset-out", "leave one dataset out"]}, {"term": "Representation", "expansion": "The numerical form given to a model", "definition": "The same measurements can be expressed as raw values, ratios, normalized changes, or smaller summaries before modeling.", "aliases": ["representation", "representations"]}, {"term": "Dataset-level test", "expansion": "Hold back one complete dataset", "definition": "The model learns from other datasets and is tested on a dataset it did not use for training.", "aliases": ["dataset-level test", "dataset-level tests", "whole-dataset test", "whole-dataset transfer"]}, {"term": "Normalization", "expansion": "Rescale values before modeling", "definition": "Values are put on a comparable scale so a large cell or instrument range does not dominate only because its numbers are bigger.", "aliases": ["normalization", "normalize", "normalized", "standardization", "standardized"]}, {"term": "Prediction head", "expansion": "One model output branch", "definition": "A separate model or output branch responsible for one target, such as real EIS, imaginary EIS, or SOH.", "aliases": ["prediction head", "prediction heads", "model head", "model heads", "output head", "output heads"]}, {"term": "Chained model", "expansion": "One prediction feeds another model", "definition": "The predicted EIS becomes an input to the SOH model, so EIS does not need to be measured at prediction time.", "aliases": ["chained model", "chained models", "complete chain", "full chain"]}, {"term": "Cross-fitting", "expansion": "Build training predictions without self-exposure", "definition": "Each training cell receives an EIS prediction from a model that did not train on that cell before the health model is fitted.", "aliases": ["cross-fitting", "cross fitting", "cross-fitted", "out-of-cell prediction", "out-of-cell predictions"]}, {"term": "Predeclared", "expansion": "Written down before scoring", "definition": "The inputs, comparisons, splits, models, and pass rules were chosen before looking at the result being judged.", "aliases": ["predeclared", "pre-declared", "predeclared design", "pre-declared design"]}, {"term": "Scale and shape", "expansion": "Separate impedance size from curve pattern", "definition": "Overall impedance magnitude is stored separately from the normalized spectral shape and its change.", "aliases": ["scale and shape", "scale-shape", "scale shape"]}, {"term": "Dimensionless change", "expansion": "Relative change without physical units", "definition": "Current impedance is divided by or scaled against the fresh reference so different absolute sizes are easier to compare.", "aliases": ["dimensionless change", "dimensionless changes"]}, {"term": "Reduced frequency", "expansion": "Smaller fixed set of frequency features", "definition": "The full spectrum is replaced by selected shared points and low-, middle-, and high-frequency summaries.", "aliases": ["reduced frequency", "reduced-frequency"]}, {"term": "Hybrid small", "expansion": "Small mixed feature set", "definition": "A compact representation combining SOC, temperature, pulse change, impedance scale, and a short shape summary.", "aliases": ["hybrid small", "small hybrid"]}, {"term": "Physical summary", "expansion": "Compact physically motivated features", "definition": "A planned representation that was excluded because the repeatability, instrument, amplitude, and temperature metadata needed to build it safely were missing.", "aliases": ["physical summary", "physical summaries"]}, {"term": "RMSE", "expansion": "Root Mean Squared Error", "definition": "A prediction-error score that gives extra weight to larger mistakes. Lower is better.", "aliases": ["RMSE", "root mean squared error"]}, {"term": "MAE", "expansion": "Mean Absolute Error", "definition": "The average absolute prediction mistake. Lower is better.", "aliases": ["MAE", "mean absolute error"]}, {"term": "Ridge", "expansion": "Regularized linear regression", "definition": "A simple linear model that discourages very large fitted weights and serves as a strong basic comparison.", "aliases": ["Ridge", "ridge model", "ridge regression"]}, {"term": "Extra Trees", "expansion": "Extremely Randomized Trees", "definition": "A nonlinear ensemble that averages many randomized decision trees.", "aliases": ["Extra Trees", "ExtraTrees", "ExtraTreesRegressor"]}, {"term": "Frequency grid", "expansion": "Fixed list of EIS frequencies", "definition": "The exact frequency points where impedance values are aligned, predicted, and compared.", "aliases": ["frequency grid", "frequency grids", "shared grid", "shared grid points"]}, {"term": "Pulse resistance", "expansion": "Resistance estimated from a current pulse", "definition": "Voltage change divided by pulse current over a fixed time window, used here as a short ageing-sensitive measurement.", "aliases": ["pulse resistance", "pulse-resistance", "pulse resistance change", "pulse-resistance change"]}];
+  function preferredTheme() {
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var label = document.querySelector("[data-theme-label]");
+    if (label) label.textContent = theme === "dark" ? "On" : "Off";
+  }
+  function preferredSidebar() {
+    if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) return "collapsed";
+    try {
+      var saved = localStorage.getItem(sidebarKey);
+      if (saved === "collapsed" || saved === "expanded") return saved;
+    } catch (error) {}
+    return "expanded";
+  }
+  function applySidebar(state) {
+    document.documentElement.dataset.sidebar = state;
+    var button = document.querySelector("[data-sidebar-toggle]");
+    var icon = document.querySelector("[data-sidebar-icon]");
+    var label = document.querySelector("[data-sidebar-label]");
+    if (button) {
+      var collapsed = state === "collapsed";
+      button.setAttribute("aria-label", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("title", collapsed ? "Open menu" : "Close menu");
+      button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    if (label) label.textContent = state === "collapsed" ? "Menu" : "Close";
+    if (icon) icon.textContent = state === "collapsed" ? "☰" : "×";
+  }
+  function labelResponsiveTables() {
+    document.querySelectorAll("table").forEach(function (table) {
+      var headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+        return cell.textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        Array.from(row.children).forEach(function (cell, index) {
+          if (cell.tagName === "TD" && headers[index]) cell.dataset.label = headers[index];
+        });
+      });
+    });
+  }
+  function glossaryPatternAndLookup() {
+    var lookup = {};
+    var aliases = [];
+    glossaryEntries.forEach(function (entry) {
+      entry.aliases.forEach(function (alias) {
+        lookup[alias.toLowerCase()] = entry;
+        aliases.push(alias);
+      });
+    });
+    aliases.sort(function (left, right) { return right.length - left.length; });
+    var escaped = aliases.map(function (value) {
+      return value.replace(/[^A-Za-z0-9 ]/g, function (character) {
+        return String.fromCharCode(92) + character;
+      });
+    });
+    return {
+      lookup: lookup,
+      pattern: new RegExp("(^|[^A-Za-z0-9_])(" + escaped.join("|") + ")(?=$|[^A-Za-z0-9_])", "gi")
+    };
+  }
+  function applyGlossaryTerms() {
+    var root = document.querySelector("main");
+    if (!root || !glossaryEntries.length || !document.createTreeWalker) return;
+    var glossary = glossaryPatternAndLookup();
+    var skipSelector = [
+      "a", "button", "code", "pre", "script", "style", "textarea", "select", "option",
+      "svg", "math", "mjx-container", ".glossary-term", ".glossary-tooltip",
+      ".definition-card", ".term-card", "[data-no-glossary]"
+    ].join(",");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      if (node.parentElement && node.parentElement.closest(skipSelector)) continue;
+      glossary.pattern.lastIndex = 0;
+      if (glossary.pattern.test(node.nodeValue)) textNodes.push(node);
+    }
+    textNodes.forEach(function (textNode) {
+      var text = textNode.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      var match;
+      glossary.pattern.lastIndex = 0;
+      while ((match = glossary.pattern.exec(text))) {
+        var prefixEnd = match.index + match[1].length;
+        if (prefixEnd > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, prefixEnd)));
+        var visibleTerm = match[2];
+        var entry = glossary.lookup[visibleTerm.toLowerCase()];
+        var term = document.createElement("span");
+        term.className = "glossary-term";
+        term.tabIndex = 0;
+        term.textContent = visibleTerm;
+        term.dataset.glossaryTerm = entry.term;
+        term.dataset.glossaryExpansion = entry.expansion;
+        term.dataset.glossaryDefinition = entry.definition;
+        term.setAttribute("aria-expanded", "false");
+        term.setAttribute("aria-describedby", "site-glossary-tooltip");
+        fragment.appendChild(term);
+        lastIndex = glossary.pattern.lastIndex;
+        if (match[0].length === 0) glossary.pattern.lastIndex += 1;
+      }
+      if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (!textNodes.length && !root.querySelector(".glossary-term")) return;
+
+    var tooltip = document.createElement("div");
+    tooltip.id = "site-glossary-tooltip";
+    tooltip.className = "glossary-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    tooltip.innerHTML = '<strong></strong><span class="glossary-expansion"></span><span class="glossary-definition"></span>';
+    document.body.appendChild(tooltip);
+    var activeTerm = null;
+    var termWasOpenOnPointerDown = false;
+
+    function positionTooltip(term) {
+      var gap = 9;
+      var margin = 12;
+      var termBox = term.getBoundingClientRect();
+      var tooltipBox = tooltip.getBoundingClientRect();
+      var left = termBox.left + (termBox.width - tooltipBox.width) / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - tooltipBox.width - margin));
+      var top = termBox.bottom + gap;
+      if (top + tooltipBox.height > window.innerHeight - margin) top = termBox.top - tooltipBox.height - gap;
+      top = Math.max(margin, Math.min(top, window.innerHeight - tooltipBox.height - margin));
+      tooltip.style.left = Math.round(left) + "px";
+      tooltip.style.top = Math.round(top) + "px";
+    }
+    function showTooltip(term) {
+      if (activeTerm && activeTerm !== term) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = term;
+      tooltip.querySelector("strong").textContent = term.dataset.glossaryTerm;
+      tooltip.querySelector(".glossary-expansion").textContent = term.dataset.glossaryExpansion;
+      tooltip.querySelector(".glossary-definition").textContent = term.dataset.glossaryDefinition;
+      tooltip.hidden = false;
+      term.setAttribute("aria-expanded", "true");
+      positionTooltip(term);
+    }
+    function hideTooltip() {
+      if (activeTerm) activeTerm.setAttribute("aria-expanded", "false");
+      activeTerm = null;
+      tooltip.hidden = true;
+    }
+    root.addEventListener("mouseover", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term) showTooltip(term);
+    });
+    root.addEventListener("mouseout", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (term && event.relatedTarget !== term) hideTooltip();
+    });
+    root.addEventListener("focusin", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) showTooltip(event.target);
+    });
+    root.addEventListener("focusout", function (event) {
+      if (event.target.classList && event.target.classList.contains("glossary-term")) hideTooltip();
+    });
+    root.addEventListener("pointerdown", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      termWasOpenOnPointerDown = Boolean(term && activeTerm === term && !tooltip.hidden);
+    });
+    root.addEventListener("click", function (event) {
+      var term = event.target.closest && event.target.closest(".glossary-term");
+      if (!term) return;
+      event.stopPropagation();
+      if (termWasOpenOnPointerDown) hideTooltip();
+      else showTooltip(term);
+      termWasOpenOnPointerDown = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".glossary-term")) hideTooltip();
+    });
+    window.addEventListener("resize", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideTooltip();
+    });
+  }
+  var initialTheme = preferredTheme();
+  var initialSidebar = preferredSidebar();
+  applyTheme(initialTheme);
+  applySidebar(initialSidebar);
+  window.addEventListener("DOMContentLoaded", function () {
+    applyTheme(document.documentElement.dataset.theme || initialTheme);
+    applySidebar(document.documentElement.dataset.sidebar || initialSidebar);
+    labelResponsiveTables();
+    applyGlossaryTerms();
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, next); } catch (error) {}
+        applyTheme(next);
+      });
+    }
+    var sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.sidebar === "collapsed" ? "expanded" : "collapsed";
+        try { localStorage.setItem(sidebarKey, next); } catch (error) {}
+        applySidebar(next);
+      });
+    }
+    document.querySelectorAll(".sidebar a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia && window.matchMedia("(max-width: 850px)").matches) applySidebar("collapsed");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") applySidebar("collapsed");
+    });
+  });
+})();
+</script>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<button class="page-history" type="button" data-history-back data-home-fallback="../../../../index.html" aria-label="Go back to the previous page">&#8592; Back</button>
+  <main><section class="skim-first-note"><strong>How to skim this page</strong><span>Read the result, physical meaning, limit, and next step first. Open implementation details only when needed.</span></section>
+    <article>
+      <div class="meta">Generated HTML mirror from 40 Outputs/Professor Packages/Time-Series DRT Pipeline - 2026-06-15/01_Method_And_Math/CODE_WALKTHROUGH_FOR_PROFESSOR.md. Edit the Markdown source, then rerun the exporter.</div>
+<h1>Code Walkthrough For Professor</h1>
+<p>Prepared: 2026-06-15</p>
+<h2>How To Read This</h2>
+<p>This is a line-by-line style map of the main scripts. It uses line ranges instead of repeating every source line in full. That is intentional. Explaining every import, blank line, and closing parenthesis separately would add bulk without adding understanding.</p>
+<p>The useful question is: what does each block do, what units does it use, and what assumption does it make?</p>
+<h2>Execution Order</h2>
+<p>Use this order when reviewing the package:</p>
+<p>1. <code>run_time_domain_rough_prototype.py</code> 2. <code>time_domain_drt_pilot.py</code> 3. <code>time_domain_window_finder.py</code> 4. <code>time_domain_candidate_fit.py</code> 5. <code>time_domain_eis_compare.py</code> 6. <code>time_domain_cell28_soc_sweep.py</code> 7. <code>time_domain_soc_alignment.py</code> 8. <code>time_domain_dib_batch.py</code> 9. <code>time_domain_soc_mapping_sensitivity.py</code> 10. <code>time_domain_model_sensitivity.py</code> 11. <code>time_domain_model_rule.py</code> 12. <code>time_domain_viability_report.py</code> 13. <code>time_domain_package_plots.py</code></p>
+<h2>Shared Vocabulary</h2>
+<table>
+<tr><th>Name</th><th>Unit</th><th>Meaning</th></tr>
+<tr><td><code>time_s</code></td><td>s</td><td>Continuous elapsed time. For DIB files this must be <code>Prog Time</code>, not <code>Step Time</code>, because <code>Step Time</code> resets at each protocol step.</td></tr>
+<tr><td><code>current_a</code></td><td>A</td><td>Applied current. Sign convention still needs protocol confirmation.</td></tr>
+<tr><td><code>voltage_v</code></td><td>V</td><td>Measured terminal voltage. This is the signal the model reconstructs.</td></tr>
+<tr><td><code>temperature_c</code></td><td>C</td><td>Measured cell temperature. High drift weakens the comparison to EIS.</td></tr>
+<tr><td><code>tau_s</code></td><td>s</td><td>Relaxation time constant. Plotted on a log scale.</td></tr>
+<tr><td><code>gamma_ohm</code></td><td>Ohm</td><td>DRT-like resistance weight at each tau.</td></tr>
+<tr><td><code>R0</code></td><td>Ohm</td><td>Instantaneous ohmic resistance term.</td></tr>
+<tr><td><code>lambda_value</code></td><td>none</td><td>Smoothness strength. Larger values make gamma smoother.</td></tr>
+<tr><td><code>rmse_mv</code></td><td>mV</td><td>Voltage reconstruction error. Good typical prediction error does not prove the DRT shape is correct.</td></tr>
+<tr><td><code>overlap_corr_gamma</code></td><td>none</td><td>Shape correlation between time-domain gamma and EIS gamma on the shared tau range.</td></tr>
+<tr><td><code>normalized_rmse</code></td><td>none</td><td>Shape error after scaling the time-domain gamma to EIS.</td></tr>
+</table>
+<h2>Main Runner</h2>
+<p>File: <code>scripts/experiments/run_time_domain_rough_prototype.py</code></p>
+<table>
+<tr><th>Lines</th><th>What The Code Does</th><th>Why It Matters</th></tr>
+<tr><td>1-24</td><td>Imports standard libraries and shared path helpers.</td><td>Keeps the runner portable inside the repo.</td></tr>
+<tr><td>27-28</td><td>Defines <code>PROJECT_ROOT</code> and <code>OUTPUT_DIR</code>.</td><td>Every output is written under the experiment folder.</td></tr>
+<tr><td>31-66</td><td><code>run_step</code> runs one script as a subprocess, captures output, records exit code, and writes a log entry.</td><td>This is the audit trail. If one step fails, the log says which one.</td></tr>
+<tr><td>68-77</td><td><code>scrub_log_text</code> removes local absolute paths from logs.</td><td>Prevents private local folder paths from leaking into the professor package.</td></tr>
+<tr><td>79-97</td><td>Loads JSON and CSV result files.</td><td>Used later to build a readable final summary.</td></tr>
+<tr><td>99-126</td><td>Converts values to floats, computes medians, counts boolean values, and formats numbers.</td><td>Keeps the summary stable even when files contain missing values.</td></tr>
+<tr><td>128-393</td><td><code>write_final_summary</code> reads all output summaries and writes the handoff report.</td><td>This is where results become a readable narrative.</td></tr>
+<tr><td>396-512</td><td><code>main</code> parses flags, decides whether raw DIB data is available, runs each analysis chain section, and writes logs.</td><td>This is the full analysis procedure controller.</td></tr>
+<tr><td>514</td><td>Calls <code>main</code> when the script is run directly.</td><td>Standard Python entry point.</td></tr>
+</table>
+<h2>Synthetic Solver</h2>
+<p>File: <code>scripts/experiments/time_domain_drt_pilot.py</code></p>
+<table>
+<tr><th>Lines</th><th>What The Code Does</th><th>Why It Matters</th></tr>
+<tr><td>52-60</td><td>Defines <code>SyntheticCell</code>, including R0 and true RC branches.</td><td>This creates a known answer. Without a known answer, the first validation would be circular.</td></tr>
+<tr><td>63-80</td><td>Builds the synthetic pulse-current pattern.</td><td>Creates step-like current excitation in amps.</td></tr>
+<tr><td>83-97</td><td>Computes exact RC voltage response for a tau value.</td><td>This simulates physical relaxation after current changes.</td></tr>
+<tr><td>100-138</td><td>Builds voltage from baseline, R0, RC branches, and noise.</td><td>Produces the synthetic current-voltage-time dataset.</td></tr>
+<tr><td>141-197</td><td>Builds integration utilities, tau grid, and kernel matrix.</td><td>Converts current history into candidate relaxation responses.</td></tr>
+<tr><td>199-267</td><td>Builds smoothness penalty and nonnegative least-squares solver.</td><td>Enforces gamma to be physically nonnegative and not absurdly jagged.</td></tr>
+<tr><td>269-363</td><td>Handles baseline terms and free coefficients.</td><td>Separates slow voltage drift from relaxation behavior.</td></tr>
+<tr><td>365-414</td><td>Fits the time-domain DRT.</td><td>Main inverse step: current and voltage in, tau/gamma curve out.</td></tr>
+<tr><td>416-447</td><td>Summarizes peaks and broad tau bands.</td><td>Makes the DRT result readable without inspecting every tau point.</td></tr>
+<tr><td>449-594</td><td>Writes CSVs and Matplotlib plots.</td><td>Saves evidence, not just terminal output.</td></tr>
+<tr><td>597-656</td><td>Writes the first-slice protocol inventory report.</td><td>Explains whether the synthetic sanity check passed.</td></tr>
+<tr><td>659-726</td><td>Main analysis procedure for first-slice protocol inventory.</td><td>Runs simulation, fit, plots, and report.</td></tr>
+</table>
+<h2>Window Finder</h2>
+<p>File: <code>scripts/experiments/time_domain_window_finder.py</code></p>
+<table>
+<tr><th>Lines</th><th>What The Code Does</th><th>Why It Matters</th></tr>
+<tr><td>48-62</td><td>Sets project paths and acceptable column names.</td><td>Allows messy CSVs to be mapped into a standard schema.</td></tr>
+<tr><td>68-82</td><td>Finds the first matching column for each logical name.</td><td>Example: <code>Prog Time</code> can become <code>time_s</code>.</td></tr>
+<tr><td>84-102</td><td>Detects where the real CSV header starts.</td><td>DIB files have metadata rows before the table.</td></tr>
+<tr><td>104-126</td><td>Converts time columns into seconds.</td><td>Required because time can appear as numeric seconds or clock-like strings.</td></tr>
+<tr><td>128-159</td><td>Loads a time-series CSV and returns standardized columns.</td><td>Produces <code>time_s</code>, <code>current_a</code>, <code>voltage_v</code>, and optional <code>temperature_c</code>.</td></tr>
+<tr><td>161-173</td><td>Removes rows with missing core values and estimates sample interval.</td><td>Prevents bad rows from entering the detector.</td></tr>
+<tr><td>175-185</td><td>Defines rest and step thresholds from the current signal.</td><td>Avoids hard-coding one current threshold for every dataset.</td></tr>
+<tr><td>187-217</td><td>Finds contiguous active-current regions and rest durations before and after them.</td><td>This is how pulse/rest windows are discovered.</td></tr>
+<tr><td>219-228</td><td>Scores a window by current step size, pulse length, and rest length.</td><td>Better windows should have stronger excitation and enough relaxation time.</td></tr>
+<tr><td>230-326</td><td>Builds the candidate window table and quality summary.</td><td>This is the core detector.</td></tr>
+<tr><td>328-391</td><td>Writes CSV and Matplotlib window plot.</td><td>Makes the detector auditable.</td></tr>
+<tr><td>394-458</td><td>Writes a plain report explaining accepted and rejected windows.</td><td>The professor can see why a window was chosen.</td></tr>
+<tr><td>460-478</td><td>Parses command-line arguments and runs the finder.</td><td>Lets the same script run on synthetic, DIB, or future drive-cycle CSVs.</td></tr>
+</table>
+<h2>Candidate Fit</h2>
+<p>File: <code>scripts/experiments/time_domain_candidate_fit.py</code></p>
+<table>
+<tr><th>Lines</th><th>What The Code Does</th><th>Why It Matters</th></tr>
+<tr><td>54-62</td><td>Sets paths for default input and candidate files.</td><td>Default mode uses the synthetic outputs from first-slice protocol inventory and file and protocol screen.</td></tr>
+<tr><td>65-90</td><td>Loads accepted candidates and chooses one candidate by ID or score.</td><td>Prevents fitting rejected windows.</td></tr>
+<tr><td>92-108</td><td>Slices the time-series data around the chosen pulse.</td><td>Adds pre-rest and post-rest context around the pulse.</td></tr>
+<tr><td>110-128</td><td>Estimates a simple voltage trend.</td><td>Helps separate baseline drift from relaxation.</td></tr>
+<tr><td>130-161</td><td>Calls the DRT fitter and attaches metadata.</td><td>This is the actual selected-window inverse fit.</td></tr>
+<tr><td>163-171</td><td>Writes CSV rows.</td><td>Saves selected window data and DRT curve.</td></tr>
+<tr><td>173-242</td><td>Writes the candidate-fit plot.</td><td>Shows current, measured voltage, fitted voltage, DRT weights, and residuals.</td></tr>
+<tr><td>245-312</td><td>Writes the candidate-fit report.</td><td>Explains fit quality and tau limits.</td></tr>
+<tr><td>314-328</td><td>Converts numpy values into JSON-safe values.</td><td>Prevents broken JSON files.</td></tr>
+<tr><td>330-409</td><td>Parses command-line options and writes all outputs.</td><td>Makes the fit reproducible from the terminal.</td></tr>
+</table>
+<h2>EIS Comparison</h2>
+<p>File: <code>scripts/experiments/time_domain_eis_compare.py</code></p>
+<table>
+<tr><th>Lines</th><th>What The Code Does</th><th>Why It Matters</th></tr>
+<tr><td>25-38</td><td>Loads the matching EIS row for cell, SOH, temperature, and SOC.</td><td>This defines the comparison target.</td></tr>
+<tr><td>40-50</td><td>Loads the time-domain DRT CSV.</td><td>Brings in the fitted tau/gamma curve.</td></tr>
+<tr><td>52-76</td><td>Computes an EIS-derived DRT using the selected method.</td><td>Creates the reference curve.</td></tr>
+<tr><td>78-122</td><td>Interpolates both curves on shared log-tau points and computes shape metrics.</td><td>Comparison is only fair over the overlap range.</td></tr>
+<tr><td>124-177</td><td>Writes comparison CSV and plot.</td><td>Saves the evidence behind the correlation number.</td></tr>
+<tr><td>180-230</td><td>Writes the comparison report.</td><td>Makes clear whether the match is strong or weak.</td></tr>
+<tr><td>232-269</td><td>Parses command-line inputs and runs the comparison.</td><td>Allows repeated comparisons across SOC.</td></tr>
+</table>
+<h2>DIB Batch Runner</h2>
+<p>File: <code>scripts/experiments/time_domain_dib_batch.py</code></p>
+<table>
+<tr><th>Lines</th><th>What The Code Does</th><th>Why It Matters</th></tr>
+<tr><td>54-70</td><td>Defines paths for raw DIB data, capacity CSVs, EIS workbook, and batch outputs.</td><td>These are not stored in the repo, so paths must be configurable.</td></tr>
+<tr><td>74-88</td><td>Defines target SOC values and quality thresholds.</td><td>These thresholds decide what is a rough engineering pass.</td></tr>
+<tr><td>91-119</td><td>Writes CSV/JSON-safe values.</td><td>Keeps batch outputs downloadable.</td></tr>
+<tr><td>121-160</td><td>Discovers capacity files and EIS metadata.</td><td>Finds possible matched cases.</td></tr>
+<tr><td>162-187</td><td>Matches capacity files to EIS rows by cell, SOH, temperature, and cycle rule.</td><td>Prevents comparing unrelated files.</td></tr>
+<tr><td>189-250</td><td>Computes pre-rest voltage, capacity clues, and cumulative Ah.</td><td>Needed for SOC assignment.</td></tr>
+<tr><td>252-302</td><td>Builds the eligible pulse-window pool.</td><td>Filters out windows that are wrong current direction or too weak.</td></tr>
+<tr><td>304-543</td><td>Implements four SOC selection modes: voltage, coulomb, endpoint, and linear.</td><td>SOC matching is treated as an assumption, not as guaranteed truth.</td></tr>
+<tr><td>545-561</td><td>Dispatches to the requested SOC selection mode.</td><td>Makes sensitivity testing possible.</td></tr>
+<tr><td>563-624</td><td>Computes shape metrics and compares a fitted result to EIS.</td><td>Produces correlation, area ratio, scale, and normalized error.</td></tr>
+<tr><td>626-661</td><td>Computes broad-band values and quality flags.</td><td>Makes triage explicit.</td></tr>
+<tr><td>663-765</td><td>Processes one matched case end to end.</td><td>Loads CSV, finds windows, selects SOC candidates, fits, compares, and records results.</td></tr>
+<tr><td>767-806</td><td>Writes the batch plot.</td><td>Summarizes many cell/SOC comparisons.</td></tr>
+<tr><td>809-900</td><td>Writes the batch report.</td><td>Explains batch counts, errors, and interpretation.</td></tr>
+<tr><td>902-981</td><td>Parses command-line flags and runs all selected cases.</td><td>Lets the user limit cells, cases, and SOC selection method.</td></tr>
+</table>
+<h2>Model Rule</h2>
+<p>File: <code>scripts/experiments/time_domain_model_rule.py</code></p>
+<table>
+<tr><th>Lines</th><th>What The Code Does</th><th>Why It Matters</th></tr>
+<tr><td>39-54</td><td>Sets output path, lambda candidates, baseline mode, typical prediction error slack, and band labels.</td><td>This defines the rule before EIS scoring.</td></tr>
+<tr><td>61-105</td><td>Writes CSVs, parses cell filters, ranks values, and cleans numbers.</td><td>Utility layer for robust reports.</td></tr>
+<tr><td>107-137</td><td>Computes gamma roughness and band-area changes.</td><td>Measures whether a DRT curve is too jagged or unstable.</td></tr>
+<tr><td>139-157</td><td>Attaches band-stability metrics to lambda candidates.</td><td>Helps the rule avoid unstable curves.</td></tr>
+<tr><td>159-217</td><td>Selects lambda using voltage typical prediction error, roughness, band stability, and penalties.</td><td>This is the pre-declared model-selection rule. It must not use EIS agreement.</td></tr>
+<tr><td>219-257</td><td>Fits all lambda candidates for one case.</td><td>Builds the candidate set the rule will choose from.</td></tr>
+<tr><td>259-288</td><td>Adds EIS comparison only after the rule has selected a candidate.</td><td>This is the honesty guardrail.</td></tr>
+<tr><td>290-397</td><td>Selects cases and processes raw DIB files.</td><td>Full-data mode.</td></tr>
+<tr><td>399-430</td><td>Runs from raw DIB files.</td><td>Requires local DIB data.</td></tr>
+<tr><td>432-544</td><td>Runs from existing sensitivity outputs.</td><td>Allows review when raw DIB data is missing.</td></tr>
+<tr><td>546-640</td><td>Writes the model-rule report.</td><td>States whether the pre-declared rule actually improved validation.</td></tr>
+<tr><td>642-681</td><td>Parses arguments and chooses raw mode or existing-output mode.</td><td>Makes the script usable in both environments.</td></tr>
+</table>
+<h2>Package Plot Regenerator</h2>
+<p>File: <code>scripts/experiments/time_domain_package_plots.py</code></p>
+<table>
+<tr><th>Lines</th><th>What The Code Does</th><th>Why It Matters</th></tr>
+<tr><td>1-21</td><td>Imports plotting, data, and path libraries, then forces Matplotlib <code>Agg</code>.</td><td>Plots can render without opening a GUI.</td></tr>
+<tr><td>23-32</td><td>Defines experiment, package-result, and package-plot folders.</td><td>The script knows where to read tables and where to save PNGs.</td></tr>
+<tr><td>35-68</td><td>Defines colors and plot style.</td><td>Keeps all graphs readable and consistent.</td></tr>
+<tr><td>70-100</td><td>Reads JSON/CSV, cleans axes, saves plots to both experiment and package folders.</td><td>Prevents manual copying mistakes.</td></tr>
+<tr><td>104-181</td><td>Redraws the synthetic sanity-check plot.</td><td>Shows current, voltage, DRT, and residuals with units.</td></tr>
+<tr><td>183-218</td><td>Redraws the window-finder plot.</td><td>Shows accepted windows clearly.</td></tr>
+<tr><td>220-279</td><td>Redraws the candidate-fit plot.</td><td>Shows the selected pulse fit and DRT curve.</td></tr>
+<tr><td>281-314</td><td>Redraws the Cell28 SOC sweep summary.</td><td>Makes the weak EIS agreement obvious.</td></tr>
+<tr><td>316-378</td><td>Redraws the validation diagnostics.</td><td>Shows why scale and lambda do not magically solve the mismatch.</td></tr>
+<tr><td>380-434</td><td>Redraws the SOC-alignment diagnostic.</td><td>Shows the 70 percent SOC uncertainty plainly.</td></tr>
+<tr><td>436-471</td><td>Redraws the generalized DIB batch plot.</td><td>Shows spread across cells instead of one cherry-picked case.</td></tr>
+<tr><td>473-547</td><td>Adds SOC mapping and model sensitivity plots.</td><td>Turns important CSV-only evidence into figures.</td></tr>
+<tr><td>549-584</td><td>Adds the pre-declared model-rule plot.</td><td>Shows that the honest rule still has weak agreement.</td></tr>
+<tr><td>586-596</td><td>Runs every plot function.</td><td>One command refreshes the whole package plot set.</td></tr>
+</table>
+<h2>What To Say Out Loud</h2>
+<p>The code is not the problem anymore. The weak point is the experiment design and dataset match.</p>
+<p>If the project requires a battery under drive-cycle loading, then the DIB dataset should not be the main dataset. It can still be useful for EIS and pulse/rest experiments, but it does not carry the main drive-cycle claim.</p>
+    </article>
+  </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var back = document.querySelector('[data-history-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = back.dataset.homeFallback;
+  });
+});
+</script>
+</body>
+</html>

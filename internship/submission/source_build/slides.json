@@ -1,0 +1,1266 @@
+[
+  {
+    "sub": "Scientific internship report for TH Augsburg",
+    "notes": "Suggested speaking time: 15 seconds.\nPresent the research task, procedure, evidence and scientific limits. No photographs, personal promotion or priority claims. Main talk: 21 slides in 15 minutes. Detailed weekly and technical evidence follows.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Battery Time-Series\nData Engineering and Evaluation",
+    "kind": "cover",
+    "sources": [
+      "six-month-outcome/index.html"
+    ],
+    "number": 1,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/index.html"
+    ],
+    "originalIndex": 0
+  },
+  {
+    "rows": [
+      [
+        "Institution",
+        "Technical University of Applied Sciences Augsburg (THA)"
+      ],
+      [
+        "Battery research",
+        "Prof. Dr. Fiorentino Valerio Conte: energy storage, battery testing and modelling."
+      ],
+      [
+        "Faculty context",
+        "Mechanical and Process Engineering lists batteries within its energy research."
+      ]
+    ],
+    "bottom": "THA combines applied research with collaboration and technology transfer.",
+    "sources": [
+      "https://www.tha.de/en/research/",
+      "https://www.tha.de/International/International-Office/Prof.-Dr.-conte.html",
+      "https://www.tha.de/hochschule/fakultaet/mv/forschung/"
+    ],
+    "notes": "Suggested speaking time: 30 seconds.\nThe current portfolio identifies THA as the academic setting and Prof. Conte as thesis supervisor. The public THA project brief identifies the faculty, contact and battery time-series topic. These sources do not certify a named internship institute, a signed individual assignment or sole authorship. Do not introduce the Institute for Agile Software Development as the placement merely because another THA bAIttery project is listed there. The public brief describes modern ML for diagnosis/prognosis and a reproducible evaluation pipeline. It is background context, not proof of a completed transformer or LLM result.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "TH Augsburg research context",
+    "kind": "list",
+    "number": 2,
+    "sourceURLs": [
+      "https://www.tha.de/en/research/",
+      "https://www.tha.de/International/International-Office/Prof.-Dr.-conte.html",
+      "https://www.tha.de/hochschule/fakultaet/mv/forschung/"
+    ],
+    "originalIndex": 1
+  },
+  {
+    "items": [
+      [
+        "Data pipeline",
+        "Inventory sources, inspect schemas and record units and provenance."
+      ],
+      [
+        "Quality control",
+        "Implement structural intake and review scientific EIS quality."
+      ],
+      [
+        "Analysis and evaluation",
+        "Compare measurements and test fixed methods against baselines."
+      ],
+      [
+        "Research handoff",
+        "Publish reports, code, manifests, weekly records and limitations."
+      ]
+    ],
+    "sources": [
+      "pipeline-handoff/index.html",
+      "cross-dataset/data/frozen_cambridge_validation_config.json"
+    ],
+    "notes": "Suggested speaking time: 45 seconds.\nState the task operationally. ETL means extract, transform and load. The internship record focuses heavily on data qualification, local software and baseline evaluation. The frozen supervised scaffold uses nearest neighbours, not a transformer or LLM. Avoid saying the broader research brief was fully solved.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Research task and testable question",
+    "kind": "list",
+    "number": 3,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/pipeline-handoff/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/frozen_cambridge_validation_config.json"
+    ],
+    "rows": [
+      [
+        "Engineering task",
+        "Prepare traceable inputs, implement read-only intake and document the processing route."
+      ],
+      [
+        "Scientific question",
+        "Can time-domain features predict measured fixed-grid EIS beyond a simple baseline?"
+      ],
+      [
+        "Decision rule",
+        "For Cambridge: at least 5% lower overall RMSE, with both impedance components improved."
+      ]
+    ],
+    "bottom": "The work record implements a narrower scaffold than the broader LLM/deep learning topic.",
+    "originalIndex": 2
+  },
+  {
+    "steps": [
+      [
+        "Source audit",
+        "Inspect files, units and test context. Record acceptance or hold reasons."
+      ],
+      [
+        "Local implementation",
+        "Run intake checks and a CSV worker. Preserve per-file reports and JSON outputs."
+      ],
+      [
+        "Analysis and handoff",
+        "Read frozen configurations, compare results and publish source-linked conclusions."
+      ]
+    ],
+    "bottom": "Each stage produces an inspectable artifact rather than a personal achievement claim.",
+    "sources": [
+      "weekly/2026-09-08/source-audit-protocol/index.html",
+      "demo-api-hpc/README.md",
+      "six-month-outcome/index.html"
+    ],
+    "notes": "Suggested speaking time: 40 seconds.\nDescribe the work process through file-level artifacts: source audit, canonical schema, parser/intake report, processing result and research summary. The API and intake are documented contributions. CALB and frozen-model outputs are shared project evidence unless individual authorship is separately established.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Work process and artifact trail",
+    "kind": "flow",
+    "number": 4,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-08/source-audit-protocol/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/README.md",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/index.html"
+    ],
+    "originalIndex": 3
+  },
+  {
+    "steps": [
+      [
+        "Preserve raw input",
+        "Keep source identity, checksum, licence and original file."
+      ],
+      [
+        "Inspect the schema",
+        "Record time, voltage, current and temperature units. Keep test boundaries."
+      ],
+      [
+        "Prove the join",
+        "Require cell, SOC, temperature and protocol evidence before pairing TS with EIS."
+      ]
+    ],
+    "bottom": "A common cell ID supports association. State-level pairing needs additional evidence.",
+    "sources": [
+      "weekly/2026-09-08/source-audit-protocol/index.html",
+      "dataset-targets/index.html"
+    ],
+    "notes": "Suggested speaking time: 40 seconds.\nExplain why joining matters: the same battery can have different temperature, state of charge or ageing state at the time of the two measurements. Do not silently convert a condition-level association into a supervised target. The source audit preserves raw inputs.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "ETL and measurement matching method",
+    "kind": "flow",
+    "number": 5,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-08/source-audit-protocol/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/dataset-targets/index.html"
+    ],
+    "originalIndex": 4
+  },
+  {
+    "title": "Dataset roles and leakage control",
+    "kind": "table",
+    "headers": [
+      "Data group",
+      "Rows",
+      "Role"
+    ],
+    "rows": [
+      [
+        "Panasonic + RADAR4KIT",
+        "33 + 456 = 489",
+        "Model training"
+      ],
+      [
+        "Stanford",
+        "182",
+        "Development, outcomes seen"
+      ],
+      [
+        "Cambridge",
+        "20,594 / 88 cells",
+        "Whole-dataset frozen holdout"
+      ],
+      [
+        "Molicell demo subset",
+        "30",
+        "Bounded demonstration scoring"
+      ]
+    ],
+    "bottom": "Rows are feature-target records, not independent cells. Split roles must remain explicit.",
+    "sources": [
+      "cross-dataset/data/frozen_cambridge_validation_config.json",
+      "cross-dataset/data/cambridge_validation_results.json",
+      "cross-dataset/data/demo_pipeline_results.json"
+    ],
+    "notes": "Suggested speaking time: 50 seconds.\nThe 489 training rows combine Panasonic and RADAR4KIT in the frozen configuration. Stanford is development evaluation and cannot be reused as clean validation. Cambridge is scored once using the frozen configuration. The Molicell 30-row subset belongs to the separate bounded demo, not the Cambridge test. Repeated cell records must not be interpreted as independent experimental replicates.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "extraIndex": 0,
+    "number": 6,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/frozen_cambridge_validation_config.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/cambridge_validation_results.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/demo_pipeline_results.json"
+    ]
+  },
+  {
+    "rows": [
+      [
+        "Control flow",
+        "POST /jobs creates a job folder. The local Python worker reads CSV and writes JSON."
+      ],
+      [
+        "Worker method",
+        "Count rows and compute min, max and mean for current, voltage and temperature."
+      ],
+      [
+        "Sample output",
+        "6 rows. Mean current -0.75 A. Mean voltage 3.6667 V."
+      ]
+    ],
+    "bottom": "Reproduced on the bundled synthetic sample, 24 November 2026. Remote HPC remains unverified.",
+    "sources": [
+      "demo-api-hpc/README.md",
+      "demo-api-hpc/app.py",
+      "demo-api-hpc/worker.py"
+    ],
+    "notes": "Suggested speaking time: 35 seconds.\nThe sample has six rows. Temperature mean is 25.1167 degrees C. This exercise checks the local worker and does not prove scientific predictive accuracy. The FastAPI worker is separate from the supervised cross-dataset modelling script. Remote execution is false in the original handoff manifest.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Local implementation and reproduced output",
+    "kind": "list",
+    "number": 7,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/README.md",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/app.py",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/worker.py"
+    ],
+    "originalIndex": 5
+  },
+  {
+    "rows": [
+      [
+        "Original 5-row sample",
+        "5 valid, 0 invalid",
+        "True"
+      ],
+      [
+        "Duplicate frequency",
+        "1 duplicate",
+        "False"
+      ],
+      [
+        "Nonfinite impedance",
+        "1 invalid row",
+        "False"
+      ],
+      [
+        "Missing required column",
+        "Missing z_real_ohm",
+        "False"
+      ]
+    ],
+    "bottom": "Reproduced 24 November 2026. These synthetic checks test software behaviour.",
+    "sources": [
+      "demo-api-hpc/eis_intake.py",
+      "demo-api-hpc/sample_eis.csv"
+    ],
+    "notes": "Suggested speaking time: 45 seconds.\nRequired fields: frequency_hz, z_real_ohm and z_imag_ohm. The function checks numeric finiteness, positive frequencies and strict ordering. Inputs are never modified. The table reports four executions prepared for this revision, not historical experimental battery measurements. A structural-ready flag does not establish EIS consistency or DRT validity.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Read-only intake: procedure and checks",
+    "kind": "table",
+    "number": 8,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/eis_intake.py",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/sample_eis.csv"
+    ],
+    "headers": [
+      "Input case",
+      "Observed report",
+      "Structural ready"
+    ],
+    "originalIndex": 6
+  },
+  {
+    "metrics": [
+      [
+        "264",
+        "manifest rows"
+      ],
+      [
+        "11",
+        "processed cells"
+      ],
+      [
+        "8",
+        "protocols"
+      ],
+      [
+        "10 / 25 / 40°C",
+        "test temperatures"
+      ]
+    ],
+    "bottom": "These counts describe the project package, not independent validation successes.",
+    "sources": [
+      "calb/data/summary.json",
+      "calb/data/manifest.csv",
+      "calb/index.html"
+    ],
+    "notes": "Suggested speaking time: 30 seconds.\nThe eight protocol names are C20_Charge, C20_Discharge, DV_UDDS, DV_US06, DV_WLTP, EIS_test, HPPC_1C and HPPC_C3. HPPC means hybrid pulse power characterization. Eleven cell identifiers are listed in summary.json. Preserve the source authorship. Counts alone do not prove model transfer.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "CALB inputs and analysis coverage",
+    "kind": "list",
+    "number": 9,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/data/summary.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/data/manifest.csv",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/index.html"
+    ],
+    "rows": [
+      [
+        "Manifest",
+        "264 entries across 11 processed cells and 10, 25 and 40 degrees C."
+      ],
+      [
+        "Protocols",
+        "C20 charge/discharge, three drive profiles, EIS and two HPPC pulse protocols."
+      ],
+      [
+        "Use in the study",
+        "Organise measurement context and compare time-series and measured-EIS analyses."
+      ]
+    ],
+    "originalIndex": 7
+  },
+  {
+    "title": "Scientific EIS quality-control procedure",
+    "kind": "list",
+    "rows": [
+      [
+        "Representation",
+        "Real and negative imaginary impedance on a fixed 10-frequency grid."
+      ],
+      [
+        "Procedure",
+        "Fit a finite-range RC-basis consistency screen and inspect the normalised residual."
+      ],
+      [
+        "Recorded threshold",
+        "Residual limit = 0.08. Report pass/failure metadata per row and dataset."
+      ]
+    ],
+    "bottom": "The screen is advisory. It did not retune models or revise already-scored holdout verdicts.",
+    "sources": [
+      "cross-dataset/data/kramer_kronig_validation_summary.json",
+      "cross-dataset/data/demo_pipeline_code_bundle.py"
+    ],
+    "notes": "Suggested speaking time: 60 seconds.\nDistinguish structural intake, finite-range Kramers-Kronig consistency, DRT reconstruction/stability, and predictive validation. The reported screen uses an RC basis over a finite measured range. It is quality metadata rather than proof of uniquely interpretable DRT peaks. The recorded residual threshold is 0.08. DRT inversion regularisation, uncertainty and remote execution need their own evidence.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "extraIndex": 1,
+    "number": 10,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/kramer_kronig_validation_summary.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/demo_pipeline_code_bundle.py"
+    ]
+  },
+  {
+    "bottom": "20,961 of 21,366 rows pass (98.10%). RADAR4KIT contributes 390 of 405 failures.",
+    "sources": [
+      "cross-dataset/data/kramer_kronig_diagnostics.json"
+    ],
+    "notes": "Suggested speaking time: 40 seconds.\nThis is the finite-range RC-basis Kramers-Kronig residual screen recorded in the diagnostics JSON. Cambridge: 20,581/20,594. Panasonic: 31/33. RADAR4KIT: 66/456. Stanford: 182/182. Molicell: 101/101. Overall performance is dominated by Cambridge. The development targets need attention. The quality screen is distinct from the frozen-rule quality-pass counts in the external-qualification table. Avoid retrospectively filtering a spent holdout.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "EIS quality result and dataset imbalance",
+    "kind": "quality",
+    "number": 11,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/kramer_kronig_diagnostics.json"
+    ],
+    "originalIndex": 8
+  },
+  {
+    "title": "Feature preparation and error calculation",
+    "kind": "science",
+    "equations": [
+      "delta_V = V_end - V_start",
+      "CV_V = std(V) / abs(mean(V))",
+      "RMSE = sqrt(mean((Y_hat - Y)^2))"
+    ],
+    "rows": [
+      [
+        "Preprocessing",
+        "Coerce numeric values, remove incomplete targets, median-impute and standard-scale features."
+      ],
+      [
+        "Scoring",
+        "Flatten all real and negative-imaginary target errors for overall RMSE. Also score components."
+      ]
+    ],
+    "bottom": "The preprocessing pipeline fits on training data. The demo source defines these operations.",
+    "sources": [
+      "cross-dataset/data/demo_pipeline_code_bundle.py",
+      "cross-dataset/data/demo_pipeline_results.json"
+    ],
+    "notes": "Suggested speaking time: 65 seconds.\nShow actual source operations. Derived time-domain features do not read EIS targets. The demo build_model wraps median imputation and StandardScaler inside a scikit-learn Pipeline. Training invokes fit only on training rows. metric_payload flattens y_true and y_pred for overall RMSE, calculates MAE and bias, and separately reports real and negative imaginary RMSE plus uniform-average R-squared. This method detail comes from the public demo code bundle. The separate frozen Cambridge model settings remain fixed in its config.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "extraIndex": 2,
+    "number": 12,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/demo_pipeline_code_bundle.py",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/demo_pipeline_results.json"
+    ]
+  },
+  {
+    "items": [
+      [
+        "Input X",
+        "SOC, temperature and time-domain summaries. EIS target values stay out of feature engineering."
+      ],
+      [
+        "Target Y",
+        "20 outputs: real and negative imaginary impedance at 10 frequencies."
+      ],
+      [
+        "Estimator",
+        "y_hat = (1 - alpha) * mean_train + alpha * KNN(X)"
+      ],
+      [
+        "Frozen Cambridge settings",
+        "5 neighbours, alpha = 0.4. Frequency grid: 0.05-40 Hz."
+      ]
+    ],
+    "bottom": "KNN is nearest-neighbour regression. It is the recorded baseline scaffold, not deep learning.",
+    "sources": [
+      "cross-dataset/data/frozen_cambridge_validation_config.json",
+      "cross-dataset/data/cambridge_validation_results.json"
+    ],
+    "notes": "Suggested speaking time: 65 seconds.\nThe frozen Cambridge configuration uses 18 feature columns. Ten frequencies are 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20 and 40 Hz. Real and negative imaginary components give 20 target dimensions. The blend uses the global training-target mean and KNN prediction. Settings were selected on development data. Stanford outcomes were already seen, so Stanford is not clean validation.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Supervised estimator and locked baseline",
+    "kind": "grid",
+    "number": 13,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/frozen_cambridge_validation_config.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/cambridge_validation_results.json"
+    ],
+    "originalIndex": 9
+  },
+  {
+    "chart": "cambridge",
+    "rows": [
+      [
+        "Evaluation set",
+        "88 cells, 20,594 scored rows"
+      ],
+      [
+        "RMSE (ohm)",
+        "Baseline 1.13903 / model 1.12003"
+      ],
+      [
+        "Model R-squared",
+        "-14.15, uniform average"
+      ]
+    ],
+    "bottom": "1.67% improvement misses the 5% margin. Both components improve. Verdict: partial support.",
+    "sources": [
+      "cross-dataset/data/cambridge_validation_results.json",
+      "cross-dataset/data/frozen_cambridge_validation_config.json"
+    ],
+    "notes": "Suggested speaking time: 75 seconds.\nBoth components improve: real RMSE by 1.85%, negative-imaginary RMSE by 0.78%. The overall 5% margin fails, so the recorded verdict is partial_support. The previous slides incorrectly implied that the component requirement also failed. R-squared remains strongly negative (-14.15 uniform average), which reinforces the limited predictive value. Cambridge tests the supervised scaffold, not the separate fixed CALB rule.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Cambridge result: partial support",
+    "kind": "comparison",
+    "number": 14,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/cambridge_validation_results.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/frozen_cambridge_validation_config.json"
+    ],
+    "originalIndex": 10
+  },
+  {
+    "chart": "demo",
+    "rows": [
+      [
+        "Bounded data",
+        "120 training rows and 30 held-back Molicell rows"
+      ],
+      [
+        "Method",
+        "3-neighbour KNN, 20% KNN plus 80% training mean"
+      ],
+      [
+        "Preprocessing",
+        "Median imputation and standard scaling"
+      ]
+    ],
+    "bottom": "30 scored rows. RMSE 0.00798 ohm and R-squared -32.95. Transfer remains unsupported.",
+    "sources": [
+      "cross-dataset/data/demo_pipeline_results.json",
+      "cross-dataset/data/demo_handoff_run_manifest.json"
+    ],
+    "notes": "Suggested speaking time: 60 seconds.\nUse the exact JSON values 0.00920860394 and 0.00797674773 ohm. The relative reduction is approximately 13.38%. This is a separate demonstration with different data and settings. Do not compare its improvement directly with the Cambridge support margin. The local handoff and smoke run passed. Remote connection verification is false in the run manifest. The strongly negative R-squared must be discussed alongside the RMSE improvement. The result is a bounded software demonstration, not a validated battery predictor.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Bounded modelling demo: protocol and result",
+    "kind": "comparison",
+    "number": 15,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/demo_pipeline_results.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/demo_handoff_run_manifest.json"
+    ],
+    "originalIndex": 11
+  },
+  {
+    "headers": [
+      "Dataset",
+      "Recorded outcome",
+      "Research decision"
+    ],
+    "rows": [
+      [
+        "CALCE",
+        "0 frozen-rule runnable rows",
+        "Blocked / inconclusive"
+      ],
+      [
+        "RADAR4KIT",
+        "456 runnable rows",
+        "No support for fixed rule"
+      ],
+      [
+        "Stanford",
+        "182 runnable rows",
+        "No support for fixed rule"
+      ],
+      [
+        "Panasonic",
+        "33 rule rows",
+        "No support for fixed rule"
+      ]
+    ],
+    "bottom": "These checks assess the fixed CALB rule. Cambridge evaluates a separate supervised scaffold.",
+    "sources": [
+      "external-validation/index.html",
+      "external-validation/calce/data/07_Validation_Report/calce_storage_25c_validation_summary.json"
+    ],
+    "notes": "Suggested speaking time: 35 seconds.\nCALCE has 24 same-PLN capacity-plus-EIS rows but no runnable fixed-rule inputs. RADAR4KIT, Stanford and Panasonic do not beat the appropriate voltage-only baseline under the fixed rule. Their quality-pass definitions differ from the KK screen. NASA supplies same-cell operations, but state-level joining remains open. The LiFePO4 final check used a global-mean negative control because no learned model was freeze-ready, so it provides no learned-pipeline support.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "External qualification found clear limits",
+    "kind": "table",
+    "number": 16,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/external-validation/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/external-validation/calce/data/07_Validation_Report/calce_storage_25c_validation_summary.json"
+    ],
+    "originalIndex": 12
+  },
+  {
+    "items": [
+      [
+        "Representation",
+        "Markdown records with type, title, resource, tags and timestamp metadata."
+      ],
+      [
+        "Validation",
+        "validate_okf.py checks parseable frontmatter and a required type field."
+      ],
+      [
+        "Handoff",
+        "Connect source audits, dataset criteria, API notes and DRT validation tasks."
+      ],
+      [
+        "Research boundary",
+        "Method review and knowledge structuring do not establish a trained LLM or deep learning result."
+      ]
+    ],
+    "sources": [
+      "okf/api-hpc-demo.md",
+      "okf/validate_okf.py",
+      "literature/2026-10-13-pulse-diagnostics-and-ts-augmentation/index.html"
+    ],
+    "notes": "Suggested speaking time: 30 seconds.\nExplain a specific implementation rather than saying AI was used. The validator performs a narrow metadata check, not semantic correctness validation. Fields other than type are present in the example record but not all are required by the validator. The LLM/deep learning strand remains method review and structured handoff in the accessible record.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Structured research knowledge method",
+    "kind": "grid",
+    "number": 17,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/okf/api-hpc-demo.md",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/okf/validate_okf.py",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/literature/2026-10-13-pulse-diagnostics-and-ts-augmentation/index.html"
+    ],
+    "originalIndex": 13
+  },
+  {
+    "left": [
+      "Documented internship work",
+      "Source audits and provenance notes",
+      "Local API and CSV worker",
+      "Read-only EIS intake checks",
+      "Weekly and OKF research handoff"
+    ],
+    "right": [
+      "Shared analysis record",
+      "CALB manifests and comparisons",
+      "Frozen model configurations",
+      "KK diagnostic outputs",
+      "External-test results and limits"
+    ],
+    "sources": [
+      "six-month-outcome/index.html",
+      "cross-dataset/data/demo_handoff_run_manifest.json"
+    ],
+    "notes": "Suggested speaking time: 35 seconds.\nReport what exists in the record. Local pipeline and documentation are portfolio-described contributions. Model and CALB artifacts are shared project evidence. This presentation does not independently establish sole authorship. The weekly appendix labels source-linked versus presenter-confirmed work.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Internship work and shared research evidence",
+    "kind": "columns",
+    "number": 18,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/demo_handoff_run_manifest.json"
+    ],
+    "originalIndex": 14
+  },
+  {
+    "steps": [
+      [
+        "Matched experiment",
+        "Same cell, SOC, temperature and ageing state. Paired pulse and EIS."
+      ],
+      [
+        "Predeclared quality gate",
+        "Fix sign conventions, residual thresholds, exclusions and DRT stability checks before scoring."
+      ],
+      [
+        "Independent evaluation",
+        "Hold out cells, compare baselines and report component errors and uncertainty."
+      ]
+    ],
+    "bottom": "Then test richer models and remote execution against the same frozen contract.",
+    "sources": [
+      "six-month-outcome/index.html",
+      "cross-dataset/data/kramer_kronig_diagnostics.json",
+      "implementation/index.html"
+    ],
+    "notes": "Suggested speaking time: 45 seconds.\nThese are proposed next steps, not completed experiments. Prioritise a narrow matched source before increasing model complexity. Inspect RADAR4KIT conversion and sign conventions. Fix the next holdout contract before any result is inspected. Verify remote execution with scheduler logs and reproducible rerun records when access is available.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Next experiment and future scope",
+    "kind": "flow",
+    "number": 19,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/kramer_kronig_diagnostics.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/implementation/index.html"
+    ],
+    "originalIndex": 15
+  },
+  {
+    "rows": [
+      [
+        "23 July",
+        "Research handoff, knowledge structure and source screening"
+      ],
+      [
+        "29 July",
+        "Candidate intake and matching rules"
+      ],
+      [
+        "7 September",
+        "Structural EIS intake endpoint"
+      ],
+      [
+        "24 September",
+        "LFP provenance and state-matching audit"
+      ],
+      [
+        "4 October",
+        "A123 cell-level association audit"
+      ],
+      [
+        "28 October",
+        "Consolidated outcomes and scientific limitations"
+      ]
+    ],
+    "bottom": "These are dates of recorded artifacts. Weekly allocations remain in the appendix.",
+    "sources": [
+      "weekly/2026-07-23/index.html",
+      "weekly/2026-07-29/index.html",
+      "weekly/2026-09-07/index.html",
+      "weekly/2026-09-24/lfp-source-audit/index.html",
+      "weekly/2026-10-04/index.html",
+      "six-month-outcome/index.html"
+    ],
+    "notes": "Suggested speaking time: 30 seconds.\nShow the work process using dated source records, rather than treating a planned week as an exact completion date. The 24-week allocation and presenter confirmation remain in the appendix.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Dated work process in the source record",
+    "kind": "timeline",
+    "number": 20,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-07-23/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-07-29/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-07/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-24/lfp-source-audit/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-10-04/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/index.html"
+    ],
+    "originalIndex": 16
+  },
+  {
+    "rows": [
+      [
+        "Data engineering",
+        "Local intake and processing artifacts provide a reproducible starting point."
+      ],
+      [
+        "Data quality",
+        "Aggregate pass rates conceal weak development-target groups."
+      ],
+      [
+        "Prediction",
+        "Cambridge misses the 5% support margin. Matched experiments remain necessary."
+      ]
+    ],
+    "bottom": "Public project evidence: nayeemfaisal.github.io/LLM-Wiki-Site/",
+    "sources": [
+      "six-month-outcome/index.html"
+    ],
+    "notes": "Suggested speaking time: 30 seconds.\nClose with the answer to the research question. Data preparation and transparent evaluation are usable outputs. The accessible evidence does not support a general TS-to-EIS model or a completed LLM/deep learning pipeline. The QR opens the personal website, while the visible research URL and evidence catalog lead to the original project record. Invite method and result questions rather than discussing personal status.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Scientific conclusion for the research project",
+    "kind": "closing",
+    "number": 21,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/index.html"
+    ],
+    "originalIndex": 17
+  },
+  {
+    "image": "calb/01_Graphs/Section_11_Time_Series_vs_EIS_2D_Comparison/section_11_time_series_vs_eis_2d_comparison.png",
+    "caption": "Original project figure: voltage alignment, shape correlation and DRT differences.",
+    "bottom": "Condition-dependent agreement does not establish universal TS-to-EIS equivalence.",
+    "sources": [
+      "calb/01_Graphs/Section_11_Time_Series_vs_EIS_2D_Comparison/section_11_time_series_vs_eis_2d_comparison.png",
+      "calb/index.html"
+    ],
+    "notes": "Open the source image for full resolution. The original figure includes three voltage conditions. Treat this as exploratory project evidence and examine the accompanying report before interpreting it.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: original CALB comparison",
+    "kind": "image",
+    "number": 22,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/01_Graphs/Section_11_Time_Series_vs_EIS_2D_Comparison/section_11_time_series_vs_eis_2d_comparison.png",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/calb/index.html"
+    ],
+    "originalIndex": 18
+  },
+  {
+    "image": "external-validation/dataset-exploration/plots/combined_dataset_readiness_overview.png",
+    "caption": "Original source-screening figure from the research record.",
+    "bottom": "Readiness describes available modalities and context, rather than predictive success.",
+    "sources": [
+      "external-validation/dataset-exploration/index.html",
+      "external-validation/dataset-exploration/plots/combined_dataset_readiness_overview.png"
+    ],
+    "title": "Appendix: dataset readiness overview",
+    "kind": "image",
+    "number": 23,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/external-validation/dataset-exploration/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/external-validation/dataset-exploration/plots/combined_dataset_readiness_overview.png"
+    ],
+    "originalIndex": 19,
+    "notes": "\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026."
+  },
+  {
+    "headers": [
+      "Metric",
+      "Training-mean baseline",
+      "Locked model"
+    ],
+    "rows": [
+      [
+        "Overall RMSE",
+        "1.13903 ohm",
+        "1.12003 ohm"
+      ],
+      [
+        "Real RMSE",
+        "1.46770 ohm",
+        "1.44054 ohm"
+      ],
+      [
+        "Negative-imaginary RMSE",
+        "0.66380 ohm",
+        "0.65863 ohm"
+      ],
+      [
+        "R-squared, uniform average",
+        "-14.5801",
+        "-14.1513"
+      ]
+    ],
+    "bottom": "Both components improve, but the 5% overall margin fails. Verdict: partial support.",
+    "sources": [
+      "cross-dataset/data/cambridge_validation_results.json"
+    ],
+    "title": "Appendix: Cambridge component errors",
+    "kind": "table",
+    "number": 24,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/cambridge_validation_results.json"
+    ],
+    "originalIndex": 20,
+    "notes": "\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026."
+  },
+  {
+    "rows": [
+      [
+        "A123",
+        "71 indexed cells support cell-level association. Event-level matching remains open."
+      ],
+      [
+        "LFP",
+        "82,052 COS rows expose channel and time differences. A state-level pair remains unproven."
+      ],
+      [
+        "Split controls",
+        "Keep development, frozen holdout and diagnostic roles distinct. No retuning after holdout scoring."
+      ]
+    ],
+    "sources": [
+      "weekly/2026-10-04/index.html",
+      "weekly/2026-09-27/index.html",
+      "cross-dataset/data/frozen_cambridge_validation_config.json"
+    ],
+    "title": "Appendix: matching and leakage controls",
+    "kind": "list",
+    "number": 25,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-10-04/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-27/index.html",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/frozen_cambridge_validation_config.json"
+    ],
+    "originalIndex": 21,
+    "notes": "\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026."
+  },
+  {
+    "rows": [
+      [
+        "Local demo",
+        "The handoff manifest records return code 0 for the demo pipeline."
+      ],
+      [
+        "Local smoke test",
+        "The local VM smoke run reports passed."
+      ],
+      [
+        "Remote execution",
+        "remote_connection_verified = false. VM/HPC remains deferred."
+      ]
+    ],
+    "bottom": "The FastAPI prototype and supervised demo are separate implementations.",
+    "sources": [
+      "cross-dataset/data/demo_handoff_run_manifest.json",
+      "demo-api-hpc/README.md"
+    ],
+    "title": "Appendix: local execution evidence",
+    "kind": "list",
+    "number": 26,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/cross-dataset/data/demo_handoff_run_manifest.json",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/README.md"
+    ],
+    "originalIndex": 22,
+    "notes": "\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026."
+  },
+  {
+    "items": [
+      {
+        "label": "W01  16 Jun - 22 Jun",
+        "title": "Research orientation and evidence inventory",
+        "scope": "Mapped the team handoff, distinguished time-series features from measured impedance, and identified the research question.",
+        "deliverable": "An annotated inventory of available artifacts, ownership and scientific limits.",
+        "evidence": "Source-linked"
+      },
+      {
+        "label": "W02  23 Jun - 29 Jun",
+        "title": "ETL schema and provenance design",
+        "scope": "Defined common time, current, voltage and impedance fields, preserving units, source identifiers and raw-file checksums.",
+        "deliverable": "A schema and source-to-column mapping for a small sample.",
+        "evidence": "User-confirmed"
+      }
+    ],
+    "sources": [
+      "presentations/library/professor-packages-zenodo-expt4-dataset-handoff-2026-06-19/",
+      "implementation/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 1 and 2",
+    "kind": "weeks",
+    "number": 27,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/presentations/library/professor-packages-zenodo-expt4-dataset-handoff-2026-06-19/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/implementation/"
+    ],
+    "originalIndex": 23
+  },
+  {
+    "items": [
+      {
+        "label": "W03  30 Jun - 06 Jul",
+        "title": "DRT validation strategy",
+        "scope": "Separated structural intake from scientific validation and specified reconstruction, residual, regularisation and uncertainty checks.",
+        "deliverable": "A review checklist connecting each DRT claim to the evidence it requires.",
+        "evidence": "Source-linked"
+      },
+      {
+        "label": "W04  07 Jul - 13 Jul",
+        "title": "API-to-worker architecture",
+        "scope": "Specified job submission, status and result retrieval, separating the local runner from remote scheduling requirements.",
+        "deliverable": "A small API contract, job lifecycle diagram and failure-handling checklist.",
+        "evidence": "User-confirmed"
+      }
+    ],
+    "sources": [
+      "weekly/2026-07-02/",
+      "demo-api-hpc/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 3 and 4",
+    "kind": "weeks",
+    "number": 28,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-07-02/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/"
+    ],
+    "originalIndex": 24
+  },
+  {
+    "items": [
+      {
+        "label": "W05  14 Jul - 20 Jul",
+        "title": "Local pipeline and research handoff",
+        "scope": "Organised the repository handoff and described the API-to-worker route using a controlled input.",
+        "deliverable": "A reproducible local demonstration with clear boundaries on HPC readiness.",
+        "evidence": "Source-linked"
+      },
+      {
+        "label": "W06  21 Jul - 27 Jul",
+        "title": "Knowledge structure and dataset screening",
+        "scope": "Connected readable research notes with structured metadata and classified candidate datasets by available modalities.",
+        "deliverable": "A linked knowledge index and a source shortlist with explicit acceptance gates.",
+        "evidence": "Source-linked"
+      }
+    ],
+    "sources": [
+      "pipeline-handoff/",
+      "weekly/2026-07-23/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 5 and 6",
+    "kind": "weeks",
+    "number": 29,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/pipeline-handoff/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-07-23/"
+    ],
+    "originalIndex": 25
+  },
+  {
+    "items": [
+      {
+        "label": "W07  28 Jul - 03 Aug",
+        "title": "Candidate intake and matching rules",
+        "scope": "Compared the three screened sources and identified usable cell, cycle, SOC, temperature and protocol keys.",
+        "deliverable": "An intake matrix recording candidate roles and unresolved matching questions.",
+        "evidence": "Source-linked"
+      },
+      {
+        "label": "W08  04 Aug - 10 Aug",
+        "title": "Read-only sample inspection",
+        "scope": "Inspected a small candidate sample, captured headers and units, and preserved raw inputs.",
+        "deliverable": "A sample manifest with schema notes and acceptance or hold reasons.",
+        "evidence": "User-confirmed"
+      }
+    ],
+    "sources": [
+      "weekly/2026-07-29/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 7 and 8",
+    "kind": "weeks",
+    "number": 30,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-07-29/"
+    ],
+    "originalIndex": 26
+  },
+  {
+    "items": [
+      {
+        "label": "W09  11 Aug - 17 Aug",
+        "title": "Adapter design and parser failure cases",
+        "scope": "Designed a canonical TS/EIS output and specified handling of missing columns, nonfinite values, units and duplicate frequencies.",
+        "deliverable": "An adapter specification and a compact set of invalid-input examples.",
+        "evidence": "User-confirmed"
+      },
+      {
+        "label": "W10  18 Aug - 24 Aug",
+        "title": "August source prioritisation",
+        "scope": "Compared pulse-to-EIS, LiPo and ageing sources and separated supporting EIS references from matched datasets.",
+        "deliverable": "A ranked source queue with file-inspection priorities.",
+        "evidence": "Source-linked"
+      }
+    ],
+    "sources": [
+      "demo-api-hpc/",
+      "weekly/2026-08-22/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 9 and 10",
+    "kind": "weeks",
+    "number": 31,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/demo-api-hpc/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-08-22/"
+    ],
+    "originalIndex": 27
+  },
+  {
+    "items": [
+      {
+        "label": "W11  25 Aug - 31 Aug",
+        "title": "Cycle–SOC joins and adapter readiness",
+        "scope": "Checked proposed record-alignment keys and reviewed a small conversion for adapter readiness.",
+        "deliverable": "A join audit and adapter readiness decision, including reasons to hold.",
+        "evidence": "User-confirmed"
+      },
+      {
+        "label": "W12  01 Sep - 07 Sep",
+        "title": "Structural EIS quality control",
+        "scope": "Inspected expected columns, numeric values, frequency positivity, duplicates and ordering in the local intake flow.",
+        "deliverable": "A transparent intake report with an explicit structural-readiness flag.",
+        "evidence": "Source-linked"
+      }
+    ],
+    "sources": [
+      "weekly/2026-08-22/",
+      "weekly/2026-09-07/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 11 and 12",
+    "kind": "weeks",
+    "number": 32,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-08-22/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-07/"
+    ],
+    "originalIndex": 28
+  },
+  {
+    "items": [
+      {
+        "label": "W13  08 Sep - 14 Sep",
+        "title": "Batch intake and audit protocol",
+        "scope": "Applied the intake pattern to multiple inputs, preserving per-file identifiers, metadata and failure messages.",
+        "deliverable": "A batch review format and reusable source-audit template.",
+        "evidence": "Source-linked"
+      },
+      {
+        "label": "W14  15 Sep - 21 Sep",
+        "title": "Reproducibility and experiment segmentation",
+        "scope": "Specified cell, cycle, pulse, rest and EIS boundaries and distinguished cell-level association from state-aware pairing.",
+        "deliverable": "A segmentation map and a list of missing experimental metadata.",
+        "evidence": "User-confirmed"
+      }
+    ],
+    "sources": [
+      "weekly/2026-09-08/",
+      "weekly/2026-09-08/source-audit-protocol/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 13 and 14",
+    "kind": "weeks",
+    "number": 33,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-08/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-08/source-audit-protocol/"
+    ],
+    "originalIndex": 29
+  },
+  {
+    "items": [
+      {
+        "label": "W15  22 Sep - 28 Sep",
+        "title": "Literature-led source and LFP audit",
+        "scope": "Connected literature lessons to source manifests and inspected the limits of condition labels, channels and report times.",
+        "deliverable": "A source decision ledger that records why the LFP match remains unproven.",
+        "evidence": "Source-linked"
+      },
+      {
+        "label": "W16  29 Sep - 05 Oct",
+        "title": "A123 cell-level association audit",
+        "scope": "Reviewed indexed cycling and EIS files, preserved checksums and documented the missing event-level relationship.",
+        "deliverable": "An A123 audit separating supported ingestion uses from unsupported training targets.",
+        "evidence": "Source-linked"
+      }
+    ],
+    "sources": [
+      "weekly/2026-09-23/",
+      "weekly/2026-09-24/",
+      "weekly/2026-09-27/",
+      "weekly/2026-10-04/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 15 and 16",
+    "kind": "weeks",
+    "number": 34,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-23/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-24/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-09-27/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-10-04/"
+    ],
+    "originalIndex": 30
+  },
+  {
+    "items": [
+      {
+        "label": "W17  06 Oct - 12 Oct",
+        "title": "Controlled experiment specification",
+        "scope": "Specified a controlled experiment with a matched-source acceptance gate, reserved evaluation cells, a baseline and stop rules.",
+        "deliverable": "A frozen-manifest experiment plan with baseline and stop rules.",
+        "evidence": "User-confirmed"
+      },
+      {
+        "label": "W18  13 Oct - 19 Oct",
+        "title": "Pulse diagnostics and learning-method review",
+        "scope": "Compared pulse-relaxation diagnostics and time-series augmentation research directions, with real held-out data required for evaluation.",
+        "deliverable": "A method comparison note that keeps proposed deep learning experiments separate from established results.",
+        "evidence": "Source-linked"
+      }
+    ],
+    "sources": [
+      "weekly/2026-10-04/month-program/",
+      "findings/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 17 and 18",
+    "kind": "weeks",
+    "number": 35,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/weekly/2026-10-04/month-program/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/findings/"
+    ],
+    "originalIndex": 31
+  },
+  {
+    "items": [
+      {
+        "label": "W19  20 Oct - 26 Oct",
+        "title": "Evaluation and transfer-risk review",
+        "scope": "Specified baseline comparisons, component-wise errors and data-context checks for interpreting cross-source performance.",
+        "deliverable": "An evaluation sheet for support, partial support, no support or inconclusive outcomes.",
+        "evidence": "User-confirmed"
+      },
+      {
+        "label": "W20  27 Oct - 02 Nov",
+        "title": "Outcome synthesis and scientific limits",
+        "scope": "Brought together the CALB manifest, quality-screen counts, controlled demonstration and external-test boundaries.",
+        "deliverable": "An evidence-linked outcome summary with positive and negative findings.",
+        "evidence": "Source-linked"
+      }
+    ],
+    "sources": [
+      "external-validation/",
+      "six-month-outcome/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 19 and 20",
+    "kind": "weeks",
+    "number": 36,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/external-validation/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/"
+    ],
+    "originalIndex": 32
+  },
+  {
+    "items": [
+      {
+        "label": "W21  03 Nov - 09 Nov",
+        "title": "Research narrative and reproducibility pack",
+        "scope": "Organised the motivation, ETL route, quality gates and results into a presentation sequence and checked supporting artifact links.",
+        "deliverable": "A presentation outline and reproducibility index.",
+        "evidence": "User-confirmed"
+      },
+      {
+        "label": "W22  10 Nov - 16 Nov",
+        "title": "Presentation preparation and evidence review",
+        "scope": "Prepared the project walkthrough, metric explanations, slide storyboard, demonstration checklist and questions-and-answers sheet.",
+        "deliverable": "A slide storyboard, demonstration checklist and questions-and-answers sheet.",
+        "evidence": "User-confirmed"
+      }
+    ],
+    "sources": [
+      "six-month-outcome/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 21 and 22",
+    "kind": "weeks",
+    "number": 37,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/"
+    ],
+    "originalIndex": 33
+  },
+  {
+    "items": [
+      {
+        "label": "W23  17 Nov - 23 Nov",
+        "title": "Presentation and feedback work package",
+        "scope": "Completed the presentation work package and feedback log, turning open questions into follow-up tasks.",
+        "deliverable": "A presentation pack and feedback log.",
+        "evidence": "User-confirmed"
+      },
+      {
+        "label": "W24  24 Nov - 30 Nov",
+        "title": "Final handoff and future research plan",
+        "scope": "Consolidated artifacts, documented rerun instructions and access requirements, and prioritised the next matched experiment.",
+        "deliverable": "A final handoff index and research roadmap for the internship close.",
+        "evidence": "User-confirmed"
+      }
+    ],
+    "sources": [
+      "six-month-outcome/",
+      "implementation/"
+    ],
+    "bottom": "Original allocation. Completion confirmed by presenter on 13 November 2026.",
+    "notes": "Detailed weekly scope follows the website work-package record. Source-linked entries retain dated artifacts. Presenter-confirmed work packages do not have independently established exact completion dates. Team artifacts retain original attribution.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: weeks 23 and 24",
+    "kind": "weeks",
+    "number": 38,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/six-month-outcome/",
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/implementation/"
+    ],
+    "originalIndex": 34
+  },
+  {
+    "rows": [
+      [
+        "Repository",
+        "Nayeemfaisal/LLM-Wiki-Site"
+      ],
+      [
+        "Snapshot",
+        "4937f0dd4047d061ce1ea8367e8fd27e6dc23817"
+      ],
+      [
+        "Complete library",
+        "205 reports, 160 figures, 204 data files, 238 documents and 17 code files."
+      ]
+    ],
+    "bottom": "Every source label in this deck opens the corresponding public record.",
+    "sources": [
+      "provenance.json"
+    ],
+    "notes": "Use the searchable website evidence library to reach all 824 records. The repository snapshot is dated 28 October 2026 and was verified for the website on 15 November 2026. This deck does not claim a new repository sync. A separate evidence catalog lists every indexed file and GitHub source.\nAttribution: public project record, not a claim of sole authorship. Source snapshot 4937f0d, 28 October 2026.",
+    "title": "Appendix: evidence index and provenance",
+    "kind": "list",
+    "number": 39,
+    "sourceURLs": [
+      "https://nayeemfaisal.github.io/LLM-Wiki-Site/provenance.json"
+    ],
+    "originalIndex": 35
+  }
+]
