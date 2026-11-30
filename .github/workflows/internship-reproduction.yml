@@ -1,0 +1,33 @@
+name: Internship reproducible handover
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'internship/calb-reproduction/**'
+      - 'demo-api-hpc/**'
+      - '.github/workflows/internship-reproduction.yml'
+  pull_request:
+    paths:
+      - 'internship/calb-reproduction/**'
+      - 'demo-api-hpc/**'
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            internship/calb-reproduction/requirements.txt
+            demo-api-hpc/requirements.txt
+      - run: python -m pip install -r internship/calb-reproduction/requirements.txt -r demo-api-hpc/requirements.txt
+      - name: Check method recovery and source rejection
+        run: python -m unittest discover -s internship/calb-reproduction/tests -v
+      - name: Check wrong-schema CLI and HTTP import behaviour
+        run: python -m unittest discover -s demo-api-hpc -p 'test_*.py' -v
+      - name: Reproduce paired DRT curves and compare numerical reference
+        run: python internship/calb-reproduction/run.py --record 0 --out /tmp/calb-reference-run --verify-reference
+      - name: Repeat using the supplied CSV pair
+        run: python internship/calb-reproduction/run.py --record 0 --ts-csv /tmp/calb-reference-run/ts_window.csv --eis-csv /tmp/calb-reference-run/eis_spectrum.csv --metadata /tmp/calb-reference-run/pair_metadata.json --out /tmp/calb-csv-run --verify-reference

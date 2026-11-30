@@ -1,0 +1,16 @@
+{
+  "method": "impedance.validation.linKK",
+  "version": "1.7.1",
+  "settings": {
+    "c": 0.85,
+    "max_M": 20,
+    "fit_type": "complex",
+    "add_cap": true,
+    "residual_screen_limit": 0.08
+  },
+  "rc_elements": 15,
+  "mu": 0.8165641578935151,
+  "normalized_complex_rms_residual": 0.008735367448532391,
+  "advisory_screen_pass": true,
+  "scope": "Finite-frequency Lin-KK residual screen; a low residual does not independently establish stationarity, linearity or identical TS/EIS state."
+}

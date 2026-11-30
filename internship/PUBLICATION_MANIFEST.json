@@ -12,9 +12,264 @@
       "sha256": "9ac6a1ec9d06cd83e3a6791582dc34416098b3a9a1b757d918b8e04f0b5f46ad"
     },
     {
+      "path": "internship/PACKAGE_GUIDE.md",
+      "bytes": 825,
+      "sha256": "9f5656cc5cc497a59d9ba67d32f67ab14ff55e885128dfb2196c7cec73c58fcb"
+    },
+    {
       "path": "internship/README.md",
-      "bytes": 1459,
-      "sha256": "05fb912e5caf272ca17daa8c20a89665e4d55c0cf970be682d21651a61584ef2"
+      "bytes": 2438,
+      "sha256": "ced392a51df04e62ef2dbf9d5505e90298fb48130d2bb6ce4131e9c5a66c56de"
+    },
+    {
+      "path": "internship/calb-reproduction/.gitignore",
+      "bytes": 32,
+      "sha256": "d6a9433476825d455451cc2f19fca37ff91cc3ef9f070558d2e028ca4ddb6759"
+    },
+    {
+      "path": "internship/calb-reproduction/HANDOVER_TRIAL.md",
+      "bytes": 1266,
+      "sha256": "f67cb32664babfdf5fce02cb3154e7eac1c8f1f89e589b8717644a0f7b7bec01"
+    },
+    {
+      "path": "internship/calb-reproduction/README.md",
+      "bytes": 11810,
+      "sha256": "55f14f850d34f482603b329c562bdbb963f91ce4a0d796c424055fc08cb904f4"
+    },
+    {
+      "path": "internship/calb-reproduction/TESTED_ENVIRONMENT.txt",
+      "bytes": 759,
+      "sha256": "3a722cfe4f64750e7f9792c34b6794de870086a8543a6feb3ec0222f2dfcba1a"
+    },
+    {
+      "path": "internship/calb-reproduction/VERIFICATION.json",
+      "bytes": 745,
+      "sha256": "eb6991f7104061d33c367c83f584c2470e6f8843067cd716986e2511823a4ff2"
+    },
+    {
+      "path": "internship/calb-reproduction/build_corrected_report.py",
+      "bytes": 57459,
+      "sha256": "2d55312fd1e3a737510a360e8436c3b602a6025d4e8fb49663c35a4271cbcd42"
+    },
+    {
+      "path": "internship/calb-reproduction/data/L148N58A_59294_EIS_T25.xlsx",
+      "bytes": 6091913,
+      "sha256": "b32d100d7a7f6bfbb2d04040e079bd1d336743eb9ddf2b2b453046a9ae58e36e"
+    },
+    {
+      "path": "internship/calb-reproduction/data/historical_section_11_summary.json",
+      "bytes": 1659,
+      "sha256": "256f1f97c56c88b7c9ee045ca046e5d81ba65a46a0f34500009b746d6f6be8ce"
+    },
+    {
+      "path": "internship/calb-reproduction/data/tha-logo.png",
+      "bytes": 34970,
+      "sha256": "af0c2fc72094c3917f4341f77209247915b24166539a5023deec261cd0bcd606"
+    },
+    {
+      "path": "internship/calb-reproduction/data/weekly_work_packages.json",
+      "bytes": 17316,
+      "sha256": "6f0c21d554fd1310346d1240c4190f98d4e991573e60de39a313daf7854aa2d2"
+    },
+    {
+      "path": "internship/calb-reproduction/documents/THA_Internship_Report_Corrected_2026-11-30.pdf",
+      "bytes": 452987,
+      "sha256": "4e0a32336b5c0a7a2513b6d30d1adee80cf155762b6f7159b27c1a837d4087f4"
+    },
+    {
+      "path": "internship/calb-reproduction/index.html",
+      "bytes": 6367,
+      "sha256": "1e5c01d8f704cd1762408582a537d83ced8fe7eec361dab401f1f6d0b9ebaae2"
+    },
+    {
+      "path": "internship/calb-reproduction/reference/drt_curves.csv",
+      "bytes": 6463,
+      "sha256": "9b818d8ee836921e131f31cc0b394331fc8c8532fbbdb45a3cffb58f1154de2c"
+    },
+    {
+      "path": "internship/calb-reproduction/reference/lin_kk_summary.json",
+      "bytes": 497,
+      "sha256": "f5be1e260c5cd29c990d0774ab002af2701c0432ff83650cf14501c92aad7a87"
+    },
+    {
+      "path": "internship/calb-reproduction/reference/pair_metadata.json",
+      "bytes": 3501,
+      "sha256": "e8cd069e0603682194a4244c379a4eef334bfc9e58d799aa29eb314261cdd03b"
+    },
+    {
+      "path": "internship/calb-reproduction/reference/summary.json",
+      "bytes": 4044,
+      "sha256": "f2a990cbe0c5935c80d955a089f9cd391a96668a4d3f6c4ee75e546ca14d0ce1"
+    },
+    {
+      "path": "internship/calb-reproduction/requirements-report.txt",
+      "bytes": 17,
+      "sha256": "054e7483ed0899a13425d3ff89d0ae162290c88989825c77d22174ceb36f33f1"
+    },
+    {
+      "path": "internship/calb-reproduction/requirements.txt",
+      "bytes": 93,
+      "sha256": "ec39b0b4a665981d9421c743394f73032857001fa09116aae94e819adcf94332"
+    },
+    {
+      "path": "internship/calb-reproduction/results/drt_comparison.pdf",
+      "bytes": 19342,
+      "sha256": "2e8c15e84eac58e2aabe854a7ef206adb18dd4fa4476eb030ef72be14943c747"
+    },
+    {
+      "path": "internship/calb-reproduction/results/drt_comparison.png",
+      "bytes": 96047,
+      "sha256": "ba7e01513190c2858763a411ab3fc3395bfdb856a896f2abcdc40f3a81b955d0"
+    },
+    {
+      "path": "internship/calb-reproduction/results/drt_curves.csv",
+      "bytes": 6463,
+      "sha256": "9b818d8ee836921e131f31cc0b394331fc8c8532fbbdb45a3cffb58f1154de2c"
+    },
+    {
+      "path": "internship/calb-reproduction/results/drt_full_grid.png",
+      "bytes": 107182,
+      "sha256": "706f294efcea0b67c7632b2131e188173a5415a8e8bed76a0e1eabf013b1969b"
+    },
+    {
+      "path": "internship/calb-reproduction/results/drt_lambda_0.001.csv",
+      "bytes": 7020,
+      "sha256": "2ef9f4142b4ed4fc3f58d9c770766ba06e48957a75cb27ef113349ac20322a5e"
+    },
+    {
+      "path": "internship/calb-reproduction/results/drt_lambda_1e-05.csv",
+      "bytes": 6173,
+      "sha256": "6890bdcf17d520aaa9e01f05914f2c233f336eed06c02c1ebfd187a67624c2da"
+    },
+    {
+      "path": "internship/calb-reproduction/results/eis_reconstruction.csv",
+      "bytes": 4432,
+      "sha256": "16a87e28746cd8f8536f26d22e8e000aad980ccca362e724d2659c46f016f4de"
+    },
+    {
+      "path": "internship/calb-reproduction/results/eis_spectrum.csv",
+      "bytes": 2576,
+      "sha256": "20ef7da5962227bac176345378eb50d046189d7b2d1c573274977b08293ffa15"
+    },
+    {
+      "path": "internship/calb-reproduction/results/lin_kk_residuals.csv",
+      "bytes": 2548,
+      "sha256": "485ec44b4d6293460b5114b8bc8fcc306e40a81e192936f6b867f2207001e6b1"
+    },
+    {
+      "path": "internship/calb-reproduction/results/lin_kk_summary.json",
+      "bytes": 497,
+      "sha256": "f5be1e260c5cd29c990d0774ab002af2701c0432ff83650cf14501c92aad7a87"
+    },
+    {
+      "path": "internship/calb-reproduction/results/pair_metadata.json",
+      "bytes": 3501,
+      "sha256": "e8cd069e0603682194a4244c379a4eef334bfc9e58d799aa29eb314261cdd03b"
+    },
+    {
+      "path": "internship/calb-reproduction/results/reconstruction_residuals.png",
+      "bytes": 240553,
+      "sha256": "0aad2fca2925ef0a2625ff59fa3f196baab05fe3d74ef2740a870274aa285ec5"
+    },
+    {
+      "path": "internship/calb-reproduction/results/summary.json",
+      "bytes": 4210,
+      "sha256": "2d36d0f7e7dacdc175f23209a50dca8e0da17d8169aae13c46062dd463a820e0"
+    },
+    {
+      "path": "internship/calb-reproduction/results/ts_reconstruction.csv",
+      "bytes": 26323,
+      "sha256": "36713fb0999471a6dae30f3ea1a80ec97fef7b7711cd3a7dba5690e0228b36f6"
+    },
+    {
+      "path": "internship/calb-reproduction/results/ts_window.csv",
+      "bytes": 583663,
+      "sha256": "85ff6b185bc78d144db91e1cbc888455d6b4931cd0b2a2e97fbe73e0697dc5d4"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/drt_comparison.pdf",
+      "bytes": 19354,
+      "sha256": "2e606e6265d4abec605ea27a8435231a67961b5ee92501c241751bec398d9f7d"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/drt_comparison.png",
+      "bytes": 100121,
+      "sha256": "c2c9c30fad158ce37ff32ee07dd49301e5a47c9f34da7d19a1a30a0ce5d7ef47"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/drt_curves.csv",
+      "bytes": 6014,
+      "sha256": "6a1eeea3193a1a5e622ce2ad0c5f8f9320d0451b565a5e286dd6697f49b3fcce"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/drt_full_grid.png",
+      "bytes": 103815,
+      "sha256": "94dab1b6fea8f6718ceeb25cb17ea92207c373c0aa907bdc8c7661c3380beb2c"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/drt_lambda_0.001.csv",
+      "bytes": 6589,
+      "sha256": "1a48edfa6acabeae6eb9fa44fa988f49e18ee8a26c63e6ceafc743de5c1eae4c"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/drt_lambda_1e-05.csv",
+      "bytes": 6083,
+      "sha256": "1eb61bb8799b1a246def9b7688a0700029337b06ffa27bc533dcb48ab5f797fa"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/eis_reconstruction.csv",
+      "bytes": 4420,
+      "sha256": "a4e508bbf028d462cd7ea7c197afd8f391394b084a5849d8d1263c36867a830c"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/eis_spectrum.csv",
+      "bytes": 2575,
+      "sha256": "55b7ff8ce4b7a1c870510d8c1b717f5809a42e2a7db50c8d2b9948f69f1abdac"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/lin_kk_residuals.csv",
+      "bytes": 2553,
+      "sha256": "7cf7c0f6728a62c04b81f81f9ee3eb9c4e3ef95929eb3737dfff0b978202e35f"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/lin_kk_summary.json",
+      "bytes": 496,
+      "sha256": "f69a192b9c4d90a49ac5e5dd2345543f7d576f912062e353aba5496cee5e70c5"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/pair_metadata.json",
+      "bytes": 3525,
+      "sha256": "69d6e25fb91b171d60fa4fa9aa2212832f7ddcf154eaff76fb5b63c279a54994"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/reconstruction_residuals.png",
+      "bytes": 235802,
+      "sha256": "fec8d4836a90496696f76fb89be9756b6dafcba1b3eb4ebd23e6e3aca4732995"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/summary.json",
+      "bytes": 4048,
+      "sha256": "24a6b90d394702bfad6a65f4e6315627578c41a7561bfb5c87a766cc263591ca"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/ts_reconstruction.csv",
+      "bytes": 26090,
+      "sha256": "185f7c0b82eb423edf681fe04fc96f49e8d61b1bb409171366ee619fe23a66ee"
+    },
+    {
+      "path": "internship/calb-reproduction/results-record-1/ts_window.csv",
+      "bytes": 579179,
+      "sha256": "dc593a9bef16e2ac16ff34c35c9926b9de6aefea1d8dea210121e912a9e16b20"
+    },
+    {
+      "path": "internship/calb-reproduction/run.py",
+      "bytes": 25928,
+      "sha256": "7031b2dea59b6f89ac0d2d1a887cdb381dbe915cc589b5fe7ecd0d63903c290e"
+    },
+    {
+      "path": "internship/calb-reproduction/tests/test_reproduction.py",
+      "bytes": 2288,
+      "sha256": "cf898349f53e9178c020faa544f391cc576901f777a89837c562d04ce3aba48a"
     },
     {
       "path": "internship/csv-prototype/.gitignore",
@@ -138,8 +393,8 @@
     },
     {
       "path": "internship/downloads/THA_Professor_Review_Kit.zip",
-      "bytes": 1742744,
-      "sha256": "e30d4456c1d5785f469cc5c38cfbe8ee430295599998a6c291e0b7a036906db6"
+      "bytes": 8837136,
+      "sha256": "7a8ddf4133e4ea4ae3612035ad34c908278a4727729541dcc679137b6c22bfb1"
     },
     {
       "path": "internship/index.html",
@@ -4588,9 +4843,10 @@
     },
     {
       "path": "internship/wiki/index.html",
-      "bytes": 7194,
-      "sha256": "2ddc166698264f577f8daeacec4df542a5dc1530ddbefaf7b8eebc6af18e644c"
+      "bytes": 7788,
+      "sha256": "fd41662edadc7cbfc5d770dbac154c0da4600cdeb634709a74ccc31fa9491389"
     }
   ],
-  "evidence_first_update": "2026-11-29"
+  "evidence_first_update": "2026-11-29",
+  "corrective_revision": "2026-11-30"
 }

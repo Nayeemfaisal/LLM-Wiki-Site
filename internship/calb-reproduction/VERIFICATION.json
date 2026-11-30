@@ -1,0 +1,19 @@
+{
+  "verified_date": "2026-11-30",
+  "fresh_environment": true,
+  "platform": "macOS ARM64",
+  "python": "3.12.14",
+  "source_sha256": "b32d100d7a7f6bfbb2d04040e079bd1d336743eb9ddf2b2b453046a9ae58e36e",
+  "workbook_route_reference_passed": true,
+  "csv_route_reference_passed": true,
+  "second_pair_completed": true,
+  "automated_unit_tests": {
+    "inverse_method_and_provenance": 3,
+    "worker_and_http_import": 5,
+    "all_passed": true
+  },
+  "physical_state_validation": false,
+  "human_successor_trial_performed": false,
+  "reference_is_independent_experimental_truth": false,
+  "note": "Clean-environment test caught undeclared pandas dependency; pandas is now pinned. Source code formatting changes did not change numerical outputs."
+}

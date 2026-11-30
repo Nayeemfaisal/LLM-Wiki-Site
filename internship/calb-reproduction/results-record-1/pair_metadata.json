@@ -1,0 +1,72 @@
+{
+  "dataset_doi": "10.17632/ycx459r5c3.2",
+  "dataset_authors": [
+    "Simone Fasolato",
+    "Nicola Blasuttigh",
+    "Giacomo Galuppini",
+    "Davide M. Raimondo"
+  ],
+  "dataset_licence": "CC BY 4.0",
+  "source_url": "https://data.mendeley.com/public-files/datasets/ycx459r5c3/files/340a1de6-76ef-4ad8-bf34-534bebd84b6b/file_downloaded",
+  "source_sha256": "b32d100d7a7f6bfbb2d04040e079bd1d336743eb9ddf2b2b453046a9ae58e36e",
+  "source_original_filename": "L148N58A_59294_CH3_EIS_T25_Channel_3_Wb_1.xlsx",
+  "cell_id": "59294",
+  "nominal_temperature_c": 25,
+  "eis_record_index": 1,
+  "workbook_cycle_id": 2,
+  "pulse_step": 5,
+  "relaxation_step": 6,
+  "source_pulse_excel_rows": [
+    20379,
+    21099
+  ],
+  "source_rest_excel_rows": [
+    21100,
+    26500
+  ],
+  "pulse_start_test_time_s": 29377.6651,
+  "rest_start_test_time_s": 30097.6965,
+  "pulse_end_last_sample_test_time_s": 30096.6658,
+  "pulse_duration_to_first_rest_sample_s": 720.0313999999998,
+  "pulse_transition_bracket_s": 1.0306999999993423,
+  "pulse_current_a": -58.00288,
+  "pulse_current_std_a": 0.0004047679413440889,
+  "pulse_start_timestamp": "2024/05/29 15:53:23.554",
+  "relaxation_start_timestamp": "2024/05/29 16:05:23.586",
+  "relaxation_end_timestamp": "2024/05/29 17:35:22.586",
+  "eis_record_test_time_s": 44594.3413,
+  "eis_record_timestamp_inferred_from_shared_clock": "2024-05-29T20:07:00.230800",
+  "timestamp_timezone": "Not specified by the workbook; no UTC claim",
+  "eis_record_time_semantics": "One timestamp repeated for all frequencies; per-frequency acquisition times are unavailable",
+  "gap_after_logged_rest_to_eis_record_s": 9097.644200000002,
+  "eis_ocv_v": 3.722273349761963,
+  "last_logged_rest_voltage_v": 3.722007,
+  "rest_end_minus_eis_ocv_v": -0.0002663497619628252,
+  "pre_pulse_rest_voltage_v": 3.959123,
+  "fit_samples": 599,
+  "fit_age_range_s": [
+    1.0003000000033353,
+    599.0001000000011
+  ],
+  "fit_temperature_c": {
+    "min": 26.561927795410156,
+    "max": 27.640764236450195,
+    "mean": 27.125962354504008
+  },
+  "nearest_logged_temperature_to_eis_c": 25.402938842773438,
+  "nearest_logged_temperature_delta_time_s": 2.358200000002398,
+  "nominal_soc_fraction": 0.6,
+  "soc_basis": "Protocol-derived 20% discharge per EIS cycle at nominal 58 Ah. No direct SOC field is recorded; coulomb count, capacity, hysteresis and logging gaps limit equality.",
+  "pulse_removed_charge_ah": 11.584462526756397,
+  "cell_state_match": "Same cell, session, protocol cycle and nominal temperature; state equivalence remains conditional, not proven. The unlogged interval and single EIS record timestamp are explicit limits.",
+  "source_link_to_historical_section_11": "../../sources/downloads/summary/40-outputs-experiments-calb-l148n58a-02-section-results-section-11-time-series-vs-eis-2d-comparison-section-11-summary-json.json",
+  "historical_section_11_relationship": "New same-session reanalysis, not a numerical reproduction of the older cross-session HPPC comparison.",
+  "canonical_input_sha256": {
+    "ts_window.csv": "dc593a9bef16e2ac16ff34c35c9926b9de6aefea1d8dea210121e912a9e16b20",
+    "eis_spectrum.csv": "55b7ff8ce4b7a1c870510d8c1b717f5809a42e2a7db50c8d2b9948f69f1abdac"
+  },
+  "fit_to_eis_temperature_difference_c": 1.7230235117305703,
+  "temperature_comparability_gate_passed": false,
+  "scientific_state_match_verified": false,
+  "additional_state_limit": "Measured relaxation temperature differs from the EIS-adjacent sample. Ambient 25 C must not be substituted for measured cell temperature."
+}

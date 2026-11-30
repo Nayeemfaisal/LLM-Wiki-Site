@@ -1,0 +1,444 @@
+[
+  {
+    "number": 1,
+    "range": "16 Jun – 22 Jun",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-06-19",
+        "text": "Team research handoff package documents Expt4 parsing, feature extraction, health-label joins and leakage checks. This is a team artifact, not a claim of sole authorship.",
+        "href": "/research-record/presentations/library/professor-packages-zenodo-expt4-dataset-handoff-2026-06-19/"
+      }
+    ],
+    "workload": {
+      "title": "Research orientation & evidence inventory",
+      "scope": "Mapped the team handoff, distinguished time-series features from measured impedance, and identified the research question.",
+      "deliverable": "An annotated inventory of available artifacts, ownership and scientific limits."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 2,
+    "range": "23 Jun – 29 Jun",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/implementation/"
+      }
+    ],
+    "workload": {
+      "title": "ETL schema & provenance design",
+      "scope": "Defined common time, current, voltage and impedance fields, preserving units, source identifiers and raw-file checksums.",
+      "deliverable": "A schema and source-to-column mapping for a small sample."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 3,
+    "range": "30 Jun – 06 Jul",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-07-02",
+        "text": "Work-package split and short DRT validation report documented. Recommended layered EIS, reconstruction, residual, regularisation and uncertainty checks; VM/HPC work remained planned.",
+        "href": "/research-record/weekly/2026-07-02/"
+      }
+    ],
+    "workload": {
+      "title": "DRT validation strategy",
+      "scope": "Separated structural intake from scientific validation and specified reconstruction, residual, regularisation and uncertainty checks.",
+      "deliverable": "A review checklist connecting each DRT claim to the evidence it requires."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 4,
+    "range": "07 Jul – 13 Jul",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/demo-api-hpc/"
+      }
+    ],
+    "workload": {
+      "title": "API-to-worker architecture",
+      "scope": "Specified job submission, status and result retrieval, separating the local runner from remote scheduling requirements.",
+      "deliverable": "A small API contract, job lifecycle diagram and failure-handling checklist."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 5,
+    "range": "14 Jul – 20 Jul",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-07-18",
+        "text": "Research handoff and local API/worker skeleton prepared.",
+        "href": "/research-record/pipeline-handoff/"
+      }
+    ],
+    "workload": {
+      "title": "Local pipeline & research handoff",
+      "scope": "Organised the repository handoff and described the API-to-worker route using a controlled input.",
+      "deliverable": "A reproducible local demonstration with clear boundaries on HPC readiness."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 6,
+    "range": "21 Jul – 27 Jul",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-07-23",
+        "text": "Wiki redesigned, OKF direction documented and five external dataset sources screened.",
+        "href": "/research-record/weekly/2026-07-23/"
+      }
+    ],
+    "workload": {
+      "title": "Knowledge structure & dataset screening",
+      "scope": "Connected readable research notes with structured metadata and classified candidate datasets by available modalities.",
+      "deliverable": "A linked knowledge index and a source shortlist with explicit acceptance gates."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 7,
+    "range": "28 Jul – 03 Aug",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-07-29",
+        "text": "Three additional dataset candidates documented with explicit matching gates.",
+        "href": "/research-record/weekly/2026-07-29/"
+      }
+    ],
+    "workload": {
+      "title": "Candidate intake & matching rules",
+      "scope": "Compared the three screened sources and identified usable cell, cycle, SOC, temperature and protocol keys.",
+      "deliverable": "An intake matrix recording candidate roles and unresolved matching questions."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 8,
+    "range": "04 Aug – 10 Aug",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/weekly/2026-07-29/"
+      }
+    ],
+    "workload": {
+      "title": "Read-only sample inspection",
+      "scope": "Inspected a small candidate sample, captured headers and units, and preserved raw inputs.",
+      "deliverable": "A sample manifest with schema notes and acceptance or hold reasons."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 9,
+    "range": "11 Aug – 17 Aug",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/demo-api-hpc/"
+      }
+    ],
+    "workload": {
+      "title": "Adapter design & parser failure cases",
+      "scope": "Designed a canonical TS/EIS output and specified handling of missing columns, nonfinite values, units and duplicate frequencies.",
+      "deliverable": "An adapter specification and a compact set of invalid-input examples."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 10,
+    "range": "18 Aug – 24 Aug",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-08-22",
+        "text": "Four-source intake completed; pulse-to-EIS and LiPo candidates prioritised for file inspection.",
+        "href": "/research-record/weekly/2026-08-22/"
+      }
+    ],
+    "workload": {
+      "title": "August source prioritisation",
+      "scope": "Compared pulse-to-EIS, LiPo and ageing sources and separated supporting EIS references from matched datasets.",
+      "deliverable": "A ranked source queue with file-inspection priorities."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 11,
+    "range": "25 Aug – 31 Aug",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/weekly/2026-08-22/"
+      }
+    ],
+    "workload": {
+      "title": "Cycle–SOC joins & adapter readiness",
+      "scope": "Checked proposed record-alignment keys and reviewed a small conversion for adapter readiness.",
+      "deliverable": "A join audit and adapter readiness decision, including reasons to hold."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 12,
+    "range": "01 Sep – 07 Sep",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-09-07",
+        "text": "Structural EIS intake endpoint added: columns, finite values, positive frequencies, duplicates and ordering.",
+        "href": "/research-record/weekly/2026-09-07/"
+      }
+    ],
+    "workload": {
+      "title": "Structural EIS quality control",
+      "scope": "Inspected expected columns, numeric values, frequency positivity, duplicates and ordering in the local intake flow.",
+      "deliverable": "A transparent intake report with an explicit structural-readiness flag."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 13,
+    "range": "08 Sep – 14 Sep",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-09-08",
+        "text": "Batch EIS intake and reusable source-audit protocol documented.",
+        "href": "/research-record/weekly/2026-09-08/"
+      }
+    ],
+    "workload": {
+      "title": "Batch intake & audit protocol",
+      "scope": "Applied the intake pattern to multiple inputs, preserving per-file identifiers, metadata and failure messages.",
+      "deliverable": "A batch review format and reusable source-audit template."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 14,
+    "range": "15 Sep – 21 Sep",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/weekly/2026-09-08/source-audit-protocol/"
+      }
+    ],
+    "workload": {
+      "title": "Reproducibility & experiment segmentation",
+      "scope": "Specified cell, cycle, pulse, rest and EIS boundaries and distinguished cell-level association from state-aware pairing.",
+      "deliverable": "A segmentation map and a list of missing experimental metadata."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 15,
+    "range": "22 Sep – 28 Sep",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-09-23",
+        "text": "Literature review translated into provenance, context, join and DRT-quality gates.",
+        "href": "/research-record/weekly/2026-09-23/"
+      },
+      {
+        "date": "2026-09-24",
+        "text": "TUM sources assessed; LFP MAT pair checksummed. Condition-level association found, state-level join held.",
+        "href": "/research-record/weekly/2026-09-24/"
+      },
+      {
+        "date": "2026-09-27",
+        "text": "LFP workbook audit recorded 82,052 COS rows; channel and time differences prevented a proven pair.",
+        "href": "/research-record/weekly/2026-09-27/"
+      }
+    ],
+    "workload": {
+      "title": "Literature-led source & LFP audit",
+      "scope": "Connected literature lessons to source manifests and inspected the limits of condition labels, channels and report times.",
+      "deliverable": "A source decision ledger that records why the LFP match remains unproven."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 16,
+    "range": "29 Sep – 05 Oct",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-10-04",
+        "text": "A123 raw-file audit confirmed cell-level links across 71 indexed cells; event-level matching remains open.",
+        "href": "/research-record/weekly/2026-10-04/"
+      }
+    ],
+    "workload": {
+      "title": "A123 cell-level association audit",
+      "scope": "Reviewed indexed cycling and EIS files, preserved checksums and documented the missing event-level relationship.",
+      "deliverable": "An A123 audit separating supported ingestion uses from unsupported training targets."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 17,
+    "range": "06 Oct – 12 Oct",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/weekly/2026-10-04/month-program/"
+      }
+    ],
+    "workload": {
+      "title": "Controlled experiment specification",
+      "scope": "Specified a controlled experiment with a matched-source acceptance gate, reserved evaluation cells, a baseline and stop rules.",
+      "deliverable": "A frozen-manifest experiment plan with baseline and stop rules."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 18,
+    "range": "13 Oct – 19 Oct",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-10-13",
+        "text": "Pulse-relaxation diagnostics and time-series augmentation reviewed as future comparison tracks.",
+        "href": "/research-record/findings/"
+      }
+    ],
+    "workload": {
+      "title": "Pulse diagnostics & learning-method review",
+      "scope": "Compared pulse-relaxation diagnostics and time-series augmentation research directions, with real held-out data required for evaluation.",
+      "deliverable": "A method comparison note that keeps proposed deep learning experiments separate from established results."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 19,
+    "range": "20 Oct – 26 Oct",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/external-validation/"
+      }
+    ],
+    "workload": {
+      "title": "Evaluation & transfer-risk review",
+      "scope": "Specified baseline comparisons, component-wise errors and data-context checks for interpreting cross-source performance.",
+      "deliverable": "An evaluation sheet for support, partial support, no support or inconclusive outcomes."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 20,
+    "range": "27 Oct – 02 Nov",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "2026-10-28",
+        "text": "Outcome synthesis documented the CALB manifest, EIS quality screen and limits of external transfer.",
+        "href": "/research-record/six-month-outcome/"
+      }
+    ],
+    "workload": {
+      "title": "Outcome synthesis & scientific limits",
+      "scope": "Brought together the CALB manifest, quality-screen counts, controlled demonstration and external-test boundaries.",
+      "deliverable": "An evidence-linked outcome summary with positive and negative findings."
+    },
+    "evidence": "Source-linked"
+  },
+  {
+    "number": 21,
+    "range": "03 Nov – 09 Nov",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/six-month-outcome/"
+      }
+    ],
+    "workload": {
+      "title": "Research narrative & reproducibility pack",
+      "scope": "Organised the motivation, ETL route, quality gates and results into a presentation sequence and checked supporting artifact links.",
+      "deliverable": "A presentation outline and reproducibility index."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 22,
+    "range": "10 Nov – 16 Nov",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/six-month-outcome/"
+      }
+    ],
+    "workload": {
+      "title": "Presentation preparation & evidence review",
+      "scope": "Prepared the project walkthrough, metric explanations, slide storyboard, demonstration checklist and questions-and-answers sheet.",
+      "deliverable": "A slide storyboard, demonstration checklist and questions-and-answers sheet."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 23,
+    "range": "17 Nov – 23 Nov",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/six-month-outcome/"
+      }
+    ],
+    "workload": {
+      "title": "Presentation & feedback work package",
+      "scope": "Completed the presentation work package and feedback log, turning open questions into follow-up tasks.",
+      "deliverable": "A presentation pack and feedback log."
+    },
+    "evidence": "User-confirmed"
+  },
+  {
+    "number": 24,
+    "range": "24 Nov – 30 Nov",
+    "status": "Completed",
+    "items": [
+      {
+        "date": "",
+        "text": "Completed as described, confirmed by Nayeem Faisal on 13 November 2026. The week shown is the original work-package allocation; an exact completion date is not assigned.",
+        "href": "/research-record/implementation/"
+      }
+    ],
+    "workload": {
+      "title": "Final handoff & future research plan",
+      "scope": "Consolidated artifacts, documented rerun instructions and access requirements, and prioritised the next matched experiment.",
+      "deliverable": "A final handoff index and research roadmap for the internship close."
+    },
+    "evidence": "User-confirmed"
+  }
+]

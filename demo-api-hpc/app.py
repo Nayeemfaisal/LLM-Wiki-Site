@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from eis_intake import inspect_eis_csv, inspect_eis_directory
 from candidate_ranking import rank_candidates
-
+from worker import summarize
 
 ROOT = Path(__file__).resolve().parent
 JOBS_DIR = ROOT / "jobs"
@@ -82,7 +82,9 @@ def inspect_eis(request: EisIntakeRequest):
     """Check whether a local EIS CSV has the minimum DRT input structure."""
     input_csv = (ROOT / request.input_csv).resolve()
     if ROOT not in input_csv.parents or not input_csv.exists():
-        raise HTTPException(status_code=400, detail=f"input CSV not found: {request.input_csv}")
+        raise HTTPException(
+            status_code=400, detail=f"input CSV not found: {request.input_csv}"
+        )
     return inspect_eis_csv(input_csv)
 
 
@@ -91,17 +93,32 @@ def inspect_eis_directory_route(request: EisDirectoryIntakeRequest):
     """Return file-by-file structural reports for local EIS CSV files."""
     input_directory = (ROOT / request.input_directory).resolve()
     if ROOT not in input_directory.parents and input_directory != ROOT:
-        raise HTTPException(status_code=400, detail="input directory must be inside the demo folder")
+        raise HTTPException(
+            status_code=400, detail="input directory must be inside the demo folder"
+        )
     if not input_directory.is_dir():
-        raise HTTPException(status_code=400, detail=f"input directory not found: {request.input_directory}")
+        raise HTTPException(
+            status_code=400,
+            detail=f"input directory not found: {request.input_directory}",
+        )
     return inspect_eis_directory(input_directory)
 
 
 @app.post("/jobs")
 def submit_job(request: JobRequest):
     input_csv = (ROOT / request.input_csv).resolve()
-    if not input_csv.exists():
-        raise HTTPException(status_code=400, detail=f"input CSV not found: {request.input_csv}")
+    if ROOT not in input_csv.parents or not input_csv.is_file():
+        raise HTTPException(
+            status_code=400,
+            detail=f"input CSV not found inside the demo folder: {request.input_csv}",
+        )
+    try:
+        summarize(input_csv)
+    except (ValueError, OSError) as error:
+        raise HTTPException(
+            status_code=400,
+            detail={"error": str(error), "example_csv": "sample_battery.csv"},
+        ) from error
 
     job_id = uuid.uuid4().hex[:12]
     paths = job_paths(job_id)

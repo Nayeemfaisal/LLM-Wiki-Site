@@ -1,3 +1,11 @@
+# Corrected internship handover 30 November 2026
+
+**[Paired CALB TS and EIS DRT reproduction](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/calb-reproduction/)** · **[Corrected report](internship/calb-reproduction/documents/THA_Internship_Report_Corrected_2026-11-30.pdf)** · **[Current review kit](internship/downloads/THA_Professor_Review_Kit.zip)**
+
+The central calculation now runs from a supplied original public workbook to two DRT curves with metadata, residuals, software versions and reference checks. Physical-state comparability remains conditional and is reported explicitly. The reviewed private PDF and its annotations are not published.
+
+---
+
 # TH Augsburg battery research — public internship evidence
 
 **[What was achieved: evidence table](internship/ACHIEVEMENTS.md)** · **[Run the delivered work](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/test-bench/)** · **[Start the internship grading review](internship/README.md)** · **[Public research wiki](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/wiki/)** · **[Run the CSV-testing prototype](https://nayeemfaisal.github.io/LLM-Wiki-Site/internship/csv-prototype/)**

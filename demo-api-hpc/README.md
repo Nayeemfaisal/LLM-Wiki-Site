@@ -98,3 +98,15 @@ sbatch run_battery_job.slurm <job_id> <input_csv> <output_json>
 ```
 
 The API contract can stay the same while the execution backend changes.
+
+## Corrected import behaviour 30 November 2026
+
+The summary worker requires `current_a`, `voltage_v` and `temperature_c`. `sample_battery.csv` is the expected time-series example. A cycle-feature CSV or EIS spectrum is not interchangeable with this schema. Missing columns, empty files, blank/nonfinite/nonnumeric measurement values cause a failed import with a specific message and example filename. The worker exits nonzero and writes `status: failed`; it does not report successful processing of 80 incompatible rows. The API rejects the same input with HTTP 400 before starting a job.
+
+Run regression checks from the repository root:
+
+```sh
+python -m unittest discover -s demo-api-hpc -p 'test_*.py' -v
+```
+
+For the actual TS/EIS-to-DRT task, use [the corrected CALB reproduction package](../internship/calb-reproduction/README.md). The summary worker itself does not calculate a DRT.

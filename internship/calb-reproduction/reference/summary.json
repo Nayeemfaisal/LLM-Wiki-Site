@@ -1,0 +1,124 @@
+{
+  "analysis_date": "2026-11-30",
+  "scope": "New reproducible same-session CALB example. Technical repeatability is distinct from proof of identical physical state, DRT uniqueness or agreement with the historical Section 11 algorithm.",
+  "eis_points": 40,
+  "ts_samples": 599,
+  "settings": {
+    "tau_min_s": 0.001,
+    "tau_max_s": 10000.0,
+    "tau_points": 111,
+    "lambda": 0.0001,
+    "lambda_sensitivity": [
+      1e-05,
+      0.001
+    ],
+    "relaxation_fit_duration_s": 600.0,
+    "minimum_relaxation_age_s": 1.0,
+    "solver": "scipy.optimize.lsq_linear",
+    "solver_method": "bvls",
+    "solver_tolerance": 1e-12,
+    "maximum_iterations": 10000,
+    "regularizer": "second differences of gamma with respect to ln(tau)",
+    "data_weighting": "divide residual block by square root of its number of scalar observations",
+    "eis_model": "R_inf + j*omega*L + integral gamma/(1+j*omega*tau) dln(tau)",
+    "ts_model": "U_inf + I_p * integral gamma*(1-exp(-T_p/tau))*exp(-t/tau) dln(tau)",
+    "ts_baseline": "free constant U_inf; no drift term",
+    "temperature_sensor": "Aux_Temperature_1 (C)",
+    "maximum_mean_temperature_difference_c": 1.0,
+    "lin_kk": {
+      "c": 0.85,
+      "max_M": 20,
+      "fit_type": "complex",
+      "add_cap": true,
+      "residual_screen_limit": 0.08
+    }
+  },
+  "eis_fit": {
+    "r_inf_ohm": 0.0007307175479754613,
+    "inductance_h": 2.558552032707956e-08,
+    "complex_rmse_ohm": 2.8085907776624235e-05,
+    "solver": {
+      "success": true,
+      "iterations": 6,
+      "optimality": 2.240945573908397e-17,
+      "message": "The first-order optimality measure is less than `tol`."
+    }
+  },
+  "ts_fit": {
+    "u_infinity_v": 3.962020400416925,
+    "voltage_rmse_v": 0.00034386519262392,
+    "solver": {
+      "success": true,
+      "iterations": 27,
+      "optimality": 3.438292021362417e-19,
+      "message": "The first-order optimality measure is less than `tol`."
+    }
+  },
+  "conservative_overlap_tau_s": [
+    2.0,
+    15.913744324944801
+  ],
+  "overlap_grid_points": 15,
+  "overlap_curve_rmse_ohm_per_ln_tau": 2.6104707596047785e-05,
+  "overlap_shape_correlation": 0.9760087826255694,
+  "bands": [
+    {
+      "tau_start_s": 2.0,
+      "tau_stop_s": 5.0,
+      "eis_area_ohm": 4.9241038475640376e-05,
+      "ts_area_ohm": 7.419371532738436e-05,
+      "ts_to_eis_area_ratio": 1.5067455444524818
+    },
+    {
+      "tau_start_s": 5.0,
+      "tau_stop_s": 15.913744324944801,
+      "eis_area_ohm": 0.00016320971518006314,
+      "ts_area_ohm": 0.00017163271467907434,
+      "ts_to_eis_area_ratio": 1.0516084443240308
+    }
+  ],
+  "sensitivity": [
+    {
+      "lambda": 1e-05,
+      "eis_rmse_ohm": 2.455776612976723e-05,
+      "ts_rmse_v": 0.00031836321077634316,
+      "eis_overlap_area_ohm": 0.00021151021248045889,
+      "ts_overlap_area_ohm": 0.0002530966527449626
+    },
+    {
+      "lambda": 0.001,
+      "eis_rmse_ohm": 3.312483863349608e-05,
+      "ts_rmse_v": 0.0004170866060102639,
+      "eis_overlap_area_ohm": 0.0002595479505150135,
+      "ts_overlap_area_ohm": 0.000326758308448464
+    }
+  ],
+  "lin_kk": {
+    "method": "impedance.validation.linKK",
+    "version": "1.7.1",
+    "settings": {
+      "c": 0.85,
+      "max_M": 20,
+      "fit_type": "complex",
+      "add_cap": true,
+      "residual_screen_limit": 0.08
+    },
+    "rc_elements": 14,
+    "mu": 0.8318681704201571,
+    "normalized_complex_rms_residual": 0.0070897008715498635,
+    "advisory_screen_pass": true,
+    "scope": "Finite-frequency Lin-KK residual screen; a low residual does not independently establish stationarity, linearity or identical TS/EIS state."
+  },
+  "state_match_status": "Exploratory comparison only: measured temperature gate fails and exact SOC/state is unverified; see pair_metadata.json",
+  "temperature_difference_c": 2.1936241207218323,
+  "scientific_state_match_verified": false,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "impedance": "1.7.1"
+  },
+  "reference_check": null
+}
